@@ -342,7 +342,7 @@ async function walkHtmlFiles(dir) {
 }
 
 async function embedBuildProvenance() {
-  const sha = process.env.PATHFINDER_BUILD_SHA || process.env.GITHUB_SHA || "local";
+  const sha = process.env.PATHFINDER_BUILD_SHA || process.env.GITHUB_SHA || process.env.CF_PAGES_COMMIT_SHA || "local";
   const marker = `<meta name="x-pathfinder-build-sha" content="${sha}"/>`;
   const htmlFiles = await walkHtmlFiles(OUT_DIR);
   for (const filePath of htmlFiles) {
@@ -1139,6 +1139,8 @@ function patchSitemap(sitemapXml) {
   // The 11 November 2026 release (575d93d, 1a472c9) materially changed
   // discovery-call invitations, availability and/or pricing on these core pages.
   const discoveryCallUpdates = new Set(["/", "/fees/", "/contact/", "/psychotherapy-lisbon/", "/trauma-therapy-lisbon/", "/emdr-therapy-lisbon/", "/english-speaking-therapist-lisbon/", "/therapy/emdr/", "/therapy/online/"]);
+  // Contextual English-language links and a dedicated EMDR title/description were revised on 3 December.
+  const seoMetadataUpdates = new Set(["/psychotherapy-lisbon/", "/emdr-therapy-lisbon/"]);
   const updatedRoutes = new Set(["/", "/fees/", "/knowledge-library/", ...KNOWLEDGE_ARTICLE_META.map(article => `/knowledge-library/${article.slug}/`)]);
   const searchContentUpdates = new Set(["/", "/trauma-therapy-lisbon/", "/emdr-therapy-lisbon/", "/therapy/emdr/", "/therapy/online/"]);
   const organicDiscoveryUpdates = new Set(["/", "/journal/", "/psychotherapy-lisbon/", "/english-speaking-therapist-lisbon/", "/emdr-therapy-lisbon/", "/therapy/emdr/", "/knowledge-library/how-does-emdr-work/", "/knowledge-library/what-is-trauma-therapy/", "/knowledge-library/what-happens-in-a-first-therapy-session/", "/knowledge-library/online-therapy/"]);
@@ -1147,7 +1149,7 @@ function patchSitemap(sitemapXml) {
     if (!location) return entry;
     const route = new URL(location).pathname;
     if (!discoveryCallUpdates.has(route) && !updatedRoutes.has(route) && !searchContentUpdates.has(route) && !organicDiscoveryUpdates.has(route)) return entry;
-    const releaseDate = discoveryCallUpdates.has(route) ? "2026-11-11" : organicDiscoveryUpdates.has(route) ? "2026-11-02" : searchContentUpdates.has(route) ? "2026-10-02" : "2026-09-20";
+    const releaseDate = seoMetadataUpdates.has(route) ? "2026-12-03" : discoveryCallUpdates.has(route) ? "2026-11-11" : organicDiscoveryUpdates.has(route) ? "2026-11-02" : searchContentUpdates.has(route) ? "2026-10-02" : "2026-09-20";
     const currentDate = entry.match(/<lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod>/)?.[1];
     const lastmod = currentDate && currentDate > releaseDate ? currentDate : releaseDate;
     return /<lastmod>/.test(entry)
