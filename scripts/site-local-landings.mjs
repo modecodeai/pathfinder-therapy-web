@@ -85,7 +85,8 @@ export const LOCAL_LANDING_PAGES = [
     ],
     links: [
       { href: "/knowledge-library/what-happens-in-a-first-therapy-session/", label: "What happens in a first session?" },
-      { href: "/knowledge-library/online-therapy/", label: "Online therapy in Portugal" }
+      { href: "/knowledge-library/online-therapy/", label: "Online therapy in Portugal" },
+      { href: "/english-speaking-therapist-lisbon/", label: "English-speaking therapist in Lisbon" }
     ]
   },
   {
@@ -131,9 +132,9 @@ export const LOCAL_LANDING_PAGES = [
   },
   {
     route: "/emdr-therapy-lisbon/",
-    title: "EMDR Therapist Lisbon | Pathfinder Therapy",
+    title: "EMDR Therapy Lisbon | English-Speaking Therapist | Pathfinder",
     description:
-      "EMDR therapy in English with Brent Kelly. €95 for 50 minutes, in Lisbon or online across Portugal. Start with a free initial consultation.",
+      "EMDR therapy in English with Brent Kelly in Lisbon or online across Portugal. €95 for 50 minutes. Arrange a 15-minute Discovery Call.",
     serviceName: "EMDR therapy in Lisbon",
     serviceType: "EMDR",
     faqs: EMDR_FAQS,
@@ -176,7 +177,8 @@ export const LOCAL_LANDING_PAGES = [
     ],
     links: [
       { href: "/knowledge-library/how-does-emdr-work/", label: "How does EMDR work?" },
-      { href: "/knowledge-library/what-is-trauma-therapy/", label: "What is trauma therapy?" }
+      { href: "/knowledge-library/what-is-trauma-therapy/", label: "What is trauma therapy?" },
+      { href: "/english-speaking-therapist-lisbon/", label: "English-speaking therapist in Lisbon" }
     ]
   },
   {
