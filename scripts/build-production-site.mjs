@@ -1136,6 +1136,9 @@ function patchSitemap(sitemapXml) {
   }
 
   // Only claim dates for pages materially updated by this release; never use build time.
+  // The 11 November 2026 release (575d93d, 1a472c9) materially changed
+  // discovery-call invitations, availability and/or pricing on these core pages.
+  const discoveryCallUpdates = new Set(["/", "/fees/", "/contact/", "/psychotherapy-lisbon/", "/trauma-therapy-lisbon/", "/emdr-therapy-lisbon/", "/english-speaking-therapist-lisbon/", "/therapy/emdr/", "/therapy/online/"]);
   const updatedRoutes = new Set(["/", "/fees/", "/knowledge-library/", ...KNOWLEDGE_ARTICLE_META.map(article => `/knowledge-library/${article.slug}/`)]);
   const searchContentUpdates = new Set(["/", "/trauma-therapy-lisbon/", "/emdr-therapy-lisbon/", "/therapy/emdr/", "/therapy/online/"]);
   const organicDiscoveryUpdates = new Set(["/", "/journal/", "/psychotherapy-lisbon/", "/english-speaking-therapist-lisbon/", "/emdr-therapy-lisbon/", "/therapy/emdr/", "/knowledge-library/how-does-emdr-work/", "/knowledge-library/what-is-trauma-therapy/", "/knowledge-library/what-happens-in-a-first-therapy-session/", "/knowledge-library/online-therapy/"]);
@@ -1143,8 +1146,10 @@ function patchSitemap(sitemapXml) {
     const location = entry.match(/<loc>([^<]+)<\/loc>/)?.[1];
     if (!location) return entry;
     const route = new URL(location).pathname;
-    if (!updatedRoutes.has(route) && !searchContentUpdates.has(route) && !organicDiscoveryUpdates.has(route)) return entry;
-    const lastmod = organicDiscoveryUpdates.has(route) ? "2026-11-02" : searchContentUpdates.has(route) ? "2026-10-02" : "2026-09-20";
+    if (!discoveryCallUpdates.has(route) && !updatedRoutes.has(route) && !searchContentUpdates.has(route) && !organicDiscoveryUpdates.has(route)) return entry;
+    const releaseDate = discoveryCallUpdates.has(route) ? "2026-11-11" : organicDiscoveryUpdates.has(route) ? "2026-11-02" : searchContentUpdates.has(route) ? "2026-10-02" : "2026-09-20";
+    const currentDate = entry.match(/<lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod>/)?.[1];
+    const lastmod = currentDate && currentDate > releaseDate ? currentDate : releaseDate;
     return /<lastmod>/.test(entry)
       ? entry.replace(/<lastmod>[^<]+<\/lastmod>/, `<lastmod>${lastmod}</lastmod>`)
       : entry.replace("</loc>", `</loc><lastmod>${lastmod}</lastmod>`);
