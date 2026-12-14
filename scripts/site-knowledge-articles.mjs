@@ -14,6 +14,11 @@ export const KNOWLEDGE_ARTICLE_META = [
   {
     slug: "what-is-trauma-therapy",
     sourceFile: "what-is-trauma-therapy.md",
+    modifiedAt: "2026-12-14",
+    sources: [
+      { href: "https://www.nhs.uk/mental-health/conditions/ptsd-post-traumatic-stress-disorder/", label: "NHS guide to PTSD symptoms and treatment options" },
+      { href: "https://www.nice.org.uk/guidance/ng116/chapter/Recommendations", label: "NICE recommendations on assessment and treatment for PTSD" }
+    ],
     faqs: [
       "What is trauma therapy?",
       "Do I need to talk about everything that happened?",
@@ -86,6 +91,11 @@ export const KNOWLEDGE_ARTICLE_META = [
   {
     slug: "online-therapy",
     sourceFile: "online-therapy.md",
+    modifiedAt: "2026-12-14",
+    sources: [
+      { href: "https://www.bacp.co.uk/about-therapy/telephone-and-online-counselling/", label: "BACP guide to online and phone counselling" },
+      { href: "https://pubmed.ncbi.nlm.nih.gov/38499303/", label: "Zandieh and colleagues (2024). A review of therapist-guided remote and in-person CBT" }
+    ],
     faqs: [
       "Can I attend therapy online?",
       "Is online therapy effective?",
@@ -155,7 +165,13 @@ function sectionId(slug, heading) {
 }
 
 function paragraphsToHtml(paragraphs) {
-  return paragraphs.map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join("");
+  return paragraphs.map((paragraph) => {
+    // Keep HTML escaped and only recognise emphasis and local, slash-terminated page links.
+    const inline = escapeHtml(paragraph)
+      .replace(/\*([^*]+)\*/g, "<em>$1</em>")
+      .replace(/\[([^\]]+)\]\((\/(?:[a-z0-9-]+\/)+)\)/g, '<a href="$2">$1</a>');
+    return `<p>${inline}</p>`;
+  }).join("");
 }
 
 function splitParagraphs(text) {
@@ -289,8 +305,11 @@ export function buildKnowledgeArticleBody(article) {
   const contentSections = article.sections
     .map((section) => buildEssaySection(article.slug, section))
     .join("");
+  const updated = article.modifiedAt
+    ? `Article updated <time datetime="${article.modifiedAt}">${new Date(article.modifiedAt).toLocaleDateString("en-GB", { dateStyle: "long", timeZone: "UTC" })}</time>. `
+    : "";
   const sources = article.sources?.length
-    ? `<section class="approachEssay" aria-labelledby="article-sources"><div class="approachEssayInner"><p class="sectionKicker">Further information</p><h2 class="approachSectionTitle" id="article-sources">Sources and guidance</h2><ul class="authorityList">${article.sources.map(source => `<li><a href="${escapeHtml(source.href)}">${escapeHtml(source.label)}</a></li>`).join("")}</ul><p>Article updated <time datetime="${article.modifiedAt}">2 November 2026</time>. This information supports a conversation with a therapist; it is not an individual assessment.</p></div></section>`
+    ? `<section class="approachEssay" aria-labelledby="article-sources"><div class="approachEssayInner"><p class="sectionKicker">Further information</p><h2 class="approachSectionTitle" id="article-sources">Sources and guidance</h2><ul class="authorityList">${article.sources.map(source => `<li><a href="${escapeHtml(source.href)}">${escapeHtml(source.label)}</a></li>`).join("")}</ul><p>${updated}This information can help you prepare questions for your therapist. Your own assessment takes place with a practitioner.</p></div></section>`
     : "";
 
   return `<article class="approachPage">${hero}${buildIntroSection(article.intro)}${contentSections}${sources}${buildFaqSection(article.faqs)}${buildRelatedSection(article.related)}${RELATED_PAGES}</article>`;

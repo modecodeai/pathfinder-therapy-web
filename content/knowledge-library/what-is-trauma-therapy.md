@@ -6,9 +6,9 @@
 
 ---
 
-When people hear the phrase "trauma therapy", many imagine being asked to relive the worst moments of their lives in detail, week after week, until something finally shifts. It is one of the most common fears people bring to a first conversation with me, and it is worth addressing immediately: that is not what trauma therapy is.
+“Will I have to tell you everything that happened?” You may be wondering about that before you even make an appointment. You can start by telling me what you’re finding difficult now and what you hope might change.
 
-Trauma therapy is not about forcing someone to relive painful experiences. It begins by creating enough steadiness for the body and mind to notice what has been carried. Before we go anywhere near what happened, we build the conditions in which it becomes possible to look at it without being overwhelmed by it.
+Some therapies involve returning to a difficult memory in detail. How much you describe aloud depends on the approach. You can ask what a session would involve, how we would prepare and what we would do if you needed to pause.
 
 ## Trauma is not only the event.
 
@@ -24,7 +24,7 @@ Some people arrive with clear memories. They know what happened and can name it,
 
 Others arrive with anxiety, shutdown, anger, shame, exhaustion or a sense of being far away from themselves — without any obvious story attached. They may say things like "nothing that bad ever happened to me" while describing a life organised entirely around staying safe, staying useful or staying invisible.
 
-Both starting points are valid. Trauma does not always announce itself as memory. Sometimes it shows up as a pattern: relationships that repeat, a body that will not settle, a success that never feels safe to enjoy. Trauma therapy can begin from a story or from a symptom. The work finds its shape either way.
+Both starting points are valid. These difficulties can have many causes. We can explore what’s happening in your life without assuming that trauma lies behind it.
 
 ## Trauma therapy begins with safety.
 
@@ -52,9 +52,9 @@ When we understand a pattern as protection, something softens. Self-blame quiete
 
 ## What the work can include.
 
-There is no single method called "trauma therapy". It is an umbrella over several ways of working, and in my practice these are woven together rather than applied one at a time.
+“Trauma therapy” covers several ways of working. For people with post-traumatic stress disorder (PTSD), treatment options include trauma-focused cognitive behavioural therapy (CBT) and eye movement desensitisation and reprocessing (EMDR). The NHS and NICE guidance below describes these options for PTSD. Your experiences, current circumstances and preferences matter when deciding what might fit.
 
-Relational work is the foundation: the steady, repeated experience of being met without judgement, which is itself corrective for anyone whose wounds happened in relationship. Alongside this I draw on Transactional Analysis, which gives us shared language for the patterns and early decisions that grew around what happened. Body-based understanding matters too, because trauma lives in the nervous system as much as in the story — so we pay attention to breath, sensation, grounding and state, not only to words. And where specific memories remain active and intrusive, structured processing such as EMDR can help the nervous system file them as past rather than present.
+In my practice we start by getting to know each other. I draw on [Transactional Analysis](/knowledge-library/transactional-analysis-and-physis/) to explore patterns you’ve noticed in relationships. We may also pay attention to how you breathe, the moment your shoulders tighten or what helps you feel present again. If we consider [EMDR](/therapy/emdr/), we take time for assessment and preparation before working on specific memories.
 
 Which of these leads at any given moment depends on you — your history, your pace, and what your system can use. The method is never more important than the relationship.
 
@@ -68,9 +68,9 @@ Integration is a good word for the destination. Not forgetting, not erasing, but
 
 ## How long does it take?
 
-Honestly: it varies, and anyone who promises a fixed timetable is selling something. A single overwhelming event in an otherwise supported life may resolve in focused, relatively brief work. Trauma that began early and ran for years — the kind that shaped how you attach, trust and feel — usually needs a longer relationship, because what was learned over years is relearned over time, not over weekends.
+Some people want to focus on a particular event. Others want time to understand experiences that happened over many years. How long we work together depends on what you want help with, what else is happening in your life and how you’re finding the sessions.
 
-What I can promise is that we review the work together, openly, and that you will never be strung along. The pace belongs to you.
+You can ask how we’ll review progress, raise concerns about the pace and discuss whether you’d like to continue.
 
 ## You do not need to be ready.
 

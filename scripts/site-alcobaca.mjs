@@ -89,9 +89,6 @@ export async function applyAlcobacaPractice(root) {
         .replace('In person in Lisbon or securely online across Portugal, with EMDR offered where clinically appropriate.','In person in Lisbon, in nature at our Alcobaça practice, or securely online across Portugal. EMDR is offered where clinically appropriate.')
         .replace('<strong>Central Lisbon & online</strong>','<strong>Lisbon, Alcobaça &amp; online</strong>')
         .replace(/<a\b[^>]*>Find the practice ↗<\/a>/,'<a href="/contact/">Explore our locations →</a>');
-      html = meta(html,'description','English-speaking psychotherapy and EMDR with Brent Kelly in Lisbon, nature-based therapy with Eco-TA in Alcobaça, and secure online sessions across Portugal.');
-      html = meta(html,'og:description','English-speaking psychotherapy in Lisbon, nature-based therapy with Eco-TA in Alcobaça, and online sessions across Portugal.',true);
-      html = meta(html,'twitter:description','English-speaking psychotherapy in Lisbon, nature-based therapy with Eco-TA in Alcobaça, and online sessions across Portugal.');
     } else if (linkedRoutes.has(route)) {
       html = html.replace('</main>',feature()+'</main>');
     }

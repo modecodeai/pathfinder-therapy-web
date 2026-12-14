@@ -70,4 +70,6 @@ And the skills you already have transfer better than you might think. The self-d
 
 One more thing, because it stops many veterans at the door: coming to therapy does not mean surrendering your identity to a diagnosis or sitting in a circle talking about feelings on command. In my room the work is straightforward, paced and purposeful — closer to a debrief that finally includes the human being, not just the mission. We go at the speed your system can use, we stop when stopping is right, and nothing is opened without a plan for closing it.
 
+If you’re finding it hard to adjust to civilian life, you can bring that to [individual therapy](/therapy/individual/). If memories of your service keep intruding on everyday life, you can also ask about [trauma therapy in Lisbon or online across Portugal](/trauma-therapy-lisbon/) and what it would involve for you.
+
 You found your way through service. There is a way through this too, and you do not have to find it alone.

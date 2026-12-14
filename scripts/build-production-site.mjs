@@ -125,30 +125,26 @@ const ATTRIBUTION_SCRIPT = `<script id="pathfinder-lead-attribution">
 
   capture();
 
+  // Keep the link's original destination, including referral and enquiry anchors.
+  function decorateLink(link) {
+    var href = link.getAttribute("href");
+    if (!href) return;
+    var internal = href.startsWith("/") && link.origin === window.location.origin &&
+      ["/contact", "/contact/", "/start", "/start/", "/book", "/book/"].includes(link.pathname);
+    var booking = link.origin === "https://booking.pathfindertherapy.com" &&
+      ["/book", "/book/enquiry"].includes(link.pathname);
+    if (!internal && !booking) return;
+    var nextHref = appendAttribution(href);
+    if (nextHref !== href) link.setAttribute("href", nextHref);
+  }
+
   document.addEventListener("click", function (event) {
     var link = event.target.closest("a[href]");
-    if (!link) return;
-    var href = link.getAttribute("href");
-    if (!href || href.indexOf("mailto:") === 0 || href.indexOf("tel:") === 0) return;
-    var target = new URL(href, window.location.origin);
-    if (target.origin === "https://booking.pathfindertherapy.com" && target.pathname === "/book") {
-      link.setAttribute("href", appendAttribution(href));
-      return;
-    }
-    if (target.origin !== window.location.origin) return;
-    if (href.indexOf("/contact") === 0 || href.indexOf("/start") === 0 || href.indexOf("/book") === 0) {
-      var nextHref = appendAttribution(href);
-      if (nextHref !== href) link.setAttribute("href", nextHref);
-    }
+    if (link) decorateLink(link);
   });
 
   document.addEventListener("DOMContentLoaded", function () {
-    document.querySelectorAll('a[href^="https://booking.pathfindertherapy.com/book"]').forEach(function (link) {
-      link.setAttribute("href", appendAttribution(link.getAttribute("href")));
-    });
-    document.querySelectorAll('a[href="/contact/"], a[href="/contact/#contact-form"]').forEach(function (link) {
-      link.setAttribute("href", appendAttribution("/start/"));
-    });
+    document.querySelectorAll('a[href^="https://booking.pathfindertherapy.com/book"]').forEach(decorateLink);
   });
 })();
 </script>`;
@@ -208,7 +204,7 @@ const FORM_ENHANCEMENT_SCRIPT = `<script id="pathfinder-form-enhancement">
       });
     });
 
-    document.querySelectorAll('a[href*="wa.me"]').forEach(function (link) {
+    document.querySelectorAll('a[href^="https://wa.me/"]').forEach(function (link) {
       link.addEventListener("click", function () {
         track("whatsapp_click", bodySource());
       });
@@ -397,12 +393,12 @@ function patchHtml(html, { robots = null, title = null, canonical = null, descri
   }
 
   if (description) {
-    next = next.replace(/<meta name="description" content="[^"]*"\/>/g, "");
+    next = next.replace(/<meta name="description" content="[^"]*"\s*\/?>/g, "");
     next = next.replace("</head>", `<meta name="description" content="${description}"/>\n</head>`);
   }
 
   if (canonical) {
-    next = next.replace(/<link rel="canonical" href="[^"]*"\/>/g, "");
+    next = next.replace(/<link rel="canonical" href="[^"]*"\s*\/?>/g, "");
     next = next.replace("</head>", `<link rel="canonical" href="${canonical}"/>\n</head>`);
   }
 
@@ -776,8 +772,10 @@ const ABOUT_PAGE_CSS = `<style id="pathfinder-about-team">
 .pfAboutPage { display: grid; gap: 0; }
 .pfAboutHero { padding: clamp(36px, 6vw, 72px) var(--pf-space-inline); border-bottom: 1px solid rgba(246,242,234,.08); }
 .pfAboutHeroInner { max-width: 1180px; margin: 0 auto; display: grid; gap: 16px; }
-.pfAboutHero .pfSectionTitle { max-width: 14ch; }
+.pfAboutHero .pfSectionTitle { max-width: 25ch; text-wrap: balance; }
 .pfAboutHero .pfSectionLead { max-width: 46rem; }
+.pfAboutHero a { color: inherit; text-decoration: underline; text-underline-offset: .2em; }
+.pfAboutHero a:hover, .pfAboutHero a:focus-visible { color: var(--pf-linen); }
 .pfAboutNote { margin: 4px 0 0; max-width: 54rem; font-family: var(--pf-font-sans); font-size: var(--pf-text-body-sm); line-height: var(--pf-leading-body); color: var(--pf-linen-muted); }
 .pfTeamSection { padding: clamp(40px, 6vw, 72px) var(--pf-space-inline); background: var(--pf-parchment); color: var(--pf-stone); }
 .pfTeamInner { max-width: 1180px; margin: 0 auto; display: grid; gap: 28px; }
@@ -807,6 +805,10 @@ const ABOUT_PAGE_CSS = `<style id="pathfinder-about-team">
 </style>`;
 
 function buildAboutPage(shellHtml) {
+  const heading = "Meet Brent Kelly and the Pathfinder Therapy team";
+  const description =
+    "Meet Brent Kelly for therapy in Lisbon and online, Tim Felton for online EMDR in the UK and Sophie Gidley for online couples therapy.";
+  const canonical = "https://www.pathfindertherapy.com/about/";
   const therapists = [
     {
       name: "Brent Kelly",
@@ -815,7 +817,7 @@ function buildAboutPage(shellHtml) {
       image: "/assets/images/team/brent-kelly.jpeg",
       alt: "Brent Kelly, therapist at Pathfinder Therapy Lisbon",
       summary:
-        "Brent leads Pathfinder Therapy in Lisbon and holds the face-to-face clinical space for clients who want to meet in person.",
+        "Brent leads Pathfinder Therapy. He meets adults at the Lisbon clinic, at our nature-based practice in Alcobaça and online.",
       detail:
         "His work is relational, trauma-informed and grounded in Transactional Analysis, EMDR and careful attention to attachment, identity, anxiety and life transitions.",
       tags: ["EATA registered", "ITAA member", "EMDR Therapist", "Transactional Analysis"]
@@ -868,9 +870,9 @@ function buildAboutPage(shellHtml) {
 <section class="pfAboutHero" aria-labelledby="about-title">
   <div class="pfAboutHeroInner">
     <p class="pfKicker">About Pathfinder Therapy</p>
-    <h1 class="pfSectionTitle" id="about-title">A Lisbon clinic, with a carefully held online team.</h1>
-    <p class="pfSectionLead">Brent Kelly is an English-speaking therapist offering trauma-informed psychotherapy, EMDR and Transactional Analysis in Lisbon and online across Portugal. He leads Pathfinder Therapy and holds face-to-face therapy at the Lisbon clinic. Trusted therapists Tim Felton and Sophie Gidley also support online provision.</p>
-    <p class="pfAboutNote">For people looking for therapy in Lisbon, Brent remains the local point of contact and the therapist available for face-to-face work. Tim and Sophie extend Pathfinder's online provision only.</p>
+    <h1 class="pfSectionTitle" id="about-title">${heading}</h1>
+    <p class="pfSectionLead">Brent Kelly is an English-speaking therapist offering <a href="/therapy/individual/">individual psychotherapy</a> and <a href="/emdr-therapy-lisbon/">EMDR in Lisbon</a>. You can also meet Brent online across Portugal or at our <a href="/nature-based-therapy-alcobaca/">nature-based practice in Alcobaça</a>.</p>
+    <p class="pfAboutNote">Tim Felton and Brent offer <a href="/online-emdr-therapy-uk/">online EMDR for adults in the UK</a>. Sophie Gidley offers <a href="/therapy/couples/">online couples therapy</a>.</p>
   </div>
 </section>
 <section class="pfTeamSection" aria-labelledby="team-title">
@@ -878,7 +880,7 @@ function buildAboutPage(shellHtml) {
     <div class="pfTeamIntro">
       <p class="pfKicker">The team</p>
       <h2 id="team-title">Who you may work with</h2>
-      <p>The team is deliberately small. Brent holds the Lisbon clinic and online work, Tim supports online therapy, and Sophie brings a specialist online couples therapy route.</p>
+      <p>Brent sees clients in person and online. Tim and Sophie work online only.</p>
     </div>
     <div class="pfTeamGrid">${teamCards}</div>
   </div>
@@ -887,16 +889,16 @@ function buildAboutPage(shellHtml) {
   <div class="pfAboutBoundaryInner">
     <div>
       <p class="pfKicker">Lisbon and online</p>
-      <h2 class="pfSectionTitle" id="clinic-boundary-title">Clear routes into care.</h2>
+      <h2 class="pfSectionTitle" id="clinic-boundary-title">Who will I speak to first?</h2>
     </div>
-    <p>If you are looking for therapy in Lisbon, Brent is the therapist you will meet face to face at the clinic. If online therapy is a better fit, Brent can help identify whether Tim or Sophie is the appropriate route, including Sophie for online couples work.</p>
+    <p>Your 15-minute Discovery Call is with Brent. You can tell him what brings you here, ask about a particular therapist and check current availability. The call is separate from a paid session and does not guarantee a place or a start date.</p>
   </div>
 </section>
 <section class="lpEndCta" aria-labelledby="about-next-step">
   <div class="lpEndCtaInner">
     <p class="pfKicker">Next step</p>
     <h2 class="pfSectionTitle" id="about-next-step">Meet the right therapist.</h2>
-    <p class="pfSectionLead">Book an initial consultation or send an enquiry if you want to ask which route fits best: Brent in Lisbon, or online therapy through Pathfinder.</p>
+    <p class="pfSectionLead">Arrange a Discovery Call or send a question first if you are unsure who to see.</p>
     <div class="lpHeroActions">
       <a class="lpPrimaryCta" href="${BOOKING_PATH}">${BOOKING_LABEL}</a>
       <a class="lpSecondaryCta" href="${ENQUIRY_PATH}">${ENQUIRY_LABEL}</a>
@@ -907,14 +909,21 @@ function buildAboutPage(shellHtml) {
 
   const schema = `${ABOUT_PAGE_CSS}
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"AboutPage","name":"About Pathfinder Therapy","url":"https://www.pathfindertherapy.com/about/","about":{"@type":"MedicalBusiness","name":"Pathfinder Therapy","address":{"@type":"PostalAddress","addressLocality":"Lisboa","addressCountry":"PT"}}}
+${JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    name: heading,
+    description,
+    url: canonical,
+    about: { "@id": "https://www.pathfindertherapy.com/#medical-business" },
+    mainEntity: therapists.map(({ name }) => ({ "@id": `${canonical}#${name.toLowerCase().replaceAll(" ", "-")}` }))
+  })}
 </script>`;
 
   return buildInteriorPageV2(shellHtml, {
-    title: "Brent Kelly & the Team | Trauma Therapy in Lisbon & Online",
-    description:
-      "Meet Brent Kelly, an English-speaking trauma therapist in Lisbon offering psychotherapy and EMDR, and Pathfinder's online therapy team.",
-    canonical: "https://www.pathfindertherapy.com/about/",
+    title: "Brent Kelly & Team | Pathfinder Therapy Lisbon",
+    description,
+    canonical,
     mainInner,
     schema
   });
@@ -1040,7 +1049,7 @@ function buildFeesPage(shellHtml) {
       <tr><th scope="row"><a href="#fees-couples">Couples therapy</a></th><td>90 min</td><td>€170</td></tr>
       <tr><th scope="row"><a href="/online-emdr-therapy-uk/">EMDR · UK, online only</a></th><td>60 min</td><td>£80</td></tr>
     </tbody></table>
-    <p>The free initial conversation is separate from a paid therapy session. There is no obligation to continue.</p>
+    <p>A <a href="#fees-consultation">15-minute Discovery Call</a> is separate from a paid therapy session. There is no obligation to continue.</p>
   </div>
 </section>
 <section class="approachEssay" aria-labelledby="fees-individual">
@@ -1048,7 +1057,7 @@ function buildFeesPage(shellHtml) {
     <h2 class="approachSectionTitle" id="fees-individual">Individual therapy</h2>
     <div class="approachBody">
       <p><strong>€95</strong> for a 50-minute session.</p>
-      <p>Trauma-informed psychotherapy for adults — in person at our Lisbon clinic or securely online.</p>
+      <p>Brent offers <a href="/therapy/individual/">individual therapy for adults</a> at our Lisbon clinic and <a href="/therapy/online/">online across Portugal</a>.</p>
     </div>
   </div>
 </section>
@@ -1057,7 +1066,7 @@ function buildFeesPage(shellHtml) {
     <h2 class="approachSectionTitle" id="fees-emdr">EMDR</h2>
     <div class="approachBody">
       <p><strong>€95</strong> for a 50-minute session.</p>
-      <p>Eye Movement Desensitisation and Reprocessing within broader trauma-informed psychotherapy, where clinically appropriate.</p>
+      <p>Brent offers <a href="/emdr-therapy-lisbon/">EMDR in Lisbon and online in Portugal</a> where clinically appropriate. Read about <a href="/therapy/emdr/">assessment and preparation for EMDR</a>.</p>
     </div>
   </div>
 </section>
@@ -1066,15 +1075,15 @@ function buildFeesPage(shellHtml) {
     <h2 class="approachSectionTitle" id="fees-couples">Couples therapy</h2>
     <div class="approachBody">
       <p><strong>€170</strong> for a 90-minute session.</p>
-      <p>Relational therapy for couples navigating conflict, disconnection, and repeating patterns. Online couples therapy is offered through Sophie Gidley; Lisbon face-to-face enquiries are discussed separately with Brent.</p>
+      <p>Sophie Gidley offers <a href="/therapy/couples/">online couples therapy</a>. You can ask Brent separately about face-to-face work in Lisbon.</p>
     </div>
   </div>
 </section>
 <section class="approachEssay" aria-labelledby="fees-consultation">
   <div class="approachEssayInner">
-    <h2 class="approachSectionTitle" id="fees-consultation">Initial consultation</h2>
+    <h2 class="approachSectionTitle" id="fees-consultation">Discovery Call</h2>
     <div class="approachBody">
-      <p>You can <a href="${BOOKING_PATH}">arrange an initial consultation directly</a> or <a href="${ENQUIRY_PATH}">send an enquiry first</a>. Brent will reply within one working day to confirm fees, format, therapist and next steps.</p>
+      <p>You can <a href="${BOOKING_PATH}">book a 15-minute Discovery Call</a> or <a href="${ENQUIRY_PATH}">send an enquiry first</a>. Ask Brent about fees, who you would see and current availability. A call does not guarantee a therapy place or start date.</p>
     </div>
   </div>
 </section>
@@ -1141,6 +1150,14 @@ function patchSitemap(sitemapXml) {
   const discoveryCallUpdates = new Set(["/", "/fees/", "/contact/", "/psychotherapy-lisbon/", "/trauma-therapy-lisbon/", "/emdr-therapy-lisbon/", "/english-speaking-therapist-lisbon/", "/therapy/emdr/", "/therapy/online/"]);
   // Contextual English-language links and a dedicated EMDR title/description were revised on 3 December.
   const seoMetadataUpdates = new Set(["/psychotherapy-lisbon/", "/emdr-therapy-lisbon/"]);
+  // Substantive page, pricing and guidance changes, excluding shared navigation and style changes.
+  const decemberReview = new Set([
+    "/", "/about/", "/therapy/", "/approach/", "/fees/", "/english-speaking-therapist-lisbon/",
+    "/therapy/individual/", "/therapy/online/", "/therapy/emdr/",
+    "/knowledge-library/transactional-analysis-and-physis/", "/knowledge-library/what-is-trauma-therapy/",
+    "/knowledge-library/can-therapy-help-anxiety/", "/knowledge-library/online-therapy/",
+    "/knowledge-library/veterans-and-trauma/"
+  ]);
   const updatedRoutes = new Set(["/", "/fees/", "/knowledge-library/", ...KNOWLEDGE_ARTICLE_META.map(article => `/knowledge-library/${article.slug}/`)]);
   const searchContentUpdates = new Set(["/", "/trauma-therapy-lisbon/", "/emdr-therapy-lisbon/", "/therapy/emdr/", "/therapy/online/"]);
   const organicDiscoveryUpdates = new Set(["/", "/journal/", "/psychotherapy-lisbon/", "/english-speaking-therapist-lisbon/", "/emdr-therapy-lisbon/", "/therapy/emdr/", "/knowledge-library/how-does-emdr-work/", "/knowledge-library/what-is-trauma-therapy/", "/knowledge-library/what-happens-in-a-first-therapy-session/", "/knowledge-library/online-therapy/"]);
@@ -1148,8 +1165,13 @@ function patchSitemap(sitemapXml) {
     const location = entry.match(/<loc>([^<]+)<\/loc>/)?.[1];
     if (!location) return entry;
     const route = new URL(location).pathname;
-    if (!discoveryCallUpdates.has(route) && !updatedRoutes.has(route) && !searchContentUpdates.has(route) && !organicDiscoveryUpdates.has(route)) return entry;
-    const releaseDate = seoMetadataUpdates.has(route) ? "2026-12-03" : discoveryCallUpdates.has(route) ? "2026-11-11" : organicDiscoveryUpdates.has(route) ? "2026-11-02" : searchContentUpdates.has(route) ? "2026-10-02" : "2026-09-20";
+    const releaseDate = decemberReview.has(route) ? "2026-12-14"
+      : seoMetadataUpdates.has(route) ? "2026-12-03"
+      : discoveryCallUpdates.has(route) ? "2026-11-11"
+      : organicDiscoveryUpdates.has(route) ? "2026-11-02"
+      : searchContentUpdates.has(route) ? "2026-10-02"
+      : updatedRoutes.has(route) ? "2026-09-20" : null;
+    if (!releaseDate) return entry;
     const currentDate = entry.match(/<lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod>/)?.[1];
     const lastmod = currentDate && currentDate > releaseDate ? currentDate : releaseDate;
     return /<lastmod>/.test(entry)
@@ -1298,7 +1320,13 @@ async function main() {
       contactHtml = html;
     }
     for (const asset of extractAssetPaths(html)) assetPaths.add(asset);
-    let patched = applyShellV2(patchHtml(html), route);
+    const metadata = route === "/therapy/" ? {
+      title: "Therapy in Lisbon & Online | Pathfinder Therapy",
+      description:
+        "Explore individual therapy, EMDR and online couples therapy in English. Find our Lisbon clinic, compare fees and ask about availability.",
+      canonical: "https://www.pathfindertherapy.com/therapy/"
+    } : undefined;
+    let patched = applyShellV2(patchHtml(html, metadata), route);
     patched = applySprint3Transforms(patched, route);
     patched = stripHydrationScripts(patched);
     await writeRoute(PREVIEW_ORIGIN, route, patched);
@@ -1321,9 +1349,9 @@ async function main() {
 
   let homePageV2 = stripHydrationScripts(
     patchHtml(buildHomePageV2(homeHtml), {
-      title: "Trauma Therapy & EMDR in Lisbon and Online | Pathfinder Therapy",
+      title: "Pathfinder Therapy Lisbon | English-Speaking Therapy & EMDR",
       description:
-        "English-speaking trauma therapy and EMDR with Brent Kelly in Lisbon and online across Portugal. Explore UK online EMDR with Brent Kelly or Tim Felton.",
+        "Meet Brent Kelly for English-speaking psychotherapy and EMDR in Lisbon or online across Portugal. See fees, directions and how to arrange a 15-minute Discovery Call.",
       canonical: "https://www.pathfindertherapy.com/"
     })
   );
@@ -1490,6 +1518,8 @@ async function main() {
     await writeFile(file, applyDiscoveryCallCopy(await readFile(file, "utf8")).replaceAll("€75", "€95").replaceAll("€120", "€170").replaceAll("EUR75", "EUR95").replaceAll("EUR 75", "EUR 95").replaceAll('"price":"75","priceCurrency":"EUR"', '"price":"95","priceCurrency":"EUR"'), "utf8");
   }
   await optimiseStaticSite(OUT_DIR);
+  // Cloudflare Pages uses this file for unmatched paths instead of serving the homepage.
+  await cp(path.join(repoRoot, "public", "404.html"), path.join(OUT_DIR, "404.html"));
 
   console.log(`Production build written to ${OUT_DIR}`);
 }

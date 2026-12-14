@@ -26,7 +26,8 @@ const contentChecks = [
   {
     route: "/",
     test: (html) =>
-      html.includes("English-speaking psychotherapy in") && html.includes("Lisbon.") &&
+      html.replaceAll("&amp;", "&").includes("<title>Pathfinder Therapy Lisbon | English-Speaking Therapy & EMDR</title>") &&
+      html.replace(/<br\s*\/?>/gi, " ").includes("English-speaking psychotherapy in") && html.includes("Lisbon.") &&
       !html.includes("Choose the route that suits you") &&
       html.includes("nature around you.") &&
       html.includes(`href="${nativeBookingUrl}"`) &&
@@ -51,6 +52,8 @@ const contentChecks = [
   {
     route: "/therapy/",
     test: (html) =>
+      html.replaceAll("&amp;", "&").includes("<title>Therapy in Lisbon & Online | Pathfinder Therapy</title>") &&
+      html.includes('class="pfTherapyChoices"') && html.includes("Santo António") &&
       html.includes("Take the next step") &&
       html.includes("Choose a consultation time") &&
       !html.includes("Begin with a conversation") &&
@@ -63,8 +66,9 @@ const contentChecks = [
   {
     route: "/about/",
     test: (html) =>
-      html.includes("A Lisbon clinic, with a carefully held online team.") &&
-      html.includes("Tim Felton and Sophie Gidley") &&
+      html.replaceAll("&amp;", "&").includes("<title>Brent Kelly & Team | Pathfinder Therapy Lisbon</title>") &&
+      html.includes("Meet Brent Kelly and the Pathfinder Therapy team") &&
+      html.includes("Tim Felton") && html.includes("Sophie Gidley") &&
       !html.includes('<aside class="lpBookingPanel"')
   },
   {

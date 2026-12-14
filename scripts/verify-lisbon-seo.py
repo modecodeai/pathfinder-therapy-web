@@ -76,6 +76,29 @@ for file, page in pages.items():
             check(unquote(url.fragment) in pages[target].ids, f'missing anchor {link}')
     if route in ('/', '/psychotherapy-lisbon/', '/trauma-therapy-lisbon/', '/emdr-therapy-lisbon/', '/english-speaking-therapist-lisbon/'):
         check(not any(k == 'robots' and 'noindex' in v for k, v in page.metas), 'public landing must be indexable')
+    if route in ('/therapy/individual/', '/therapy/online/', '/therapy/emdr/', '/therapy/couples/'):
+        fees = '170' if route == '/therapy/couples/' else '95'
+        services = [s for s in page.schemas if isinstance(s, dict) and s.get('@type') == 'Service']
+        check(len(services) == 1, 'expected a single Service schema')
+        for service in services:
+            offer = service.get('offers', {})
+            pricing = offer.get('priceSpecification', offer)
+            check(pricing.get('priceCurrency') == 'EUR' and str(pricing.get('minPrice', pricing.get('price'))) == fees,
+                  'structured offer price must match the advertised fee')
+        if route == '/therapy/emdr/':
+            question = 'How do I find out whether EMDR is right for me?'
+            questions = [q.get('name') for s in page.schemas if isinstance(s, dict) and s.get('@type') == 'FAQPage'
+                         for q in s.get('mainEntity', [])]
+            check(questions.count(question) == 1 and file.read_text().count(question) == 2,
+                  'EMDR suitability question must appear once in the page and once in FAQ schema')
+missing = root / '404.html'
+if not missing.is_file():
+    errors.append('Missing top-level 404.html for Cloudflare Pages')
+else:
+    page = Page()
+    page.feed(missing.read_text())
+    if page.h1 != 1 or ('robots', 'noindex') not in page.metas or '/' not in page.links:
+        errors.append('404.html needs a heading, noindex and a link home')
 # The sitemap must describe exactly the indexable built pages, without redirects or assets.
 indexable = {
     'https://www.pathfindertherapy.com/' + file.relative_to(root).as_posix().removesuffix('index.html')

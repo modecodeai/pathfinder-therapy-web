@@ -50,12 +50,12 @@ export function buildLocationBlock({ headingId = "clinic-location", compact = fa
     <div class="lpLocationBlock">
       <div class="lpLocationDetails">
         <p><strong>${CLINIC.name}</strong><br>${CLINIC.street}<br>${CLINIC.postalCode} ${CLINIC.locality}, ${CLINIC.country}</p>
-        <p>In the <strong>Avenidas Novas</strong> area of central Lisbon — close to Marquês de Pombal, Picoas, and Príncipe Real.</p>
+        <p>The clinic is in <strong>Santo António</strong>, central Lisbon, near Avenida da Liberdade. Please arrange an appointment before visiting.</p>
         <p><strong>Getting here</strong></p>
         <ul class="lpLocationList">
-          <li><strong>Metro:</strong> Marquês de Pombal (blue &amp; yellow lines) or Picoas — about 8–10 minutes on foot</li>
-          <li><strong>Bus:</strong> Avenida da República and nearby stops on the main north–south routes</li>
-          <li><strong>Online:</strong> Secure sessions across Portugal if travel or schedule makes in-person sessions difficult</li>
+          <li>Take the Metro to <strong>Avenida</strong> (Blue Line) or <strong>Marquês de Pombal</strong> (Blue and Yellow lines).</li>
+          <li>Look for number 76 on Rua Rodrigues Sampaio. The clinic is on the first floor.</li>
+          <li>If you have questions about access, please ask before you travel.</li>
         </ul>
         <p><a class="lpLocationMapLink" href="${CLINIC.directionsUrl}" target="_blank" rel="noopener noreferrer">Get directions on Google Maps →</a></p>
       </div>
@@ -80,12 +80,8 @@ export function injectLocationStyles(html) {
 }
 
 export function enhanceTherapyLocationSection(mainInner) {
-  if (mainInner.includes("lpLocationSection")) {
-    return mainInner;
-  }
-
   const locationSection =
-    /<section class="approachEssay" aria-labelledby="therapy-location">[\s\S]*?<\/section>/;
+    /<section\b[^>]*aria-labelledby="therapy-location"[^>]*>[\s\S]*?<\/section>/;
   if (locationSection.test(mainInner)) {
     return mainInner.replace(locationSection, buildLocationBlock({ headingId: "therapy-location" }));
   }

@@ -30,7 +30,7 @@ Physis is an old Greek word for nature, growth, the force that makes things beco
 
 I have seen physis in every person I have ever worked with, without exception. It is there in the very act of searching for a therapist, in the discomfort that says *this is no longer enough*, in the stubborn, sometimes exhausted refusal to fully give up on life going differently. Even symptoms often contain it: the breakdown that was, in truth, a bid for a different life.
 
-In TA, physis describes the natural movement towards healing and growth. Therapy does not create that movement. It creates the conditions in which it can begin again.
+In TA, physis describes the natural movement towards healing and growth. The idea is central to [our approach to therapy](/approach/). Therapy does not create that movement. It creates the conditions in which it can begin again.
 
 That sentence carries my whole philosophy of the work. I am not the source of your growth, and no therapist is. The drive is already in you — it has simply been blocked, discouraged, or pressed into the service of mere survival. The work of therapy is to find where the growth got blocked, understand what the block once protected, and let the movement resume.
 
@@ -44,7 +44,7 @@ Seen this way, some of the most puzzling patterns — picking fights when things
 
 ## How TA works in the room.
 
-In practice, TA therapy is relational and collaborative. We use the ideas together, out loud — nothing is diagnosed at you from behind a screen of jargon. We contract clearly for what you want to change, because in TA the client's own goal, not the therapist's theory, steers the work.
+In [individual therapy](/therapy/individual/), we try these ideas out together. Does the word “script” help you make sense of something that keeps happening? If it doesn’t, we look for words that fit your experience. We agree what you want to change and how you’ll recognise it.
 
 And because script was learned in relationship, it changes in relationship. The therapy relationship itself becomes the place where the old pattern shows up — the deference, the testing, the bracing for criticism — and where, this time, something different happens. New experience, repeated, is what rewrites old conclusions. Insight draws the map; the relationship walks the territory.
 

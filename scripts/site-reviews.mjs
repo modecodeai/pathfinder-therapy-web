@@ -1,6 +1,6 @@
 export const GOOGLE_FEEDBACK_URL = "https://share.google/9avIEL6pz3bn4kETg";
 
-export const LOCALLISTA_URL = "https://www.locallista.com";
+export const LOCALLISTA_URL = "https://www.locallista.com/en/lis/business/1768931301";
 export const LOCALLISTA_BADGE_PATH = "/assets/images/locallista-lis-signature-default.svg";
 
 export const REVIEWS_CSS = `<style id="pathfinder-public-feedback">

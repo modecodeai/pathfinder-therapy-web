@@ -47,6 +47,12 @@ export const SPRINT2_CSS = `${REVIEWS_CSS}
 .lpTherapyEnquiryNote { margin: 16px 0 0; font-size: 14px; line-height: 1.65; color: rgba(246,242,234,.72); }
 .lpTherapyEnquiryNote a { color: #d9b777; font-weight: 600; text-decoration: none; }
 .lpTherapyEnquiryNote a:hover { text-decoration: underline; }
+#therapy-title { max-width: 18ch; font-size: clamp(2.1rem, 4vw, 3.6rem); line-height: 1.08; text-wrap: balance; }
+#therapy-title + .approachHeroText a { color: #d9b777; text-decoration: underline; text-underline-offset: .2em; }
+.pfTherapyChoices { display: grid; margin-block: 16px; }
+.pfTherapyChoices a { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 46px; padding-block: 8px; border-bottom: 1px solid rgba(246,242,234,.18); font-family: var(--pf-font-sans); font-size: 1rem; line-height: 1.45; }
+.pfTherapyChoices a::after { content: "→"; }
+#therapy-title + .approachHeroText a:hover, #therapy-title + .approachHeroText a:focus-visible { color: #f6f2ea; }
 .pfPilotBadge { display: inline-flex; align-items: center; width: fit-content; min-height: 28px; padding: 4px 12px; border-radius: 999px; border: 1px solid rgba(200,154,88,.4); background: rgba(200,154,88,.1); color: #d9b777; font-size: 0.6875rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
 .lpStepsSection { display: grid; gap: 20px; }
 .lpStepsGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
@@ -85,6 +91,8 @@ export const SPRINT2_CSS = `${REVIEWS_CSS}
 .lpLocalBody ul { margin: 0; padding-left: 1.2rem; display: grid; gap: 8px; }
 .lpLocalBody a { color: #d9b777; text-decoration: none; }
 .lpLocalBody a:hover { text-decoration: underline; }
+.feesPage p a, .feesPage th a, .lpArticleContent .approachBody a, .lpArticleContent .authorityList a,
+.approachLifeForce .approachBody a { color: inherit; text-decoration: underline; text-underline-offset: .2em; }
 .lpGeoGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .lpGeoCard { padding: 18px; border: 1px solid rgba(200,154,88,.22); border-radius: 14px; background: rgba(200,154,88,.06); display: grid; gap: 8px; }
 .lpGeoCard h3 { margin: 0; font-size: 1rem; font-weight: 600; }

@@ -60,4 +60,4 @@ One caution, offered kindly: beware of treating avoidance as progress. Avoidance
 
 ## Beginning.
 
-You do not need a diagnosis, a crisis or a clear explanation to start. Arriving with "I'm tired of feeling like this" is enough. From there, we work at a pace your nervous system can actually use — because a therapy for anxiety should never itself feel like a threat.
+You do not need a diagnosis, a crisis or a clear explanation to start. Arriving with "I'm tired of feeling like this" is enough. In [individual therapy](/therapy/individual/), we can start with one part of your day that anxiety makes harder and explore what you’d like to be able to do differently.

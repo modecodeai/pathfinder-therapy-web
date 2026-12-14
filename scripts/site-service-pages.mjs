@@ -18,6 +18,7 @@ export const SERVICE_PAGE_CSS = `<style id="pathfinder-service-pages">
 .pfServiceMainInner { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(280px, .85fr); gap: clamp(28px, 4vw, 40px); align-items: start; }
 .pfServiceCopy { display: grid; gap: 18px; }
 .pfServiceCopy p { margin: 0; font-family: var(--pf-font-sans); font-size: var(--pf-text-body); line-height: var(--pf-leading-body); color: var(--pf-stone-muted); }
+.pfServiceCopy p a { color: var(--pf-stone); text-decoration: underline; text-underline-offset: .2em; }
 .pfServiceCopy h2 { margin: 24px 0 8px; font-family: var(--pf-font-serif); font-size: 1.5rem; color: var(--pf-stone); }
 .pfServiceFaq { display: grid; gap: 14px; }
 .pfServiceFaqItem { display: grid; gap: 8px; padding-top: 16px; border-top: 1px solid var(--pf-border-light); }
@@ -78,9 +79,7 @@ export const SERVICE_PAGES = [
     heroLead: "A steady one-to-one space to make sense of what you carry — and to move differently through it.",
     image: "/assets/images/understanding.webp",
     imageAlt: "Atmospheric forest path — individual therapy at Pathfinder Therapy Lisbon",
-    fee: "€95",
-    feeFrom: true,
-    minPrice: "75",
+    minPrice: "95",
     priceCurrency: "EUR",
     duration: "50 minutes",
     format: "In person at the Lisbon clinic or securely online across Portugal.",
@@ -114,7 +113,6 @@ export const SERVICE_PAGES = [
     heroLead: "Relational work for couples navigating conflict, disconnection, and repeating patterns.",
     image: "/assets/images/working-together.webp",
     imageAlt: "Warm therapy room — online couples therapy through Pathfinder Therapy",
-    fee: "€170",
     price: "170",
     priceCurrency: "EUR",
     duration: "90 minutes",
@@ -148,7 +146,6 @@ export const SERVICE_PAGES = [
     heroLead: "A guide to beginning EMDR with Brent Kelly, from the first conversation to agreeing a plan and reviewing the work together.",
     image: "/assets/images/hero-01.webp",
     imageAlt: "Atmospheric landscape — EMDR within trauma-informed psychotherapy",
-    fee: "€95",
     price: "95",
     priceCurrency: "EUR",
     duration: "50 minutes",
@@ -161,20 +158,21 @@ export const SERVICE_PAGES = [
       "Processing when talk therapy alone feels insufficient"
     ],
     paragraphs: [
-      "EMDR begins with understanding what brings you to therapy and whether this approach fits your needs. A free 30-minute initial Zoom call gives you space to ask questions and check current availability. The call is separate from a paid therapy session and carries no obligation to continue.",
-      "If you agree to work together, assessment and preparation come before memory processing. You discuss the focus of the work, how to pause and practical support between appointments. Your feedback helps shape the pace, and progress is reviewed together.",
-      "For some people, EMDR is agreed as focused, short-term work for a specific difficulty. For others, it forms part of longer psychotherapy. There is no fixed number of sessions or guaranteed timeline; assessment, preparation and review shape the plan.",
+      "You can start with what’s happening now. Perhaps a memory keeps interrupting your sleep, or an everyday sound leaves you feeling on edge. You can describe that to Brent without going into the details of what happened.",
+      "A 15-minute Discovery Call on Zoom gives you time to ask questions and check availability. It is separate from a paid therapy session and carries no obligation to continue.",
+      "If you decide to work together, you and Brent agree what you’d like to change, how to signal a pause and what support you have between sessions. You review progress together. Some people choose focused work on one difficulty, while others explore EMDR as part of longer psychotherapy.",
       "Portugal sessions with Brent are 50 minutes and cost €95. See <a href=\"/emdr-therapy-lisbon/\">EMDR in Lisbon and practical arrangements in Portugal</a>, or the separate <a href=\"/online-emdr-therapy-uk/\">UK online EMDR service at £80 for 60 minutes</a>. For an introduction to the approach itself, read <a href=\"/knowledge-library/how-does-emdr-work/\">how EMDR works</a>.",
-      "Brent is EATA registered and an ITAA member, with training in EMDR as part of integrative trauma-informed practice. If no suitable appointment is available, you can ask about the waiting list. An initial call does not guarantee a therapy place or start date."
+      "Brent is EATA registered and an ITAA member, with training in EMDR as part of integrative trauma-informed practice. If no suitable appointment is available, you can ask about the waiting list. A Discovery Call does not guarantee a therapy place or start date."
     ],
     approach:
-      "Whether the work is focused or longer-term, EMDR takes place within a therapeutic relationship. Suitability, preparation, consent and a pace you can discuss with your therapist remain part of the work throughout.",
+      "During assessment, you and Brent consider what might help, what feels difficult and whether another approach would suit you better. Preparation gives you time to practise ways of settling if you feel distressed. You decide together whether and when to work on a particular memory.",
     faqTitle: "Questions about starting EMDR",
     faqs: [
-      { question: "Does EMDR processing begin during the free call?", answer: "No. The free 30-minute call is an introductory conversation about your needs, questions and availability. Assessment and preparation are part of the therapy agreed afterwards; processing does not have to begin in the first paid session." },
+      { question: "How do I find out whether EMDR is right for me?", answer: "You can start by telling us what you’d like help with and asking how we’d approach it. A 15-minute Discovery Call is a chance to ask questions. If we agree to work together, assessment and preparation come before memory processing." },
+      { question: "Does memory processing begin during the Discovery Call?", answer: "No. The call is a chance to meet Brent and talk about your needs and availability. You can take time in therapy to prepare before deciding whether to work on a memory." },
       { question: "Do I need to describe my whole history straight away?", answer: "You do not need to give a detailed account of every experience during the introductory call. If therapy begins, you and Brent discuss what information is needed for assessment and planning, at an agreed pace." },
-      { question: "Can I pause or discuss a different approach?", answer: "Yes. You agree how to pause before processing begins and can discuss your concerns throughout. EMDR is not suitable for everyone; further preparation or a different approach may be considered." },
-      { question: "Will I need short-term or longer therapy?", answer: "That is an individual decision made through assessment and review. Some people agree focused work for a particular difficulty; others need or prefer a longer course of therapy. Session length is 50 minutes, but it does not determine the number of appointments needed." },
+      { question: "Can I pause or discuss a different approach?", answer: "Yes. You can ask to pause or stop at any point. You and Brent can then talk about what would help, including more time to prepare or a different approach." },
+      { question: "Will I need short-term or longer therapy?", answer: "There is no fixed number of appointments. You and Brent discuss your goals during assessment and review together whether the sessions are helping." },
       { question: "Where can I check fees and availability?", answer: "Read the <a href=\"/emdr-therapy-lisbon/\">Lisbon and Portugal EMDR page</a> for the €95 session fee and practical arrangements, or the <a href=\"/online-emdr-therapy-uk/\">UK online page</a> for the £80 service. Current availability is checked in the initial conversation. If no suitable slot is available, ask about the waiting list." }
     ]
   },
@@ -193,9 +191,7 @@ export const SERVICE_PAGES = [
     heroLead: "Trauma-informed psychotherapy in English across Portugal, with online EMDR available following assessment and preparation.",
     image: "/assets/images/journal.webp",
     imageAlt: "Quiet workspace — secure online therapy with Pathfinder Therapy",
-    fee: "€95",
-    feeFrom: true,
-    minPrice: "75",
+    minPrice: "95",
     priceCurrency: "EUR",
     duration: "50 minutes",
     format: "Secure video sessions — same clinical approach as in-person work.",
@@ -291,6 +287,10 @@ function buildFinalCta() {
 }
 
 export function buildServicePageBody(service) {
+  // Use the same amount and currency for the visible fee and the structured offer.
+  const fee = new Intl.NumberFormat("en-GB", {
+    style: "currency", currency: service.priceCurrency, minimumFractionDigits: 0
+  }).format(service.minPrice ?? service.price);
   const copyBlocks = service.paragraphs.map((p) => `<p>${p}</p>`).join("");
   const faqs = service.faqs?.length ? `<section class="pfServiceFaq" aria-labelledby="service-faq-title">
     <h2 id="service-faq-title">${service.faqTitle}</h2>
@@ -320,7 +320,7 @@ export function buildServicePageBody(service) {
       <aside class="pfServicePanel" aria-labelledby="service-helps">
         <h2 id="service-helps">This may help with</h2>
         ${buildHelpsList(service.helpsWith)}
-        <p class="pfServicePanelMeta"><strong>${service.duration}</strong> · ${service.format}<br><strong>${service.feeFrom ? "From " : ""}${service.fee}</strong> per session · <a href="/fees/">See fees</a></p>
+        <p class="pfServicePanelMeta"><strong>${service.duration}</strong> · ${service.format}<br><strong>${service.minPrice != null ? "From " : ""}${fee}</strong> per session · <a href="/fees/">See fees</a></p>
         <div class="pfServicePanelActions">
           <a class="pfPanelCta" href="${BOOKING_PATH}">${BOOKING_LABEL}</a>
           <a class="pfHeroTextLink" href="${ENQUIRY_PATH}" style="justify-content:center;min-height:44px">${ENQUIRY_LABEL}</a>

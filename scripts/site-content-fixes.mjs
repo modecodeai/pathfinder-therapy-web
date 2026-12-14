@@ -73,6 +73,18 @@ const ABOUT_FINAL_CTA = `<section class="lpEndCta" aria-label="Arrange a consult
   </div>
 </section>`;
 
+const THERAPY_INTRO = `<h1 class="approachHeroTitle" id="therapy-title">Therapy in Lisbon and online</h1>
+<div class="approachHeroText">
+  <p>We offer psychotherapy in English for adults. You can meet Brent Kelly in Lisbon or explore online sessions from home.</p>
+  <nav class="pfTherapyChoices" aria-label="Therapy options">
+    <a href="/therapy/individual/">Individual therapy with Brent</a>
+    <a href="/therapy/emdr/">EMDR assessment and sessions</a>
+    <a href="/therapy/online/">Online therapy across Portugal</a>
+    <a href="/therapy/couples/">Online couples therapy with Sophie</a>
+  </nav>
+  <p>Unsure where to start? <a href="/fees/">Compare session fees</a> or ask about availability on a 15-minute Discovery Call.</p>
+</div>`;
+
 const THERAPY_IMMERSIVE_SECTION = `<section class="approachEssay" aria-labelledby="therapy-immersive">
   <div class="approachEssayInner">
     <p class="sectionKicker">Clinical pilot</p>
@@ -119,7 +131,10 @@ const THERAPY_FINAL_CTA = `<section class="lpEndCta" aria-labelledby="therapy-ne
 </section>`;
 
 export function fixTherapyPageContent(mainInner) {
-  let next = mainInner;
+  let next = mainInner.replace(
+    /<h1\b[^>]*id="therapy-title"[^>]*>[\s\S]*?<\/h1>\s*<div class="approachHeroText">[\s\S]*?<\/div>/,
+    THERAPY_INTRO
+  );
 
   next = next.replace(/<ol class="lpSteps"/g, '<ul class="lpSteps"');
   next = next.replace(/<\/ol>(\s*<p class="lpTherapyEnquiryNote")/g, "</ul>$1");
@@ -214,6 +229,13 @@ export function fixApproachPageContent(mainInner) {
   let next = mainInner;
 
   next = next.replace(/<section class="approachFinalCta"[\s\S]*?<\/section>/g, "");
+  next = next.replace(/<section\b[^>]*aria-labelledby="physis"[^>]*>[\s\S]*?<\/section>/, (section) => {
+    if (section.includes('href="/knowledge-library/transactional-analysis-and-physis/"')) return section;
+    return section.replace(
+      /<\/div>\s*<\/div>\s*<\/section>$/,
+      '<p>Read more about <a href="/knowledge-library/transactional-analysis-and-physis/">Transactional Analysis and physis</a> or explore how we work with these ideas in <a href="/therapy/individual/">individual therapy</a>.</p>$&'
+    );
+  });
 
   const replacements = [
     ["for a reason.<span>Therapy begins", "for a reason. <span>Therapy begins"],

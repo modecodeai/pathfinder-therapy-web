@@ -195,17 +195,28 @@ export const LOCAL_LANDING_PAGES = [
     },
     sections: [
       section(
-        "Expats & internationals",
+        "Living in Portugal",
         "Therapy when home feels far away",
         "en-expats",
-        `<p>Living abroad can bring isolation, identity shifts, relationship strain, and resurfacing of old patterns. Pathfinder offers a steady, confidential space in <strong>English</strong> to explore both what is happening now and what living in Portugal means for you.</p>
-        <p>Brent works with expatriates, international professionals, and military veterans in Lisbon and online.</p>`
+        `<p>You can be glad you moved to Portugal and still miss the people who knew you before the move. Perhaps work is going well, but weekends feel lonely. Or you and your partner have settled in at different speeds and it’s getting harder to talk about it.</p>
+        <p>Brent works in <strong>English</strong> with adults in Lisbon and online across Portugal. You can start with one moment that’s been on your mind, even if you’re unsure how much of what you’re feeling is to do with the move.</p>`
+      ),
+      section(
+        "Practical questions",
+        "Finding a therapist after moving to Portugal",
+        "en-moving",
+        `<h3>What if I was already seeing a therapist?</h3>
+        <p>If you’d like to continue with them, ask whether they can see you while you’re in Portugal. If you’re starting with someone new, it can help to say what worked for you before, what you’d change and anything you’d like to pick up again.</p>
+        <h3>How do I choose between the clinic and online sessions?</h3>
+        <p>Think about where you could speak freely. If you’re sharing a flat or living in temporary accommodation, the Lisbon clinic may offer more privacy. If travel is difficult, a quiet room and a reliable connection can make online sessions easier to fit around work or family.</p>
+        <h3>What if I travel between countries?</h3>
+        <p>Tell Brent where you expect to be during sessions and which times work for you in Lisbon time. Check whether appointments can continue from another country before you travel.</p>`
       ),
       section(
         "Services",
         "Individual, couples, and trauma-informed work",
         "en-services",
-        `<p><a href="/therapy/individual/">Individual psychotherapy</a> with Brent starts from €95 for 50 minutes. <a href="/emdr-therapy-lisbon/">EMDR in English</a> is €95 for 50 minutes in Portugal and follows assessment and preparation. <a href="/therapy/couples/">Online couples therapy</a> with Sophie Gidley is a separate service at €170 for 90 minutes.</p>
+        `<p>For new clients in Portugal, <a href="/therapy/individual/">individual psychotherapy</a> and <a href="/emdr-therapy-lisbon/">EMDR in English</a> with Brent each cost €95 for 50 minutes. Assessment and preparation come before EMDR memory processing. <a href="/therapy/couples/">Online couples therapy</a> with Sophie Gidley costs €170 for 90 minutes.</p>
         <p>You can ask about the different approaches before choosing a route. <a href="/about/">Meet the team</a> and <a href="/fees/">read the fees and practical details</a>.</p>`
       ),
       section(
@@ -213,14 +224,14 @@ export const LOCAL_LANDING_PAGES = [
         "Central Lisbon clinic",
         "en-location",
         `<p><strong>Pathfinder Therapy</strong><br>R. Rodrigues Sampaio 76 1º Andar<br>1150-281 Lisboa, Portugal</p>
-        <p>Near Avenidas Novas. Face-to-face sessions are by arrangement and depend on current availability. If you live elsewhere in Portugal or cannot travel to the clinic, ask about <a href="/therapy/online/">online therapy in English</a>.</p>
+        <p>The clinic is on the first floor. Please arrange an appointment before travelling. If you live elsewhere in Portugal or cannot travel to the clinic, ask about <a href="/therapy/online/">online therapy in English</a>.</p>
         ${DIRECTIONS_LINK}`
       ),
       section(
         "Before you begin",
         "Ask about fit, format and availability",
         "en-first-conversation",
-        `<p>A free 30-minute Zoom call with Brent gives you space to discuss what you need, your preferred session format and current availability. You can ask about working in English, the approach to therapy and practical arrangements. The call is separate from paid therapy and carries no obligation to continue.</p>
+        `<p>A 15-minute Discovery Call with Brent on Zoom gives you time to discuss what you need, your preferred session format and current availability. The call is separate from paid therapy and carries no obligation to continue.</p>
         <p>If no suitable appointment is available, we can discuss the waiting list. An enquiry does not guarantee a start date. For a sense of the next step, read <a href="/knowledge-library/what-happens-in-a-first-therapy-session/">what to expect in a first therapy session</a>.</p>`
       )
     ],

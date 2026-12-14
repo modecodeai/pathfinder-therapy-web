@@ -137,11 +137,13 @@ function auditPriorityRoutes() {
     }
 
     if (route === "/about/") {
-      if (
-        !html.includes("A Lisbon clinic, with a carefully held online team.") ||
-        !html.includes("Tim Felton and Sophie Gidley")
-      ) {
+      const hero = html.match(/<section class="pfAboutHero"[\s\S]*?<\/section>/)?.[0] ?? "";
+      if (!hero.includes("Meet Brent Kelly and the Pathfinder Therapy team") ||
+          !hero.includes("Tim Felton") || !hero.includes("Sophie Gidley")) {
         issues.push(`${rel}: about team hero not updated`);
+      }
+      for (const href of ["/therapy/individual/", "/emdr-therapy-lisbon/", "/online-emdr-therapy-uk/", "/therapy/couples/"]) {
+        if (!hero.includes(`href="${href}"`)) issues.push(`${rel}: missing team link to ${href}`);
       }
       if (html.includes('class="lpBookingPanel"')) {
         issues.push(`${rel}: about page still has booking sidebar`);
@@ -158,6 +160,16 @@ function auditPriorityRoutes() {
     }
 
     if (route === "/therapy/") {
+      const intro = html.split('id="therapy-immersive"')[0];
+      const choices = intro.match(/<nav class="pfTherapyChoices"[\s\S]*?<\/nav>/)?.[0] ?? "";
+      for (const service of ["individual", "emdr", "online", "couples"]) {
+        if (!choices.includes(`href="/therapy/${service}/"`)) {
+          issues.push(`${rel}: missing ${service} link before pilot`);
+        }
+      }
+      if (!html.includes("Santo António") || !html.includes("Avenida da Liberdade") || html.includes("Picoas")) {
+        issues.push(`${rel}: incorrect Lisbon clinic directions`);
+      }
       if (!html.includes("Choose a consultation time")) {
         issues.push(`${rel}: therapy page missing booking-first process copy`);
       }
@@ -304,9 +316,28 @@ function auditClientLogin() {
 
 function main() {
   const errors = [];
+  const searchTitles = {
+    "/": "Pathfinder Therapy Lisbon | English-Speaking Therapy & EMDR",
+    "/about/": "Brent Kelly & Team | Pathfinder Therapy Lisbon",
+    "/therapy/": "Therapy in Lisbon & Online | Pathfinder Therapy"
+  };
 
   for (const route of ROUTES) {
     const html = readRouteHtml(route);
+    if (searchTitles[route]) {
+      const title = searchTitles[route];
+      const head = html.split("</head>")[0].replaceAll("&amp;", "&");
+      const description = head.match(/<meta name="description" content="([^"]+)"/)?.[1];
+      if (!head.includes(`<title>${title}</title>`) ||
+          !head.includes(`property="og:title" content="${title}"`) ||
+          !head.includes(`name="twitter:title" content="${title}"`)) {
+        errors.push(`${route} search and social titles should match the approved title`);
+      }
+      if (!description || !head.includes(`property="og:description" content="${description}"`) ||
+          !head.includes(`name="twitter:description" content="${description}"`)) {
+        errors.push(`${route} missing or mismatched search and social descriptions`);
+      }
+    }
     if (/at capacity|calls? (?:are |is )?paused|not accepting new discovery/i.test(html)) errors.push(`${route} still advertises a booking pause`);
     if (/€75|€120|EUR ?75|first session free|30-minute Discovery Call|free[^<.]{0,30}(?:call|consultation)/i.test(html)) errors.push(`${route} contains superseded fee or discovery copy`);
 
