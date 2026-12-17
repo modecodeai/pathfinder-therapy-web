@@ -1,0 +1,29 @@
+.training-pathway .wrap{width:min(calc(100% - 2.5rem),1120px);margin-inline:auto}
+.training-pathway .pathway-note{padding:.75rem 0;background:#e8f0ed;color:#173b33}
+.training-pathway .section{padding-block:clamp(2.5rem,5vw,4.5rem);color:#182c28;background:#fbfcfa}
+.training-pathway .section.wrap{background:transparent}
+.training-pathway .section h2{max-width:22ch;line-height:1.13}
+.training-pathway .section p,.training-pathway .section li{line-height:1.62;font-size:1.04rem}
+.training-pathway .section-intro{max-width:68ch}
+.training-pathway .wash{background:#edf3ee}
+.training-pathway .split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,3vw,2.4rem);margin-block:1.4rem}
+.training-pathway .split>div{border-top:2px solid #6c8c79;padding-top:1rem}
+.training-pathway .step{display:grid;grid-template-columns:minmax(8rem,1fr) 3.2fr;gap:1.2rem;padding:1.25rem 0;border-bottom:1px solid #bdcec5}
+.training-pathway .steps{border-top:1px solid #bdcec5;margin-top:1.6rem}
+.training-pathway .tag{font-weight:750;color:#285d4f}
+.training-pathway .featured{background:#e8f0e9;border-left:4px solid #557c66;padding-inline:1rem}
+.training-pathway .section h3{line-height:1.28;margin-bottom:.6rem}
+.training-pathway .notice{background:#faf0d9;border-left:4px solid #a4772a;padding:1rem;margin:1.4rem 0;color:#253028}
+.training-pathway .sources{display:flex;flex-wrap:wrap;gap:.45rem 1rem;margin-top:.85rem}
+.training-pathway .sourcenote{margin-top:1rem;color:#425650}
+.training-pathway .section a:not(.button){color:#1a5661;text-decoration:underline;text-underline-offset:.18em}
+.training-pathway .section :is(a,summary):focus-visible{outline:3px solid #855600;outline-offset:3px}
+.training-pathway details{padding:.8rem 0;border-bottom:1px solid #bdcec5}
+.training-pathway summary{font-weight:750;cursor:pointer}
+.training-pathway details p{margin:.5rem 0 .25rem}
+.training-pathway .section.end{background:#153b32;color:#fff}
+.training-pathway .section.end .eyebrow{color:#f4d791}
+.training-pathway .section.end p{color:#fff}
+.training-pathway .section.end .footer{display:none}
+.training-pathway .hero-actions{flex-wrap:wrap}
+@media(max-width:700px){.training-pathway .split,.training-pathway .step{grid-template-columns:minmax(0,1fr);gap:.45rem}.training-pathway .wrap{width:calc(100% - 2rem)}}
