@@ -37,6 +37,8 @@ jobs:
           grep -q 'must complete Pathfinder' cic-out/trauma-therapy-training.html
           grep -q 'caseload will not be limited to veterans' cic-out/trauma-therapy-training.html
           grep -q 'PATHFINDER_TRAINING_MAILER' cic-out/functions/api/contact.js
+          grep -q '/api/training-enquiry' cic-out/trauma-therapy-training.html
+          test -f cic-out/functions/api/training-enquiry.js
       - name: Confirm production has not changed since staging
         run: |
           curl -fsS -H "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" "https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/pages/projects/${CLOUDFLARE_PAGES_PROJECT}" | jq -e '.result | .canonical_deployment.id == "635577e2-c903-45f4-b969-5bc9793426b3" and (.domains | index("pathfindertherapy.org.uk") != null) and .deployment_configs.production.services.PATHFINDER_TRAINING_MAILER.service == "pathfinder-training-enquiry-mailer"' >/dev/null
