@@ -32,3 +32,5 @@ jobs:
         run: |
           cp -R cic-out "${RUNNER_TEMP}/pathfinder-cic-qa"
           npx --yes wrangler@4 --cwd "${RUNNER_TEMP}/pathfinder-cic-qa" pages deploy . --project-name=pathfinder-therapy-cic-v10 --branch=recruitment-qa --commit-hash="${GITHUB_SHA}"
+
+# Recheck applicant routing for the UKCP-registered therapist strand.
