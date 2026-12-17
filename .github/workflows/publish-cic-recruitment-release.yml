@@ -33,7 +33,9 @@ jobs:
           pnpm run build:cic
           grep -q 'recruitment-title' cic-out/index.html
           grep -q 'Outdoor therapeutic space now operational' cic-out/index.html
-          grep -q 'Mark Widdowson Memorial Bursary' cic-out/trauma-therapy-training.html
+          grep -q 'The Mark Widdowson Bursary' cic-out/trauma-therapy-training.html
+          grep -q 'The Mark Widdowson Bursary' cic-out/index.html
+          ! grep -qi 'Mark Widdowson Memorial Bursary' cic-out/index.html cic-out/trauma-therapy-training.html
           grep -q 'must complete Pathfinder' cic-out/trauma-therapy-training.html
           grep -q 'caseload will not be limited to veterans' cic-out/trauma-therapy-training.html
           grep -q 'PATHFINDER_TRAINING_MAILER' cic-out/functions/api/contact.js
@@ -42,7 +44,7 @@ jobs:
           grep -q 'leads to eligibility for UKCP registration' cic-out/trauma-therapy-training.html
       - name: Confirm production has not changed since staging
         run: |
-          curl -fsS -H "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" "https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/pages/projects/${CLOUDFLARE_PAGES_PROJECT}" | jq -e '.result | .canonical_deployment.id == "10501bcf-aac0-4822-8b06-0e0c0c9496b1" and (.domains | index("pathfindertherapy.org.uk") != null) and .deployment_configs.production.services.PATHFINDER_TRAINING_MAILER.service == "pathfinder-training-enquiry-mailer"' >/dev/null
+          curl -fsS -H "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" "https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/pages/projects/${CLOUDFLARE_PAGES_PROJECT}" | jq -e '.result | .canonical_deployment.id == "b536b2bb-5f58-468d-8c4f-803498521a8f" and (.domains | index("pathfindertherapy.org.uk") != null) and .deployment_configs.production.services.PATHFINDER_TRAINING_MAILER.service == "pathfinder-training-enquiry-mailer"' >/dev/null
       - name: Deploy and purge only the .org.uk CIC website
         run: |
           set -euo pipefail
