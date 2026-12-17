@@ -1,0 +1,38 @@
+/* Summit: use the current CIC site tokens and service-detail component. */
+.training-pathway .summit-page-hero .page-hero-bg{
+  background:linear-gradient(90deg,rgba(0,0,0,.96),rgba(0,0,0,.86) 45%,rgba(0,0,0,.35)),url('art-summit.jpg') center right/cover no-repeat;
+}
+.training-pathway .summit-page-hero .page-hero-content{padding-block:clamp(2rem,6vw,5rem)}
+.training-pathway .hero-actions{flex-wrap:wrap}
+.training-pathway .wrap{width:min(calc(100% - 68px),1120px);margin-inline:auto}
+.training-pathway .pathway-note{padding:.85rem 0;border-block:1px solid var(--line);background:var(--dark);color:var(--muted)}
+.training-pathway .section{padding-block:clamp(2.5rem,5vw,4.5rem)}
+.training-pathway .section.wrap{background:none}
+.training-pathway .section h2{max-width:24ch;font-size:clamp(2rem,5vw,3.625rem);line-height:1}
+.training-pathway .section .eyebrow{color:var(--orange)}
+.training-pathway .section p,.training-pathway .section li{line-height:1.62;font-size:1.0625rem}
+.training-pathway .section h3{line-height:1.28;margin:0 0 .6rem}
+.training-pathway .section-intro,.training-pathway .end p:not(.eyebrow){max-width:68ch}
+.training-pathway .split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,3vw,2.4rem);margin-block:1.4rem}
+.training-pathway .split>div{border-top:2px solid var(--orange);padding-top:1rem}
+.training-pathway .step{display:grid;grid-template-columns:minmax(8rem,1fr) minmax(0,3.2fr);gap:1.2rem;padding:1.25rem 1rem;border-bottom:1px solid var(--line)}
+.training-pathway .steps{border-top:1px solid var(--line);margin-top:1.6rem}
+.training-pathway .tag,.training-pathway .section a:not(.button){color:var(--orange)}
+.training-pathway .tag{font-weight:750}
+.training-pathway .featured,.training-pathway .notice{background:var(--dark);border-inline-start:4px solid var(--orange)}
+.training-pathway .notice{padding:1rem;margin:1.4rem 0;color:var(--white)}
+.training-pathway .sources{display:flex;flex-wrap:wrap;gap:.45rem 1rem;margin-top:.85rem}
+.training-pathway .sourcenote{margin-top:1rem}
+.training-pathway .section a:not(.button){text-decoration:underline;text-underline-offset:.18em;overflow-wrap:anywhere}
+.training-pathway :is(a,summary):focus-visible{outline:2px solid var(--orange);outline-offset:4px}
+.training-pathway details{padding:.8rem 0;border-bottom:1px solid var(--line)}
+.training-pathway summary{font-weight:750;cursor:pointer}
+.training-pathway details p{margin:.5rem 0 .25rem}
+.training-pathway [id]{scroll-margin-top:calc(var(--header-height) + 1rem)}
+.training-pathway .section.end{border-top:2px solid var(--orange)}
+body.a11y-high-contrast .training-pathway .tag{color:#ffb000}
+@media(max-width:760px){
+  .training-pathway .split,.training-pathway .step{grid-template-columns:minmax(0,1fr);gap:.5rem}
+  .training-pathway .wrap{width:calc(100% - 2rem)}
+  .training-pathway .summit-page-hero .page-hero-bg{background-position:center}
+}
