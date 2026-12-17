@@ -14,7 +14,12 @@ const GENERAL_ENQUIRY_TYPES = new Set([
   "AITT professional partnership"
 ]);
 
-const FORM_TYPES = new Set(["general", "aitt_participant", "aitt_professional"]);
+const FORM_TYPES = new Set(["general", "aitt_participant", "aitt_professional", "training_pathway"]);
+
+const TRAINING_STAGES = new Set([
+  "Service leaver or veteran exploring training", "Currently in training",
+  "Completed psychotherapy training", "UKCP-registered psychotherapist", "Other enquiry"
+]);
 
 const RATE_LIMIT_WINDOW_MS = 60_000;
 const RATE_LIMIT_MAX = 8;
@@ -113,6 +118,12 @@ function buildEmail(formType, body) {
       "Proposed collaboration:",
       clean(body.message || body.proposedCollaboration, 1200) || "Not provided"
     );
+  } else if (formType === "training_pathway") {
+    lines.push(
+      `Training stage: ${clean(body.trainingStage, 100)}`,
+      `Training provider and course: ${clean(body.trainingCourse, 160) || "Not provided"}`,
+      "", "Message:", clean(body.message, 1600)
+    );
   } else {
     lines.push(
       `Enquiry type: ${clean(body.enquiryType, 120) || "Not provided"}`,
@@ -178,9 +189,18 @@ export async function onRequestPost(context) {
       }
     }
 
+    if (formType === "training_pathway") {
+      if (!TRAINING_STAGES.has(clean(body.trainingStage, 100))) {
+        return jsonResponse({ ok: false, message: "Please choose your training stage." }, 400);
+      }
+      if (!env.TRAINING_TURNSTILE_SECRET_KEY || !env.PATHFINDER_TRAINING_MAILER) {
+        return jsonResponse({ ok: false, message: "The enquiry could not be sent. Please email hello@pathfindertherapy.org.uk." }, 503);
+      }
+    }
+
     const turnstileOk = await verifyTurnstile(
       body.turnstileToken,
-      env.TURNSTILE_SECRET_KEY,
+      formType === "training_pathway" ? env.TRAINING_TURNSTILE_SECRET_KEY : env.TURNSTILE_SECRET_KEY,
       ip
     );
     if (!turnstileOk) {
@@ -188,12 +208,23 @@ export async function onRequestPost(context) {
     }
 
     const emailBody = buildEmail(formType, body);
+    if (formType === "training_pathway") {
+      const delivery = await env.PATHFINDER_TRAINING_MAILER.fetch("https://training-mailer.internal/send", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ replyTo: email, text: emailBody })
+      });
+      const result = await delivery.json().catch(() => ({}));
+      if (!delivery.ok || result.ok !== true) throw new Error("Training email delivery failed");
+      return jsonResponse({ ok: true, message: "Thank you. Your enquiry has been received." });
+    }
+
     const subjectPrefix =
       formType === "aitt_participant"
         ? "AITT participant interest"
         : formType === "aitt_professional"
           ? "AITT professional partnership"
-          : "Website enquiry";
+            : "Website enquiry";
 
     if (env.RESEND_API_KEY) {
       const fromEmail =

@@ -16,6 +16,17 @@
 
     if (!nav.id) nav.id = "main-nav";
 
+    // Pages that use the shared header inherit the recruitment tab.
+    if (!nav.querySelector("[data-recruitment-nav]")) {
+      const recruitment = document.createElement("a");
+      recruitment.href = "/trauma-therapy-training.html";
+      recruitment.className = "nav-link";
+      recruitment.textContent = "Recruitment";
+      recruitment.setAttribute("data-recruitment-nav", "");
+      const contact = nav.querySelector('a.nav-link[href="contact.html"], a.nav-link[href="/contact.html"]');
+      nav.insertBefore(recruitment, contact || nav.querySelector(".nav-client-login"));
+    }
+
     let toggle = header.querySelector(".mobile-nav-toggle");
     if (!toggle) {
       toggle = document.createElement("button");
