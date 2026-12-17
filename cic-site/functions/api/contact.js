@@ -14,7 +14,12 @@ const GENERAL_ENQUIRY_TYPES = new Set([
   "AITT professional partnership"
 ]);
 
-const FORM_TYPES = new Set(["general", "aitt_participant", "aitt_professional"]);
+const FORM_TYPES = new Set(["general", "aitt_participant", "aitt_professional", "training_pathway"]);
+
+const TRAINING_STAGES = new Set([
+  "Service leaver or veteran exploring training", "Currently in training",
+  "Completed psychotherapy training", "Other enquiry"
+]);
 
 const RATE_LIMIT_WINDOW_MS = 60_000;
 const RATE_LIMIT_MAX = 8;
@@ -113,6 +118,12 @@ function buildEmail(formType, body) {
       "Proposed collaboration:",
       clean(body.message || body.proposedCollaboration, 1200) || "Not provided"
     );
+  } else if (formType === "training_pathway") {
+    lines.push(
+      `Training stage: ${clean(body.trainingStage, 100)}`,
+      `Training provider and course: ${clean(body.trainingCourse, 160) || "Not provided"}`,
+      "", "Message:", clean(body.message, 1600)
+    );
   } else {
     lines.push(
       `Enquiry type: ${clean(body.enquiryType, 120) || "Not provided"}`,
@@ -178,6 +189,15 @@ export async function onRequestPost(context) {
       }
     }
 
+    if (formType === "training_pathway") {
+      if (!TRAINING_STAGES.has(clean(body.trainingStage, 100))) {
+        return jsonResponse({ ok: false, message: "Please choose your training stage." }, 400);
+      }
+      if (!env.TURNSTILE_SECRET_KEY || !env.RESEND_API_KEY) {
+        return jsonResponse({ ok: false, message: "The enquiry could not be sent. Please email hello@pathfindertherapy.org.uk." }, 503);
+      }
+    }
+
     const turnstileOk = await verifyTurnstile(
       body.turnstileToken,
       env.TURNSTILE_SECRET_KEY,
@@ -193,12 +213,14 @@ export async function onRequestPost(context) {
         ? "AITT participant interest"
         : formType === "aitt_professional"
           ? "AITT professional partnership"
-          : "Website enquiry";
+          : formType === "training_pathway"
+            ? "Training pathway enquiry"
+            : "Website enquiry";
 
     if (env.RESEND_API_KEY) {
       const fromEmail =
         env.CONTACT_FROM_EMAIL || "Pathfinder Therapy CIC <hello@pathfindertherapy.org.uk>";
-      const toEmail = env.CONTACT_TO_EMAIL || "hello@pathfindertherapy.org.uk";
+      const toEmail = formType === "training_pathway" ? "hello@pathfindertherapy.org.uk" : env.CONTACT_TO_EMAIL || "hello@pathfindertherapy.org.uk";
 
       const notifyResponse = await fetch("https://api.resend.com/emails", {
         method: "POST",
