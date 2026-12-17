@@ -24,7 +24,8 @@ jobs:
           pnpm install --frozen-lockfile
           pnpm run build:cic
           printf '\n/*\n  X-Robots-Tag: noindex, nofollow\n' >> cic-out/_headers
-          test -f cic-out/functions/api/contact.js
+          test -f cic-out/functions/api/training-enquiry.js
+          grep -q '/api/training-enquiry' cic-out/trauma-therapy-training.html
       - name: Deploy only an unlisted non-production preview
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
