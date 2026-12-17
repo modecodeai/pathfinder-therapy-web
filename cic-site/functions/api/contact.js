@@ -18,7 +18,7 @@ const FORM_TYPES = new Set(["general", "aitt_participant", "aitt_professional", 
 
 const TRAINING_STAGES = new Set([
   "Service leaver or veteran exploring training", "Currently in training",
-  "Completed psychotherapy training", "Other enquiry"
+  "Completed psychotherapy training", "UKCP-registered psychotherapist", "Other enquiry"
 ]);
 
 const RATE_LIMIT_WINDOW_MS = 60_000;
