@@ -193,14 +193,14 @@ export async function onRequestPost(context) {
       if (!TRAINING_STAGES.has(clean(body.trainingStage, 100))) {
         return jsonResponse({ ok: false, message: "Please choose your training stage." }, 400);
       }
-      if (!env.TURNSTILE_SECRET_KEY || !env.RESEND_API_KEY) {
+      if (!env.TRAINING_TURNSTILE_SECRET_KEY || !env.PATHFINDER_TRAINING_MAILER) {
         return jsonResponse({ ok: false, message: "The enquiry could not be sent. Please email hello@pathfindertherapy.org.uk." }, 503);
       }
     }
 
     const turnstileOk = await verifyTurnstile(
       body.turnstileToken,
-      env.TURNSTILE_SECRET_KEY,
+      formType === "training_pathway" ? env.TRAINING_TURNSTILE_SECRET_KEY : env.TURNSTILE_SECRET_KEY,
       ip
     );
     if (!turnstileOk) {
@@ -208,19 +208,28 @@ export async function onRequestPost(context) {
     }
 
     const emailBody = buildEmail(formType, body);
+    if (formType === "training_pathway") {
+      const delivery = await env.PATHFINDER_TRAINING_MAILER.fetch("https://training-mailer.internal/send", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ replyTo: email, text: emailBody })
+      });
+      const result = await delivery.json().catch(() => ({}));
+      if (!delivery.ok || result.ok !== true) throw new Error("Training email delivery failed");
+      return jsonResponse({ ok: true, message: "Thank you. Your enquiry has been received." });
+    }
+
     const subjectPrefix =
       formType === "aitt_participant"
         ? "AITT participant interest"
         : formType === "aitt_professional"
           ? "AITT professional partnership"
-          : formType === "training_pathway"
-            ? "Training pathway enquiry"
             : "Website enquiry";
 
     if (env.RESEND_API_KEY) {
       const fromEmail =
         env.CONTACT_FROM_EMAIL || "Pathfinder Therapy CIC <hello@pathfindertherapy.org.uk>";
-      const toEmail = formType === "training_pathway" ? "hello@pathfindertherapy.org.uk" : env.CONTACT_TO_EMAIL || "hello@pathfindertherapy.org.uk";
+      const toEmail = env.CONTACT_TO_EMAIL || "hello@pathfindertherapy.org.uk";
 
       const notifyResponse = await fetch("https://api.resend.com/emails", {
         method: "POST",
