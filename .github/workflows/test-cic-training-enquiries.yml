@@ -1,0 +1,32 @@
+name: Test Pathfinder training enquiries
+on:
+  push:
+    branches: [dot/cic-recruitment-release-20261217]
+    paths: [".github/workflows/test-cic-training-enquiries.yml"]
+  workflow_dispatch:
+jobs:
+  preview:
+    if: github.ref == 'refs/heads/dot/cic-recruitment-release-20261217'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      deployments: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Build current CIC site
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm run build:cic
+          printf '\n/*\n  X-Robots-Tag: noindex, nofollow\n' >> cic-out/_headers
+          test -f cic-out/functions/api/contact.js
+      - name: Deploy only an unlisted non-production preview
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          cp -R cic-out "${RUNNER_TEMP}/pathfinder-cic-qa"
+          npx --yes wrangler@4 --cwd "${RUNNER_TEMP}/pathfinder-cic-qa" pages deploy . --project-name=pathfinder-therapy-cic-v10 --branch=recruitment-qa --commit-hash="${GITHUB_SHA}"
