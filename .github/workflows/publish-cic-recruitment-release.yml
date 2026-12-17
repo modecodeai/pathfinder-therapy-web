@@ -1,0 +1,51 @@
+name: Publish the approved Pathfinder recruitment release
+on:
+  push:
+    branches: [dot/cic-recruitment-release-20261217]
+    paths: [".github/workflows/publish-cic-recruitment-release.yml"]
+concurrency:
+  group: pathfinder-cic-production-recruitment
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/dot/cic-recruitment-release-20261217'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      deployments: write
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      CLOUDFLARE_PAGES_PROJECT: pathfinder-therapy-cic-v10
+      CLOUDFLARE_ZONE_NAME: pathfindertherapy.org.uk
+      PATHFINDER_PRODUCTION_HOSTS: pathfindertherapy.org.uk,www.pathfindertherapy.org.uk
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build and verify the approved recruitment assets
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm run build:cic
+          grep -q 'recruitment-title' cic-out/index.html
+          grep -q 'Outdoor therapeutic space now operational' cic-out/index.html
+          grep -q 'Mark Widdowson Memorial Bursary' cic-out/trauma-therapy-training.html
+          grep -q 'must complete Pathfinder' cic-out/trauma-therapy-training.html
+          grep -q 'caseload will not be limited to veterans' cic-out/trauma-therapy-training.html
+          grep -q 'PATHFINDER_TRAINING_MAILER' cic-out/functions/api/contact.js
+      - name: Confirm production has not changed since staging
+        run: |
+          curl -fsS -H "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" "https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/pages/projects/${CLOUDFLARE_PAGES_PROJECT}" | jq -e '.result | .canonical_deployment.id == "635577e2-c903-45f4-b969-5bc9793426b3" and (.domains | index("pathfindertherapy.org.uk") != null) and .deployment_configs.production.services.PATHFINDER_TRAINING_MAILER.service == "pathfinder-training-enquiry-mailer"' >/dev/null
+      - name: Deploy and purge only the .org.uk CIC website
+        run: |
+          set -euo pipefail
+          cp -R cic-out "${RUNNER_TEMP}/pathfinder-cic-release"
+          OUTPUT="$(npx --yes wrangler@4 --cwd "${RUNNER_TEMP}/pathfinder-cic-release" pages deploy . --project-name=pathfinder-therapy-cic-v10 --branch=main --commit-hash="${GITHUB_SHA}" --commit-message="Publish recruitment ${GITHUB_SHA}")"
+          printf "%s\n" "$OUTPUT"
+          DEPLOYMENT_URL="$(printf "%s\n" "$OUTPUT" | grep -Eo 'https://[a-z0-9]+\.pathfinder-therapy-cic-v10\.pages\.dev' | tail -1)"
+          test -n "$DEPLOYMENT_URL"
+          DEPLOYMENT_URL="$DEPLOYMENT_URL" node scripts/promote-and-purge-cloudflare.mjs
