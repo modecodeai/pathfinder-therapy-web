@@ -42,9 +42,18 @@ jobs:
           grep -q '/api/training-enquiry' cic-out/trauma-therapy-training.html
           test -f cic-out/functions/api/training-enquiry.js
           grep -q 'leads to eligibility for UKCP registration' cic-out/trauma-therapy-training.html
+          grep -q 'start in Year 1 and complete the full four years with the Psychotherapy Institute' cic-out/trauma-therapy-training.html
+          grep -q 'does not accept transfers into later years' cic-out/trauma-therapy-training.html
+          grep -q 'Service leaver or veteran exploring Year 1' cic-out/trauma-therapy-training.html
+          grep -q 'Year 1' cic-out/index.html
+          grep -q 'four-year pathway for service leavers and veterans' cic-out/services.html
+          if grep -Ei 'existing trainees|currently in training|bring your training with you|already in training' cic-out/{index,services,professional-standards,trauma-therapy-training}.html cic-out/functions/api/contact.js; then
+            echo "Outdated mid-course recruitment offer"
+            exit 1
+          fi
       - name: Confirm production has not changed since staging
         run: |
-          curl -fsS -H "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" "https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/pages/projects/${CLOUDFLARE_PAGES_PROJECT}" | jq -e '.result | .canonical_deployment.id == "b536b2bb-5f58-468d-8c4f-803498521a8f" and (.domains | index("pathfindertherapy.org.uk") != null) and .deployment_configs.production.services.PATHFINDER_TRAINING_MAILER.service == "pathfinder-training-enquiry-mailer"' >/dev/null
+          curl -fsS -H "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" "https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/pages/projects/${CLOUDFLARE_PAGES_PROJECT}" | jq -e '.result | .canonical_deployment.id == "45c09758-9c46-4847-95f7-b10225fc7e16" and (.domains | index("pathfindertherapy.org.uk") != null) and .deployment_configs.production.services.PATHFINDER_TRAINING_MAILER.service == "pathfinder-training-enquiry-mailer"' >/dev/null
       - name: Deploy and purge only the .org.uk CIC website
         run: |
           set -euo pipefail

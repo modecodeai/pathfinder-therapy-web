@@ -17,7 +17,7 @@ const GENERAL_ENQUIRY_TYPES = new Set([
 const FORM_TYPES = new Set(["general", "aitt_participant", "aitt_professional", "training_pathway"]);
 
 const TRAINING_STAGES = new Set([
-  "Service leaver or veteran exploring training", "Currently in training",
+  "Service leaver or veteran exploring training",
   "Completed psychotherapy training", "UKCP-registered psychotherapist", "Other enquiry"
 ]);
 
