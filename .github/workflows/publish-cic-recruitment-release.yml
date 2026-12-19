@@ -1,4 +1,4 @@
-name: Publish the approved Pathfinder recruitment release
+name: Publish the approved Pathfinder CIC release
 on:
   push:
     branches: [dot/cic-recruitment-release-20261217]
@@ -31,6 +31,16 @@ jobs:
         run: |
           pnpm install --frozen-lockfile
           pnpm run build:cic
+          test -f cic-out/online-emdr-for-veterans.html
+          test -f cic-out/assets/veteran-emdr.js
+          test -f cic-out/assets/veteran-emdr.css
+          node --check cic-out/assets/veteran-emdr.js
+          for file in index.html services.html veterans.html sitemap.xml; do
+            grep -q 'online-emdr-for-veterans' "cic-out/${file}"
+          done
+          grep -q 'booking.pathfindertherapy.com/book/uk-enquiry' cic-out/online-emdr-for-veterans.html
+          grep -q 'NCPS Recognised Counselling Service' cic-out/online-emdr-for-veterans.html
+          ! grep -qiE 'googletagmanager|facebook.net|form action=' cic-out/online-emdr-for-veterans.html
           grep -q 'recruitment-title' cic-out/index.html
           grep -q 'Outdoor therapeutic space now operational' cic-out/index.html
           grep -q 'The Mark Widdowson Bursary' cic-out/trauma-therapy-training.html
@@ -53,13 +63,21 @@ jobs:
           fi
       - name: Confirm production has not changed since staging
         run: |
-          curl -fsS -H "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" "https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/pages/projects/${CLOUDFLARE_PAGES_PROJECT}" | jq -e '.result | .canonical_deployment.id == "45c09758-9c46-4847-95f7-b10225fc7e16" and (.domains | index("pathfindertherapy.org.uk") != null) and .deployment_configs.production.services.PATHFINDER_TRAINING_MAILER.service == "pathfinder-training-enquiry-mailer"' >/dev/null
+          curl -fsS -H "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" "https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/pages/projects/${CLOUDFLARE_PAGES_PROJECT}" | jq -e '.result | .canonical_deployment.id == "5f8b6c83-8f95-41d9-8e2a-3916be823625" and (.domains | index("pathfindertherapy.org.uk") != null) and .deployment_configs.production.services.PATHFINDER_TRAINING_MAILER.service == "pathfinder-training-enquiry-mailer"' >/dev/null
       - name: Deploy and purge only the .org.uk CIC website
         run: |
           set -euo pipefail
           cp -R cic-out "${RUNNER_TEMP}/pathfinder-cic-release"
-          OUTPUT="$(npx --yes wrangler@4 --cwd "${RUNNER_TEMP}/pathfinder-cic-release" pages deploy . --project-name=pathfinder-therapy-cic-v10 --branch=main --commit-hash="${GITHUB_SHA}" --commit-message="Publish recruitment ${GITHUB_SHA}")"
+          OUTPUT="$(npx --yes wrangler@4 --cwd "${RUNNER_TEMP}/pathfinder-cic-release" pages deploy . --project-name=pathfinder-therapy-cic-v10 --branch=main --commit-hash="${GITHUB_SHA}" --commit-message="Publish Pathfinder CIC ${GITHUB_SHA}")"
           printf "%s\n" "$OUTPUT"
           DEPLOYMENT_URL="$(printf "%s\n" "$OUTPUT" | grep -Eo 'https://[a-z0-9]+\.pathfinder-therapy-cic-v10\.pages\.dev' | tail -1)"
           test -n "$DEPLOYMENT_URL"
           DEPLOYMENT_URL="$DEPLOYMENT_URL" node scripts/promote-and-purge-cloudflare.mjs
+      - name: Smoke-test the canonical veteran service page
+        run: |
+          set -euo pipefail
+          curl -fsSL "https://pathfindertherapy.org.uk/online-emdr-for-veterans" -o "${RUNNER_TEMP}/veteran-emdr.html"
+          grep -q 'Online trauma therapy and EMDR for UK veterans' "${RUNNER_TEMP}/veteran-emdr.html"
+          grep -q 'Copy page link' "${RUNNER_TEMP}/veteran-emdr.html"
+          curl -fsSL "https://pathfindertherapy.org.uk/" -o "${RUNNER_TEMP}/cic-home.html"
+          grep -q 'href="/online-emdr-for-veterans"' "${RUNNER_TEMP}/cic-home.html"
