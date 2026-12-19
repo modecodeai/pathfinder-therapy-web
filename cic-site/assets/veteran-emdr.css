@@ -1,0 +1,18 @@
+.veteran-emdr .ve-section{padding:clamp(2.5rem,5vw,5rem) 0;color:#172734;background:#fff}
+.veteran-emdr .ve-section.ve-light{background:#edf1f3}
+.veteran-emdr .ve-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.5rem,4vw,4rem);align-items:start}
+.veteran-emdr .ve-grid h2{font-size:clamp(1.6rem,3vw,2.4rem);line-height:1.15;margin:0 0 .85rem}
+.veteran-emdr .ve-grid h3{font-size:1.3rem;line-height:1.2;margin:0 0 .65rem}
+.veteran-emdr .ve-grid p{line-height:1.65;margin:0 0 .9rem}
+.veteran-emdr .ve-grid p:not(.eyebrow) a{color:#174a60;text-decoration:underline;text-underline-offset:.14em;overflow-wrap:anywhere}
+.veteran-emdr .ve-grid .eyebrow{color:#804318}
+.veteran-emdr .ve-card{background:#fff;border:1px solid #ccd7dc;border-radius:1rem;padding:clamp(1.1rem,3vw,2rem);min-width:0}
+.veteran-emdr .ve-card-accent{border-top:4px solid #b45b2a}
+.veteran-emdr .ve-actions{display:flex;flex-wrap:wrap;gap:.65rem}
+.veteran-emdr .ve-actions .button{cursor:pointer}
+.veteran-emdr .ve-actions [hidden]{display:none}
+.veteran-emdr .ve-card .ve-outline{color:#172734;border:1px solid #4d606e;background:#fff}
+.veteran-emdr .ve-card .ve-small{font-size:.92rem;margin:.75rem 0 0;color:#334a5a}
+.veteran-emdr .ve-section[id],.veteran-emdr #enquire{scroll-margin-top:7rem}
+.veteran-emdr main :focus-visible{outline:3px solid #0a6a81;outline-offset:3px}
+@media(max-width:720px){.veteran-emdr .ve-grid{grid-template-columns:1fr}}
