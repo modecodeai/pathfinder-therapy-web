@@ -1,2 +1,14 @@
 /*
   X-Pathfinder-Build: pathfinder-v59-aitt-nav-fix
+
+/online-emdr-for-veterans
+  Content-Security-Policy: default-src 'self'; script-src https://pathfindertherapy.org.uk/assets/site-navigation.js https://pathfindertherapy.org.uk/assets/veteran-emdr.js https://www.pathfindertherapy.org.uk/assets/site-navigation.js https://www.pathfindertherapy.org.uk/assets/veteran-emdr.js; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'
+  Referrer-Policy: no-referrer
+
+/online-emdr-for-veterans.html
+  Content-Security-Policy: default-src 'self'; script-src https://pathfindertherapy.org.uk/assets/site-navigation.js https://pathfindertherapy.org.uk/assets/veteran-emdr.js https://www.pathfindertherapy.org.uk/assets/site-navigation.js https://www.pathfindertherapy.org.uk/assets/veteran-emdr.js; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'
+  Referrer-Policy: no-referrer
+
+/online-emdr-for-veterans/
+  Content-Security-Policy: default-src 'self'; script-src https://pathfindertherapy.org.uk/assets/site-navigation.js https://pathfindertherapy.org.uk/assets/veteran-emdr.js https://www.pathfindertherapy.org.uk/assets/site-navigation.js https://www.pathfindertherapy.org.uk/assets/veteran-emdr.js; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'
+  Referrer-Policy: no-referrer
