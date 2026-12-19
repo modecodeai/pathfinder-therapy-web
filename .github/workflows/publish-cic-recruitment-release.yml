@@ -45,6 +45,8 @@ jobs:
           done
           grep -Fq 'mailto:hello@pathfindertherapy.org.uk?subject=Request%20a%20call' cic-out/online-emdr-for-veterans.html
           grep -Fq 'tel:+441282964788' cic-out/online-emdr-for-veterans.html
+          grep -Fq 'Email us to ask for a call' cic-out/online-emdr-for-veterans.html
+          grep -Fq 'href="#charities"' cic-out/online-emdr-for-veterans.html
           ! grep -Fq 'booking.pathfindertherapy.com/book/uk-enquiry' cic-out/online-emdr-for-veterans.html
           grep -q 'NCPS Recognised Counselling Service' cic-out/online-emdr-for-veterans.html
           ! grep -qiE 'googletagmanager|facebook.net|form action=' cic-out/online-emdr-for-veterans.html
@@ -70,7 +72,7 @@ jobs:
           fi
       - name: Confirm production has not changed since staging
         run: |
-          curl -fsS -H "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" "https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/pages/projects/${CLOUDFLARE_PAGES_PROJECT}" | jq -e '.result | .canonical_deployment.id == "46c0ed9e-66e0-4520-a713-f3e7e6181888" and (.domains | index("pathfindertherapy.org.uk") != null) and .deployment_configs.production.services.PATHFINDER_TRAINING_MAILER.service == "pathfinder-training-enquiry-mailer"' >/dev/null
+          curl -fsS -H "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" "https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/pages/projects/${CLOUDFLARE_PAGES_PROJECT}" | jq -e '.result | .canonical_deployment.id == "b10ba424-1fee-49fd-bf75-53732aeac69f" and (.domains | index("pathfindertherapy.org.uk") != null) and .deployment_configs.production.services.PATHFINDER_TRAINING_MAILER.service == "pathfinder-training-enquiry-mailer"' >/dev/null
       - name: Deploy and purge only the .org.uk CIC website
         run: |
           set -euo pipefail
