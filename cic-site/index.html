@@ -18,8 +18,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pathfinder Therapy CIC | Navigating Life’s Difficult Terrain</title>
   <meta name="description" content="Veteran-founded counselling and psychotherapy for veterans of all genders and adults in the wider community navigating life’s difficult terrain.">
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="stylesheet" href="styles.css?v=61">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=ice1">
+  <link rel="stylesheet" href="styles.css?v=62">
 
   <link rel="canonical" href="https://pathfindertherapy.org.uk/">
   <meta name="robots" content="index, follow">
@@ -65,11 +65,8 @@
 <header class="site-header">
   <div class="container nav">
     <a class="brand" href="/" aria-label="Pathfinder Therapy CIC home">
-      <img src="assets/logo.svg" alt="" class="brand-mark">
-      <span class="brand-wordmark">
-        <strong>PATHFINDER</strong>
-        <em>THERAPY CIC</em>
-      </span>
+      <img src="assets/logo.svg?v=ice1" alt="" class="brand-mark">
+      <span class="brand-wordmark"><strong>Pathfinder</strong></span>
     </a>
 
     
@@ -126,7 +123,26 @@
       <a href="contact.html" class="nav-link">Contact</a>
       <a class="nav-link nav-client-login" href="https://my.pathfindertherapy.org.uk/my/login">Client Login</a>
     </nav>
-
+    <button type="button" id="accessibilityToggle" class="accessibility-toggle" aria-label="Accessibility options" title="Accessibility options" aria-controls="accessibilityPanel" aria-expanded="false"><svg aria-hidden="true" focusable="false" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="6.8" r="1.5" stroke="none" fill="currentColor"/><path d="M6.5 9.5 Q12 11 17.5 9.5 M12 11V14 M9 18.5L12 14L15 18.5"/></svg></button>
+<div id="accessibilityPanel" class="accessibility-panel" hidden>
+  <div class="accessibility-panel__inner" role="dialog" aria-label="Accessibility options" aria-modal="false">
+    <div class="accessibility-panel__header">
+      <h2>Accessibility</h2>
+      <button type="button" class="accessibility-close" data-a11y-close aria-label="Close accessibility options">×</button>
+    </div>
+    <p>Adjust the site display to support reading, contrast and comfort.</p>
+    <div class="accessibility-options">
+      <button type="button" data-a11y-action="font-increase">Increase text</button>
+      <button type="button" data-a11y-action="font-decrease">Decrease text</button>
+      <button type="button" data-a11y-toggle="contrast">High contrast</button>
+      <button type="button" data-a11y-toggle="links">Underline links</button>
+      <button type="button" data-a11y-toggle="readable">Readable font</button>
+      <button type="button" data-a11y-toggle="motion">Reduce motion</button>
+      <button type="button" data-a11y-action="reset">Reset options</button>
+    </div>
+    <p class="accessibility-panel__small"><a href="/accessibility.html">Accessibility statement</a></p>
+  </div>
+</div>
     <a class="header-cta" href="get-support.html">Get Support</a>
   </div>
 </header>
@@ -138,7 +154,8 @@
 
     <div class="container hero-content">
       <div class="hero-copy">
-        <h1>Navigating<br>Life’s Difficult<br><span>Terrain</span></h1>
+        <p class="mission-label">Pathfinder Therapy CIC</p>
+        <h1>Navigating<br>life’s difficult<br><span>terrain.</span></h1>
         <p>Specialist counselling and psychotherapy for veterans of all genders and adults in the wider community navigating life’s most challenging terrain.</p>
         <div class="hero-actions">
           <a class="button button-primary" href="get-support.html">Get Support <span>→</span></a>
@@ -520,29 +537,6 @@
 </div>
 
 <script src="assets/cookie-consent.js"></script>
-
-<div id="accessibilityPanel" class="accessibility-panel" hidden>
-  <div class="accessibility-panel__inner" role="dialog" aria-label="Accessibility options" aria-modal="false">
-    <div class="accessibility-panel__header">
-      <h2>Accessibility</h2>
-      <button type="button" class="accessibility-close" data-a11y-close aria-label="Close accessibility options">×</button>
-    </div>
-    <p>Adjust the site display to support reading, contrast and comfort.</p>
-    <div class="accessibility-options">
-      <button type="button" data-a11y-action="font-increase">Increase text</button>
-      <button type="button" data-a11y-action="font-decrease">Decrease text</button>
-      <button type="button" data-a11y-toggle="contrast">High contrast</button>
-      <button type="button" data-a11y-toggle="links">Underline links</button>
-      <button type="button" data-a11y-toggle="readable">Readable font</button>
-      <button type="button" data-a11y-toggle="motion">Reduce motion</button>
-      <button type="button" data-a11y-action="reset">Reset options</button>
-    </div>
-    <p class="accessibility-panel__small"><a href="accessibility.html">Accessibility statement</a></p>
-  </div>
-</div>
-<button type="button" id="accessibilityToggle" class="accessibility-toggle" aria-controls="accessibilityPanel" aria-expanded="false">
-  Accessibility
-</button>
 
 <script src="assets/accessibility.js"></script>
 </body>

@@ -5,9 +5,10 @@
   align-items:center;
   gap:.45rem;
   padding:.35rem .75rem;
-  border:1px solid rgba(249,115,22,.45);
+  border:1px solid #3ecaff40;
+  background:#0b3256;
   border-radius:999px;
-  color:var(--orange);
+  color:var(--accent);
   font-size:.78rem;
   font-weight:700;
   letter-spacing:.06em;
@@ -17,10 +18,10 @@
 .aitt-announce{
   padding:clamp(3.5rem,6vw,5.5rem) 0;
   background:
-    radial-gradient(ellipse at 12% 20%, rgba(56,169,255,.12), transparent 45%),
-    radial-gradient(ellipse at 88% 80%, rgba(249,115,22,.1), transparent 40%),
-    linear-gradient(180deg, #0a0b0c 0%, #050606 100%);
-  border-block:1px solid var(--line);
+    radial-gradient(ellipse at 87% 7%,#07345d8a,transparent 58%),
+    radial-gradient(ellipse at 0% 40%,#10146655,transparent 60%),
+    var(--bg);
+  border-block:1px solid var(--stroke);
 }
 
 .aitt-announce-inner{
@@ -47,7 +48,7 @@
 }
 
 .aitt-section{padding:clamp(3.2rem,5.5vw,5rem) 0}
-.aitt-section + .aitt-section{border-top:1px solid rgba(255,255,255,.06)}
+.aitt-section + .aitt-section{border-top:1px solid var(--stroke)}
 .aitt-section h2{
   font-family:'Barlow Condensed',Inter,sans-serif;
   font-size:clamp(1.9rem,3.2vw,2.8rem);
@@ -65,6 +66,9 @@
 }
 .aitt-section p,
 .aitt-section li{color:var(--muted);line-height:1.65}
+.aitt-section .eyebrow,
+.aitt-section a:not(.button),
+.aitt-announce a:not(.button){color:var(--accent)}
 .aitt-lead{font-size:1.05rem;max-width:70ch}
 .aitt-stack{display:grid;gap:1rem;max-width:76ch}
 .aitt-stack ul,
@@ -78,16 +82,17 @@
 .aitt-highlight{
   margin:1.25rem 0 0;
   padding:1rem 1.15rem;
-  border-left:3px solid var(--orange);
-  background:rgba(249,115,22,.08);
+  border-left:3px solid var(--accent);
+  background:#167cb215;
   color:var(--white);
   max-width:76ch;
 }
 
+.aitt-section .aitt-highlight{color:var(--white)}
 .aitt-vision{
   background:
-    linear-gradient(135deg, rgba(56,169,255,.08), transparent 50%),
-    #080909;
+    radial-gradient(ellipse at 50% 46%,#0b2e51,transparent 66%),
+    linear-gradient(160deg,#030b1b,#030b27 60%,#0c2542);
 }
 .aitt-vision blockquote{
   margin:0;
@@ -118,13 +123,13 @@
   flex-direction:column;
   gap:.75rem;
   padding:1.35rem 1.25rem;
-  border:1px solid rgba(255,255,255,.1);
-  background:rgba(255,255,255,.03);
+  border:1px solid #5581ac55;
+  background:var(--panel-fill);
   min-height:100%;
 }
 .aitt-card p{margin:0;flex:1}
 .aitt-card a{
-  color:var(--orange);
+  color:var(--accent);
   font-weight:700;
   text-decoration:none;
 }
@@ -133,8 +138,8 @@
 
 .aitt-panel{
   padding:1.5rem;
-  border:1px solid rgba(255,255,255,.1);
-  background:rgba(255,255,255,.025);
+  border:1px solid #5581ac55;
+  background:var(--panel-fill);
 }
 .aitt-panel + .aitt-panel{margin-top:1rem}
 
@@ -150,8 +155,8 @@
 .aitt-journey li{
   position:relative;
   padding:1rem 1rem 1rem 3.4rem;
-  border:1px solid rgba(255,255,255,.08);
-  background:rgba(255,255,255,.02);
+  border:1px solid var(--stroke);
+  background:var(--panel-fill);
 }
 .aitt-journey li::before{
   counter-increment:aitt-step;
@@ -164,8 +169,8 @@
   display:grid;
   place-items:center;
   border-radius:50%;
-  background:rgba(249,115,22,.18);
-  color:var(--orange);
+  background:#0b3256;
+  color:var(--accent);
   font-weight:800;
   font-size:.85rem;
 }
@@ -187,20 +192,20 @@
   gap:1rem;
   align-items:center;
   padding:.75rem 1rem;
-  border:1px solid rgba(255,255,255,.08);
-  background:rgba(255,255,255,.02);
+  border:1px solid var(--stroke);
+  background:var(--panel-fill);
 }
 .aitt-tracker-status{
   font-size:.78rem;
   font-weight:700;
   letter-spacing:.05em;
   text-transform:uppercase;
-  color:var(--blue);
+  color:var(--accent);
 }
 
 .aitt-faq details{
-  border:1px solid rgba(255,255,255,.1);
-  background:rgba(255,255,255,.02);
+  border:1px solid #5581ac55;
+  background:var(--panel-fill);
   margin:0 0 .65rem;
 }
 .aitt-faq summary{
@@ -214,12 +219,12 @@
 .aitt-faq summary::after{
   content:"+";
   float:right;
-  color:var(--orange);
+  color:var(--accent);
   font-weight:800;
 }
 .aitt-faq details[open] summary::after{content:"−"}
 .aitt-faq summary:focus-visible{
-  outline:2px solid var(--orange);
+  outline:2px solid var(--accent);
   outline-offset:2px;
 }
 .aitt-faq .aitt-faq-answer{
@@ -233,16 +238,16 @@
 .aitt-form-warning{
   margin:1rem 0;
   padding:1rem 1.15rem;
-  border:1px solid rgba(245,181,27,.35);
-  background:rgba(245,181,27,.08);
+  border:1px solid #ffb1a34a;
+  background:#ffb1a30d;
   color:var(--white);
   max-width:76ch;
 }
 .aitt-disclaimer{
   margin-top:1.5rem;
   padding:1.25rem 1.35rem;
-  border:1px solid rgba(255,255,255,.14);
-  background:rgba(0,0,0,.35);
+  border:1px solid var(--stroke);
+  background:var(--bg);
   max-width:78ch;
   color:var(--muted);
 }
@@ -255,7 +260,7 @@
 .footer-aitt-notice{
   margin:1.5rem 0 0;
   padding-top:1.25rem;
-  border-top:1px solid rgba(255,255,255,.1);
+  border-top:1px solid #5581ac55;
   max-width:70rem;
 }
 .footer-aitt-notice p{
@@ -265,7 +270,7 @@
   margin:.45rem 0 0;
 }
 .footer-aitt-notice a{
-  color:var(--orange);
+  color:var(--accent);
   font-weight:700;
   text-decoration:none;
 }
@@ -276,8 +281,9 @@
   display:inline-block;
   margin-bottom:.5rem;
   padding:.25rem .6rem;
-  border:1px solid rgba(56,169,255,.45);
-  color:var(--blue);
+  border:1px solid #3ecaff40;
+  background:#0b3256;
+  color:var(--accent);
   font-size:.72rem;
   font-weight:700;
   letter-spacing:.06em;
@@ -290,6 +296,14 @@
   gap:clamp(1.5rem,3vw,2.5rem);
   align-items:start;
 }
+
+body.a11y-high-contrast :is(.aitt-panel,.aitt-faq details,.aitt-journey li,.aitt-form-warning,.aitt-highlight,.aitt-tracker-status,.aitt-service-badge,.aitt-status-badge){
+  background:#000;
+  color:#fff;
+  border-color:#fff;
+}
+body.a11y-high-contrast .aitt-journey li::before{background:#000;color:#fff}
+body.a11y-high-contrast .aitt-faq summary{color:#ffb000}
 
 @media (max-width:980px){
   .aitt-pathway-grid,

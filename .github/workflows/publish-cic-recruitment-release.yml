@@ -27,10 +27,17 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Build and verify the approved recruitment assets
+      - name: Build and verify the CIC website and Studio theme
         run: |
           pnpm install --frozen-lockfile
           pnpm run build:cic
+          grep -Fq -- '--service-stripe:' cic-out/styles.css
+          grep -Fq '#68d8ff' cic-out/assets/logo.svg
+          while IFS= read -r -d '' page; do
+            grep -Fq '<strong>Pathfinder</strong>' "$page"
+            grep -Fq 'https://my.pathfindertherapy.org.uk/my/login' "$page"
+            grep -Fq '/assets/optimized/styles-' "$page"
+          done < <(find cic-out -type f -name '*.html' -print0)
           test -f cic-out/online-emdr-for-veterans.html
           grep -Fq 'id="what-happens-next"' cic-out/online-emdr-for-veterans.html
           test "$(grep -o '<li><h3>' cic-out/online-emdr-for-veterans.html | wc -l)" -eq 5
@@ -78,7 +85,7 @@ jobs:
           fi
       - name: Confirm production has not changed since staging
         run: |
-          curl -fsS -H "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" "https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/pages/projects/${CLOUDFLARE_PAGES_PROJECT}" | jq -e '.result | .canonical_deployment.id == "28edc63f-2c7d-4857-8e21-a3b36859af8c" and (.domains | index("pathfindertherapy.org.uk") != null) and .deployment_configs.production.services.PATHFINDER_TRAINING_MAILER.service == "pathfinder-training-enquiry-mailer"' >/dev/null
+          curl -fsS -H "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" "https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/pages/projects/${CLOUDFLARE_PAGES_PROJECT}" | jq -e '.result | .canonical_deployment.id == "f1f0cc23-41f8-4fc9-aeff-c95e38607d8a" and (.domains | index("pathfindertherapy.org.uk") != null) and .deployment_configs.production.services.PATHFINDER_TRAINING_MAILER.service == "pathfinder-training-enquiry-mailer"' >/dev/null
       - name: Deploy and purge only the .org.uk CIC website
         run: |
           set -euo pipefail

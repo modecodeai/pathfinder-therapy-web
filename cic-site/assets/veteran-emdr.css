@@ -1,20 +1,23 @@
-.veteran-emdr .ve-section{padding:clamp(2.5rem,5vw,5rem) 0;color:#172734;background:#fff}
-.veteran-emdr .ve-section.ve-light{background:#edf1f3}
+.veteran-emdr .ve-section{padding:clamp(2.5rem,5vw,5rem) 0;color:var(--white);background:var(--bg)}
+.veteran-emdr .ve-section.ve-light{background:radial-gradient(ellipse at 87% 7%,#07345d8a,transparent 58%),radial-gradient(ellipse at 0% 40%,#10146655,transparent 60%),var(--bg)}
 .veteran-emdr .ve-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.5rem,4vw,4rem);align-items:start}
 .veteran-emdr .ve-grid h2{font-size:clamp(1.6rem,3vw,2.4rem);line-height:1.15;margin:0 0 .85rem}
 .veteran-emdr .ve-grid h3{font-size:1.3rem;line-height:1.2;margin:0 0 .65rem}
-.veteran-emdr .ve-grid p{line-height:1.65;margin:0 0 .9rem}
-.veteran-emdr .ve-grid p:not(.eyebrow) a{color:#174a60;text-decoration:underline;text-underline-offset:.14em;overflow-wrap:anywhere}
-.veteran-emdr .ve-grid .eyebrow{color:#804318}
-.veteran-emdr .ve-card{background:#fff;border:1px solid #ccd7dc;border-radius:1rem;padding:clamp(1.1rem,3vw,2rem);min-width:0}
-.veteran-emdr .ve-card-accent{border-top:4px solid #b45b2a}
+.veteran-emdr .ve-grid p{line-height:1.65;margin:0 0 .9rem;color:var(--muted)}
+.veteran-emdr .ve-grid p:not(.eyebrow) a{color:var(--accent);text-decoration:underline;text-underline-offset:.14em;overflow-wrap:anywhere}
+.veteran-emdr .ve-grid .eyebrow{color:var(--accent)}
+.veteran-emdr .ve-card{background:var(--panel-fill);border:1px solid #5581ac55;border-radius:1rem;padding:clamp(1.1rem,3vw,2rem);min-width:0}
+.veteran-emdr .ve-card-accent{border-top:4px solid var(--accent)}
 .veteran-emdr .ve-actions{display:flex;flex-wrap:wrap;gap:.65rem}
 .veteran-emdr .ve-actions .button{cursor:pointer}
 .veteran-emdr .ve-actions [hidden]{display:none}
-.veteran-emdr .ve-card .ve-outline{color:#172734;border:1px solid #4d606e;background:#fff}
-.veteran-emdr .ve-card .ve-small{font-size:.92rem;margin:.75rem 0 0;color:#334a5a}
+.veteran-emdr .ve-card .ve-outline{color:var(--white);border:1px solid #82b5df;background:var(--soft)}
+.veteran-emdr .ve-card .ve-outline:hover{color:var(--accent);border-color:var(--accent)}
+.veteran-emdr .ve-card .ve-small{font-size:.92rem;margin:.75rem 0 0;color:var(--muted)}
 .veteran-emdr .ve-section[id],.veteran-emdr #enquire{scroll-margin-top:7rem}
-.veteran-emdr main :focus-visible{outline:3px solid #0a6a81;outline-offset:3px}
+.veteran-emdr main :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+body.veteran-emdr.a11y-high-contrast main .button{background:#000 !important;color:#ffb000 !important;border-color:#ffb000 !important}
+body.veteran-emdr.a11y-high-contrast .ve-care-steps li::marker{color:#fff}
 @media(max-width:720px){.veteran-emdr .ve-grid{grid-template-columns:1fr}}
 
 .veteran-emdr .ve-intro .page-hero-content{min-height:0;padding-block:clamp(2rem,4vw,4.5rem)}
@@ -23,8 +26,8 @@
 .veteran-emdr .ve-intro .ve-primary-actions{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:1.15rem;align-items:flex-start}
 .veteran-emdr .ve-primary-actions .button,.veteran-emdr .ve-actions .button{min-height:44px;max-width:100%;white-space:normal;text-align:center}
 .veteran-emdr .ve-intro .ve-phone,.veteran-emdr .ve-intro .ve-reassurance,.veteran-emdr .ve-intro .ve-trust{font-size:.98rem;line-height:1.45;margin-top:.55rem}
-.veteran-emdr .ve-intro .ve-phone a,.veteran-emdr .ve-intro .ve-trust a{color:inherit;text-decoration:underline;text-underline-offset:.17em}
-.veteran-emdr .ve-intro :focus-visible{outline-color:#fff;outline-offset:4px}
+.veteran-emdr .ve-intro .ve-phone a,.veteran-emdr .ve-intro .ve-trust a{color:var(--white);text-decoration:underline;text-underline-offset:.17em}
+.veteran-emdr .ve-intro :focus-visible{outline-color:var(--white);outline-offset:4px}
 .veteran-emdr #charities{scroll-margin-top:8rem}
 @media(max-width:520px){
   .veteran-emdr .ve-intro .page-hero-content{padding-block:1.9rem}
@@ -32,11 +35,11 @@
   .veteran-emdr .ve-intro .ve-primary-actions .button{width:100%;justify-content:center}
   .veteran-emdr #charities{scroll-margin-top:5.5rem}
 }
-.veteran-emdr main .button.button-primary{background:#ff6715;color:#0b0b0b;border-color:#ff6715}
-.veteran-emdr main .button.button-primary:hover{background:#ff8b45;color:#0b0b0b;border-color:#ff8b45}
+.veteran-emdr main .button.button-primary{background:var(--primary-fill);color:var(--ink);border-color:var(--accent)}
+.veteran-emdr main .button.button-primary:hover{background:#83e4ff;color:var(--ink);border-color:#83e4ff}
 
 .veteran-emdr .ve-care-steps{margin:.8rem 0 0;padding-inline-start:1.55rem}
 .veteran-emdr .ve-care-steps li{padding-inline-start:.35rem;margin-block-end:1rem}
-.veteran-emdr .ve-care-steps li::marker{font-weight:750;color:#804318}
+.veteran-emdr .ve-care-steps li::marker{font-weight:750;color:var(--accent)}
 .veteran-emdr .ve-care-steps h3{margin:0 0 .25rem;font-size:1.12rem}
 .veteran-emdr .ve-care-steps p{margin:0}
