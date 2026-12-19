@@ -35,46 +35,7 @@ jobs:
           test -f cic-out/assets/veteran-emdr.js
           test -f cic-out/assets/veteran-emdr.css
           node --check cic-out/assets/veteran-emdr.js
-          grep -q '^/online-emdr-for-veterans
-          for file in index.html services.html veterans.html sitemap.xml; do
-            grep -q 'online-emdr-for-veterans' "cic-out/${file}"
-          done
-          grep -q 'booking.pathfindertherapy.com/book/uk-enquiry' cic-out/online-emdr-for-veterans.html
-          grep -q 'NCPS Recognised Counselling Service' cic-out/online-emdr-for-veterans.html
-          ! grep -qiE 'googletagmanager|facebook.net|form action=' cic-out/online-emdr-for-veterans.html
-          grep -q 'recruitment-title' cic-out/index.html
-          grep -q 'Outdoor therapeutic space now operational' cic-out/index.html
-          grep -q 'The Mark Widdowson Bursary' cic-out/trauma-therapy-training.html
-          grep -q 'The Mark Widdowson Bursary' cic-out/index.html
-          ! grep -qi 'Mark Widdowson Memorial Bursary' cic-out/index.html cic-out/trauma-therapy-training.html
-          grep -q 'must complete Pathfinder' cic-out/trauma-therapy-training.html
-          grep -q 'caseload will not be limited to veterans' cic-out/trauma-therapy-training.html
-          grep -q 'PATHFINDER_TRAINING_MAILER' cic-out/functions/api/contact.js
-          grep -q '/api/training-enquiry' cic-out/trauma-therapy-training.html
-          test -f cic-out/functions/api/training-enquiry.js
-          grep -q 'leads to eligibility for UKCP registration' cic-out/trauma-therapy-training.html
-          grep -q 'start in Year 1 and complete the full four years with the Psychotherapy Institute' cic-out/trauma-therapy-training.html
-          grep -q 'does not accept transfers into later years' cic-out/trauma-therapy-training.html
-          grep -q 'Service leaver or veteran exploring Year 1' cic-out/trauma-therapy-training.html
-          grep -q 'Year 1' cic-out/index.html
-          grep -q 'four-year pathway for service leavers and veterans' cic-out/services.html
-          if grep -Ei 'existing trainees|currently in training|bring your training with you|already in training' cic-out/{index,services,professional-standards,trauma-therapy-training}.html cic-out/functions/api/contact.js; then
-            echo "Outdated mid-course recruitment offer"
-            exit 1
-          fi
-      - name: Confirm production has not changed since staging
-        run: |
-          curl -fsS -H "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" "https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/pages/projects/${CLOUDFLARE_PAGES_PROJECT}" | jq -e '.result | .canonical_deployment.id == "0c274bff-f572-4173-9437-9d3c26405deb" and (.domains | index("pathfindertherapy.org.uk") != null) and .deployment_configs.production.services.PATHFINDER_TRAINING_MAILER.service == "pathfinder-training-enquiry-mailer"' >/dev/null
-      - name: Deploy and purge only the .org.uk CIC website
-        run: |
-          set -euo pipefail
-          cp -R cic-out "${RUNNER_TEMP}/pathfinder-cic-release"
-          OUTPUT="$(npx --yes wrangler@4 --cwd "${RUNNER_TEMP}/pathfinder-cic-release" pages deploy . --project-name=pathfinder-therapy-cic-v10 --branch=main --commit-hash="${GITHUB_SHA}" --commit-message="Publish Pathfinder CIC ${GITHUB_SHA}")"
-          printf "%s\n" "$OUTPUT"
-          DEPLOYMENT_URL="$(printf "%s\n" "$OUTPUT" | grep -Eo 'https://[a-z0-9]+\.pathfinder-therapy-cic-v10\.pages\.dev' | tail -1)"
-          test -n "$DEPLOYMENT_URL"
-          DEPLOYMENT_URL="$DEPLOYMENT_URL" node scripts/promote-and-purge-cloudflare.mjs
- cic-out/_headers
+          grep -Fxq '/online-emdr-for-veterans' cic-out/_headers
           grep -q 'Content-Security-Policy: .*script-src .*assets/veteran-emdr.js' cic-out/_headers
           for file in index.html services.html veterans.html sitemap.xml; do
             grep -q 'online-emdr-for-veterans' "cic-out/${file}"
