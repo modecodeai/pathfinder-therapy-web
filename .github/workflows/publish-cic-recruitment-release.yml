@@ -31,6 +31,9 @@ jobs:
         run: |
           pnpm install --frozen-lockfile
           pnpm run build:cic
+          for file in index.html research-innovation.html ai-summary.json llms.txt; do
+            grep -Fq 'https://studio.pathfindertherapy.org.uk/emdr-software' "cic-out/${file}"
+          done
           grep -Fq -- '--service-stripe:' cic-out/styles.css
           grep -Fq '#68d8ff' cic-out/assets/logo.svg
           while IFS= read -r -d '' page; do
@@ -85,7 +88,7 @@ jobs:
           fi
       - name: Confirm production has not changed since staging
         run: |
-          curl -fsS -H "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" "https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/pages/projects/${CLOUDFLARE_PAGES_PROJECT}" | jq -e '.result | .canonical_deployment.id == "633bfd18-b81f-4d42-b82b-2bc9e3ef78e4" and (.domains | index("pathfindertherapy.org.uk") != null) and .deployment_configs.production.services.PATHFINDER_TRAINING_MAILER.service == "pathfinder-training-enquiry-mailer"' >/dev/null
+          curl -fsS -H "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" "https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/pages/projects/${CLOUDFLARE_PAGES_PROJECT}" | jq -e '.result | .canonical_deployment.id == "350d3e53-7bae-4d55-b6d4-7659021b62bd" and .canonical_deployment.deployment_trigger.metadata.commit_hash == "257d9fcb308e842d027a354a2178f0795e827a3d" and (.domains | index("pathfindertherapy.org.uk") != null) and .deployment_configs.production.services.PATHFINDER_TRAINING_MAILER.service == "pathfinder-training-enquiry-mailer"' >/dev/null
       - name: Deploy and purge only the .org.uk CIC website
         run: |
           set -euo pipefail

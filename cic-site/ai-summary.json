@@ -3,6 +3,11 @@
   "url": "https://pathfindertherapy.org.uk/",
   "type": "Community Interest Company",
   "companyNumber": "17248842",
+  "practitionerSoftware": {
+    "name": "Pathfinder EMDR Studio",
+    "url": "https://studio.pathfindertherapy.org.uk/emdr-software",
+    "description": "Browser-based EMDR software. Free during the UK beta for verified practitioners registered with EMDR Europe or EMDRIA. Private client appointments require separate approval."
+  },
   "summary": "Pathfinder Therapy CIC is a veteran-founded Community Interest Company providing counselling, psychotherapy, veteran support, online therapy collaboration, and community wellbeing resources for people navigating difficult life terrain. Pathfinder Therapy CIC is an NCPS Recognised Counselling Service (Membership No: RCS6035). Pathfinder is developing a therapist-led Adaptive Immersive Trauma Therapy Pilot (AITT) exploring immersive preparation, VR-assisted EMDR and rehabilitation-informed support for amputees experiencing phantom limb pain. The pilot is a service-evaluation programme, not a proven treatment or formal clinical trial.",
   "recognition": {
     "body": "National Counselling and Psychotherapy Society",

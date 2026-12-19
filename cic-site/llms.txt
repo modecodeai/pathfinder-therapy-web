@@ -18,6 +18,10 @@ Pathfinder is veteran-founded and veteran-led, with a clinical and community mis
 
 Pathfinder Therapy CIC is an NCPS Recognised Counselling Service (NCPS Membership No: RCS6035). This is organisational recognition of the counselling service and is distinct from individual practitioner registrations.
 
+## Practitioner software
+
+[Pathfinder EMDR Studio](https://studio.pathfindertherapy.org.uk/emdr-software) is browser-based software from Pathfinder Therapy CIC for EMDR practitioners. The UK beta is free. Pathfinder checks professional registration, training and EMDR Europe or EMDRIA practitioner registration before solo rehearsal. Client appointments require separate approval. Clients join by private invitation from their practitioner.
+
 ## Team And Clinical Contributors
 
 Pathfinder Therapy CIC is directed by Brent Kelly and Tim Felton. The team page also includes trusted online clinical collaborators where relevant to Pathfinder's therapy offer. Sophie Gidley is listed as an online couples therapist and clinical collaborator; she is not presented as a CIC director or employee.
