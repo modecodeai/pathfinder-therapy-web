@@ -39,53 +39,57 @@
       nav.parentNode.insertBefore(toggle, nav);
     }
 
-    toggle.addEventListener("click", () => {
-      const isOpen = header.classList.toggle("is-nav-open");
+    function setMenuOpen(isOpen) {
+      if (isOpen) header.querySelector('.accessibility-toggle[aria-expanded="true"]')?.click();
+      header.classList.toggle("is-nav-open", isOpen);
       toggle.setAttribute("aria-expanded", String(isOpen));
-      if (!isOpen) closeDropdowns(nav);
+      toggle.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
+      closeDropdowns(nav);
+      if (isOpen) nav.scrollTop = 0;
+    }
+
+    toggle.addEventListener("click", () => {
+      setMenuOpen(!header.classList.contains("is-nav-open"));
     });
 
-    nav.querySelectorAll(".nav-dropdown-toggle").forEach((button) => {
-      button.addEventListener("click", (event) => {
-        const group = button.closest(".nav-group");
-        if (!group) return;
+    nav.querySelectorAll(".nav-dropdown-toggle").forEach((button, index) => {
+      const group = button.closest(".nav-group");
+      const panel = group?.querySelector(".nav-dropdown");
+      if (!panel) return;
+      if (!panel.id) panel.id = nav.id + "-section-" + index;
+      button.setAttribute("aria-controls", panel.id);
+      button.querySelector("span")?.setAttribute("aria-hidden", "true");
 
-        if (breakpoint.matches) {
-          button.setAttribute("aria-expanded", "true");
-          return;
-        }
-
-        event.preventDefault();
+      button.addEventListener("click", () => {
         const isOpen = !group.classList.contains("is-open");
         closeDropdowns(nav, group);
         group.classList.toggle("is-open", isOpen);
         button.setAttribute("aria-expanded", String(isOpen));
+        if (breakpoint.matches && isOpen) {
+          // Keep the selected heading in sight when a taller section above closes.
+          const top = button.getBoundingClientRect().top - nav.getBoundingClientRect().top;
+          if (top < 0 || top + button.offsetHeight + 44 > nav.clientHeight) nav.scrollTop += top - 8;
+        }
       });
     });
+    nav.dataset.disclosures = "true";
 
     document.addEventListener("click", (event) => {
-      if (header.contains(event.target)) return;
-      header.classList.remove("is-nav-open");
-      toggle.setAttribute("aria-expanded", "false");
-      closeDropdowns(nav);
+      if (toggle.contains(event.target)) return;
+      if (breakpoint.matches && header.classList.contains("is-nav-open")) {
+        if (!nav.contains(event.target) || event.target.closest("a")) setMenuOpen(false);
+      } else if (!header.contains(event.target)) {
+        closeDropdowns(nav);
+      }
     });
 
     document.addEventListener("keydown", (event) => {
       if (event.key !== "Escape") return;
-      header.classList.remove("is-nav-open");
-      toggle.setAttribute("aria-expanded", "false");
-      closeDropdowns(nav);
+      const wasOpen = header.classList.contains("is-nav-open");
+      setMenuOpen(false);
+      if (wasOpen) toggle.focus();
     });
 
-    breakpoint.addEventListener("change", () => {
-      if (!breakpoint.matches) {
-        header.classList.remove("is-nav-open");
-        toggle.setAttribute("aria-expanded", "false");
-      }
-      nav.querySelectorAll(".nav-dropdown-toggle").forEach((button) => {
-        button.setAttribute("aria-expanded", breakpoint.matches ? "true" : "false");
-      });
-      closeDropdowns(nav);
-    });
+    breakpoint.addEventListener("change", () => setMenuOpen(false));
   });
 })();

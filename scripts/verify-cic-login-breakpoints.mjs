@@ -10,7 +10,7 @@ import { chromium } from "playwright";
 
 const LOGIN = "https://my.pathfindertherapy.org.uk/my/login";
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "cic-site");
-const WIDTHS = [375, 390, 768, 1024, 1440];
+const WIDTHS = [320, 375, 390, 768, 844, 1024, 1100, 1101, 1440];
 const DESKTOP_MIN = 1101;
 const MIME = {
   ".html": "text/html; charset=utf-8",
@@ -89,7 +89,7 @@ const issues = [];
 try {
   for (const width of WIDTHS) {
     const context = await browser.newContext({
-      viewport: { width, height: 900 },
+      viewport: { width, height: width === 844 ? 390 : width < 768 ? 650 : 900 },
       isMobile: width < 768,
       hasTouch: width < 1024
     });
@@ -111,11 +111,29 @@ try {
 
     if (width < DESKTOP_MIN) {
       await page.locator(".mobile-nav-toggle").click();
-      await page.waitForTimeout(200);
       const open = await visibleHeaderLogins(page);
       if (open.length !== 1) {
         issues.push(`${width}px open menu: expected 1 header Client Login, found ${open.length} ${JSON.stringify(open)}`);
       }
+      const nav = page.locator(".main-nav");
+      const sections = nav.locator(".nav-dropdown-toggle");
+      if (await nav.locator(".nav-dropdown:visible").count()) issues.push(`${width}px: submenus expanded on load`);
+      for (const section of await sections.all()) {
+        await section.click();
+        const valid = await nav.evaluate((menu) => {
+          const panels = [...menu.querySelectorAll(".nav-dropdown")].filter(el => el.offsetHeight);
+          const expanded = menu.querySelectorAll('button[aria-expanded="true"]');
+          const rows = [...menu.querySelectorAll("a, button")].filter(el => el.offsetHeight)
+            .map(el => el.getBoundingClientRect());
+          return panels.length === 1 && expanded.length === 1 &&
+            panels[0].id === expanded[0].getAttribute("aria-controls") &&
+            menu.scrollWidth <= menu.clientWidth && menu.getBoundingClientRect().bottom <= innerHeight &&
+            rows.every((r, i) => r.height >= 44 && (!i || r.top >= rows[i - 1].bottom - 0.5));
+        });
+        if (!valid) issues.push(`${width}px: overlapping or inaccessible rows in ${await section.innerText()}`);
+      }
+      await page.keyboard.press("Escape");
+      if (await nav.isVisible()) issues.push(`${width}px: menu did not close on Escape`);
     }
 
     const hrefs = await page.evaluate((login) => {
