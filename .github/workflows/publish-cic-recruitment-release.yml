@@ -43,6 +43,7 @@ jobs:
             grep -Fq '<strong>Pathfinder</strong>' "$page"
             grep -Fq 'https://my.pathfindertherapy.org.uk/my/login' "$page"
             grep -Fq '/assets/optimized/styles-' "$page"
+            grep -Fq '/assets/site-navigation.js?v=' "$page"
           done < <(find cic-out -type f -name '*.html' -print0)
           test -f cic-out/online-emdr-for-veterans.html
           grep -Fq 'id="what-happens-next"' cic-out/online-emdr-for-veterans.html
@@ -91,7 +92,7 @@ jobs:
           fi
       - name: Confirm production has not changed since staging
         run: |
-          curl -fsS -H "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" "https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/pages/projects/${CLOUDFLARE_PAGES_PROJECT}" | jq -e '.result | .canonical_deployment.id == "13aaf4b7-8eef-417a-9240-cc53bef53794" and .canonical_deployment.deployment_trigger.metadata.commit_hash == "c76436f23eace908b016af2a1cc21e4402cea9f9" and (.domains | index("pathfindertherapy.org.uk") != null) and .deployment_configs.production.services.PATHFINDER_TRAINING_MAILER.service == "pathfinder-training-enquiry-mailer"' >/dev/null
+          curl -fsS -H "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" "https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/pages/projects/${CLOUDFLARE_PAGES_PROJECT}" | jq -e '.result | .canonical_deployment.id == "fbe64c80-46a7-484a-bfe7-dac37353a395" and .canonical_deployment.deployment_trigger.metadata.commit_hash == "f105445c781bbd8c59e7fb65ccee696ac91345f1" and (.domains | index("pathfindertherapy.org.uk") != null) and .deployment_configs.production.services.PATHFINDER_TRAINING_MAILER.service == "pathfinder-training-enquiry-mailer"' >/dev/null
       - name: Deploy and purge only the .org.uk CIC website
         run: |
           set -euo pipefail

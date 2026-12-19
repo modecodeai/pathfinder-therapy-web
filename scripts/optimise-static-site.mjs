@@ -25,6 +25,10 @@ async function filesBelow(root) {
 export async function optimiseStaticSite(root, { cic = false } = {}) {
   root = path.resolve(root);
   const files = await filesBelow(root);
+  // Keep the CIC navigation script in sync with the stylesheet on repeat visits.
+  // A query version preserves the exact script path permitted on the veterans page.
+  const navScript = path.join(root, "assets", "site-navigation.js");
+  const navVersion = cic ? hash(await readFile(navScript)) : null;
   const documents = files.filter((file) => /\.(?:html|css)$/.test(file));
   const contents = new Map(await Promise.all(documents.map(async (file) => [file, await readFile(file, "utf8")])));
   const imageFiles = new Set();
@@ -113,6 +117,14 @@ export async function optimiseStaticSite(root, { cic = false } = {}) {
       }
       return tag;
     }).replace(/<style([^>]*)>([\s\S]*?)<\/style>/gi, (_, attrs, css) => `<style${attrs}>${transform({ filename: file, code: Buffer.from(replaceCss(css, file)), minify: true }).code}</style>`);
+    if (navVersion) {
+      html = html.replace(/<script\b[^>]*>/gi, (tag) => {
+        const src = attr(tag, "src");
+        return resolveLocal(src, file) === navScript
+          ? setAttr(tag, "src", `/assets/site-navigation.js?v=${navVersion}`)
+          : tag;
+      });
+    }
     // Existing CSS backgrounds use these variables on both phone and desktop.
     const fontHints = [...fontLinks].map((url) => `<link rel="stylesheet" href="${url}">`).join("");
     const connections = fontHints ? '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' : "";
