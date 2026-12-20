@@ -10,7 +10,7 @@ import { chromium } from "playwright";
 
 const LOGIN = "https://my.pathfindertherapy.org.uk/my/login";
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "cic-site");
-const WIDTHS = [320, 375, 390, 768, 844, 1024, 1100, 1101, 1440];
+const WIDTHS = [320, 375, 390, 768, 844, 1024, 1100, 1101, 1321, 1440];
 const DESKTOP_MIN = 1101;
 const MIME = {
   ".html": "text/html; charset=utf-8",
@@ -75,8 +75,6 @@ async function dismissChrome(page) {
   await page.evaluate(() => {
     const banner = document.getElementById("cookieConsent");
     if (banner) banner.hidden = true;
-    const toggle = document.getElementById("accessibilityToggle");
-    if (toggle) toggle.style.display = "none";
     const panel = document.getElementById("accessibilityPanel");
     if (panel) panel.hidden = true;
   });
@@ -109,13 +107,13 @@ try {
       issues.push(`${width}px mobile must use .header-client-login, found ${closed[0].className}`);
     }
 
+    const nav = page.locator(".main-nav");
     if (width < DESKTOP_MIN) {
       await page.locator(".mobile-nav-toggle").click();
       const open = await visibleHeaderLogins(page);
       if (open.length !== 1) {
         issues.push(`${width}px open menu: expected 1 header Client Login, found ${open.length} ${JSON.stringify(open)}`);
       }
-      const nav = page.locator(".main-nav");
       const sections = nav.locator(".nav-dropdown-toggle");
       if (await nav.locator(".nav-dropdown:visible").count()) issues.push(`${width}px: submenus expanded on load`);
       for (const section of await sections.all()) {
@@ -132,6 +130,15 @@ try {
         });
         if (!valid) issues.push(`${width}px: overlapping or inaccessible rows in ${await section.innerText()}`);
       }
+    }
+
+    const studio = page.locator(".main-nav > a.nav-studio");
+    if (await studio.count() !== 1 || !await studio.isVisible() ||
+        await studio.getAttribute("href") !== "https://studio.pathfindertherapy.org.uk/" ||
+        !await studio.evaluate(el => el.getBoundingClientRect().right <= innerWidth && el.offsetHeight >= 44)) {
+      issues.push(`${width}px: expected one visible EMDR Studio link to practitioner access`);
+    }
+    if (width < DESKTOP_MIN) {
       await page.keyboard.press("Escape");
       if (await nav.isVisible()) issues.push(`${width}px: menu did not close on Escape`);
     }
