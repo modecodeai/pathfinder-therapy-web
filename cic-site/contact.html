@@ -153,24 +153,90 @@
     <div class="container page-hero-content">
       <p class="eyebrow">Contact Pathfinder</p>
       <h1>Start the<br>Conversation</h1>
-      <p>Contact Pathfinder Therapy CIC for support enquiries, referrals, partnership conversations, funding enquiries or general information.</p>
+      <p>Ask us about support, referrals, funding or working with Pathfinder Therapy CIC.</p>
 
+      <div class="hero-actions">
+        <a class="button button-primary" href="#contact-form">Send an enquiry <span aria-hidden="true">→</span></a>
+        <a class="button button-secondary" href="tel:+441282964788">Call 01282 964788</a>
+      </div>
         <div class="ncps-trust-note contact-ncps-note">
           <p>Pathfinder Therapy CIC is an NCPS Recognised Counselling Service.</p>
           <p>NCPS Membership No: RCS6035</p>
           <p><a href="standards-and-accreditations.html">Standards and Accreditations</a></p>
         </div>
-      <div class="hero-actions">
-        <a class="button button-primary" href="mailto:hello@pathfindertherapy.org.uk">Email Pathfinder <span>→</span></a>
-        <a class="button button-secondary" href="tel:+441282964788">Call 01282 964788</a>
+    </div>
+  </section>
+  <section class="form-section" id="contact-form" tabindex="-1">
+    <div class="container form-grid cic-enquiry">
+      <div>
+        <h2>Send an enquiry</h2>
+        <p class="form-intro">We receive and reply to enquiries by email. Leave out health information and other people’s details.</p>
+        <p class="form-warning">If there is immediate danger to life, call 999 or go to your nearest A&amp;E.</p>
+      </div>
+
+      <form class="pathfinder-form" id="pathfinderContactForm" method="post" action="/api/contact" aria-label="Contact Pathfinder">
+        <input class="hp-field" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input type="hidden" name="pageSource" value="">
+        <input type="hidden" name="preferredContact" value="Email">
+        <div class="form-two">
+        <div class="form-row">
+          <label for="name">Full name</label>
+          <input id="name" name="name" maxlength="120" type="text" autocomplete="name" required>
+        </div>
+
+        <div class="form-row">
+          <label for="email">Email address</label>
+          <input id="email" name="email" maxlength="160" type="email" autocomplete="email" required>
+        </div>
+
+        </div>
+        <div class="form-row">
+          <label for="enquiryType">Enquiry type</label>
+          <select id="enquiryType" name="enquiryType" required>
+            <option value="">Please select</option>
+            <option>General enquiry</option>
+            <option>Partnership / funding enquiry</option>
+            <option value="I’m seeking support for myself">Support for myself</option>
+            <option value="I’m referring someone else">How to refer someone</option>
+            <option value="I’m a professional making an enquiry">Professional enquiry</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label for="message">Short message</label>
+          <textarea id="message" name="message" rows="3" minlength="10" maxlength="1600" required placeholder="Please leave out health information and other people’s details."></textarea>
+        </div>
+
+        <label class="check-row">
+          <input type="checkbox" name="consent" required>
+          <span>I consent to Pathfinder Therapy CIC using this information to respond to my enquiry.</span>
+        </label>
+
+        <label class="check-row">
+          <input type="checkbox" name="crisisAcknowledgement" required>
+          <span>I understand Pathfinder is not an emergency or crisis service.</span>
+        </label>
+
+        <div class="cf-turnstile" data-sitekey="0x4AAAAAADcobjKn6xifsYPz" data-theme="dark" data-size="compact"></div>
+
+        <noscript>Please enable JavaScript to complete the verification check.</noscript>
+        <button class="button button-primary form-submit" type="submit">Send enquiry <span aria-hidden="true">→</span></button>
+        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        <p class="form-fallback">Read our <a href="privacy.html">Privacy Notice</a> and <a href="cookie-notice.html">Cookie Notice</a>.</p>
+      </form>
+      <div class="enquiry-routes">
+        <p class="form-intro">For a joint project, use our <a href="/military-mental-health-research.html#collaborate">research enquiry form</a>.</p>
+        <p class="form-intro">If you represent a charity or welfare team, you can <a href="https://studio.pathfindertherapy.org.uk/partner-request" rel="noreferrer">register your organisation</a> or <a href="/charity-referrals.html#refer">make a secure referral</a>.</p>
       </div>
     </div>
   </section>
+
+
   <section class="charity-gateway" id="charity-referrals" aria-labelledby="charity-gateway-title">
     <div class="container">
       <div>
         <h2 id="charity-gateway-title">For charities and welfare teams</h2>
-        <p>Explore <a href="/charity-referrals.html#funding">matched funding and fees</a> or <a href="https://studio.pathfindertherapy.org.uk/partners" rel="noreferrer">sign in to the partner portal</a>. Approved partners can send referrals, secure messages and medical PDFs with the veteran’s consent.</p>
+        <p>Explore <a href="/charity-referrals.html#funding">matched funding and fees</a> or <a href="https://studio.pathfindertherapy.org.uk/partners" rel="noreferrer">sign in to the partner portal</a>. Approved partners can send referrals, secure messages and PDF or Word (.docx) files with the veteran’s consent.</p>
       </div>
       <div class="charity-actions">
         <a class="button button-secondary" href="https://studio.pathfindertherapy.org.uk/partner-request" rel="noreferrer">Register your organisation</a>
@@ -193,13 +259,13 @@
         <span>02</span>
         <h2>General Enquiry</h2>
         <p>For questions about Pathfinder Therapy CIC, our services, availability or next steps.</p>
-        <a href="mailto:hello@pathfindertherapy.org.uk?subject=General%20Enquiry">Email General Enquiry <span>→</span></a>
+        <a href="#contact-form" data-enquiry="General enquiry">Go to the enquiry form <span aria-hidden="true">→</span></a>
       </article>
 
       <article class="contact-option-card">
         <span>03</span>
         <h2>Partnerships</h2>
-        <p>For funders, charities, employers, local authorities, veteran organisations or community partners.</p>
+        <p>For charities, employers, funders and community partners. <a href="#contact-form" data-enquiry="Partnership / funding enquiry">Ask about funding</a>.</p>
         <a href="https://studio.pathfindertherapy.org.uk/partner-request" rel="noreferrer">Register your organisation <span aria-hidden="true">↗</span></a>
       </article>
 
@@ -207,7 +273,7 @@
         <span>04</span>
         <h2>Support Us</h2>
         <p>For donation, sponsorship, volunteering, corporate support or professional contribution enquiries.</p>
-        <a href="mailto:hello@pathfindertherapy.org.uk?subject=Supporting%20Pathfinder%20Therapy%20CIC">Email Support Enquiry <span>→</span></a>
+        <a href="#contact-form" data-enquiry="Partnership / funding enquiry">Ask about supporting us <span aria-hidden="true">→</span></a>
       </article>
     </div>
   </section>
@@ -217,31 +283,16 @@
       <div>
         <p class="eyebrow">Direct details</p>
         <h2>Get in touch</h2>
-        <p>We aim to respond to enquiries as soon as practicable. Please keep health information and other people’s details out of email.</p>
+        <p>Use the short enquiry form or call us. Please leave out health information and other people’s details.</p>
       </div>
 
       <div class="direct-contact-card">
-        <p><strong>Email</strong><br><a href="mailto:hello@pathfindertherapy.org.uk">hello@pathfindertherapy.org.uk</a></p>
+        <p><strong>General enquiries</strong><br><a href="#contact-form">Send an enquiry</a></p>
+        <p><strong>Military mental health research</strong><br><a href="/military-mental-health-research.html#collaborate">Research partnerships</a></p>
         <p><strong>Telephone</strong><br><a href="tel:+441282964788">01282 964788</a></p>
         <p><strong>Registered Office</strong><br>Ribble Court<br>1 Mead Way<br>Padiham<br>Burnley<br>BB12 7NG</p>
         <p><strong>Company Number</strong><br>17248842</p>
       </div>
-    </div>
-  </section>
-
-
-  <section class="form-section" id="contact-form">
-    <div class="container form-grid">
-      <div>
-        <p class="eyebrow">Contact form</p>
-        <h2>Send an enquiry</h2>
-        <p class="form-intro">Use this form for general enquiries. Please leave out health information and other people’s details. If you represent a charity or welfare team, you can <a href="https://studio.pathfindertherapy.org.uk/partner-request" rel="noreferrer">register your organisation</a> or <a href="/charity-referrals.html#refer">make a secure referral</a>.</p>
-        <div class="form-warning">
-          <strong>Important:</strong> Pathfinder is not an emergency or crisis service. If there is immediate danger to life, call 999 or go to your nearest A&amp;E.
-        </div>
-      </div>
-
-      <div class="pathfinder-form"><h3>Send a secure enquiry</h3><p>Use this form for general questions about support. Use the dedicated referral routes above if you are a veteran or an approved charity partner.</p><p><a class="button button-primary" href="https://booking.pathfindertherapy.com/book/uk-enquiry">Open the enquiry form <span>→</span></a></p><p>Your enquiry will reach the Pathfinder team securely after you confirm your email address. Please leave out health information and urgent concerns.</p><p>Read our <a href="privacy.html">Privacy Notice</a>.</p></div>
     </div>
   </section>
 

@@ -5039,3 +5039,34 @@ main .timeline-grid article{padding-inline:clamp(20px,1.8vw,28px)}
 @media(min-width:1321px) and (max-width:1450px){
   .values-strip .walk-panel h2{font-size:clamp(25px,1.9vw,28px)}
 }
+
+/* Research and CIC enquiries */
+#joint-projects{background:linear-gradient(115deg,#102b45,#061325 72%)}
+#joint-projects .eyebrow,#terrain-pathway .eyebrow{margin-top:0;color:var(--accent)}
+#joint-projects .joint-ideas h3{margin:0;color:var(--white);font-size:clamp(1.35rem,2vw,1.8rem);letter-spacing:-.03em}
+.joint-ideas strong{color:var(--white)}
+.joint-ideas a{font-weight:600;text-decoration:underline;text-underline-offset:.2em;color:var(--accent)}
+#joint-projects .button,#terrain-pathway .button{margin-top:.7rem;line-height:1.25;padding-block:.85rem;text-align:center}
+#contact-form .form-row,#contact-form .form-row>*{min-width:0}
+#contact-form .pathfinder-form{min-width:0}
+#contact-form .form-status:empty{display:none}
+@media(max-width:640px){
+  #joint-projects,#terrain-pathway{padding-block:2.4rem}
+  #joint-projects .button,#terrain-pathway .button,.research-page-hero .button{padding-inline:.6rem;gap:.45rem;font-size:1rem}
+  #contact-form .pathfinder-form{padding:1rem}
+  #contact-form .form-grid{gap:1.15rem}
+}
+
+.cic-enquiry a:not(.button){color:var(--accent);text-decoration:underline;text-underline-offset:.2em}
+.cic-enquiry .form-warning{margin-bottom:0}
+.cic-enquiry .enquiry-routes{align-self:start}
+@media(min-width:901px){
+  .form-grid.cic-enquiry{grid-template-rows:auto 1fr;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);row-gap:1rem}
+  .cic-enquiry form{grid-area:1/2/3/3}
+}
+@media(max-width:640px){
+  :is(#contact-form,#collaborate).form-section{padding:1.55rem 0}
+  .cic-enquiry .form-intro,.cic-enquiry .form-warning{font-size:1rem;line-height:1.45}
+  .cic-enquiry .form-warning{margin-top:.7rem;padding:.7rem}
+  .contact-page-hero .hero-actions,.research-page-hero .hero-actions{margin-top:1.15rem;gap:.8rem}
+}

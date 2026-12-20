@@ -27,6 +27,24 @@
       nav.insertBefore(recruitment, contact || nav.querySelector(".nav-client-login"));
     }
 
+    const reports = nav.querySelector('.nav-dropdown a[href$="impact-reports.html"]');
+    if (reports) {
+      let previous = reports;
+      for (const [slug, label] of [
+        ["research-innovation", "Research & Innovation"],
+        ["military-mental-health-research", "Joint research projects"]
+      ]) {
+        const path = "/" + slug;
+        const link = nav.querySelector('a[href$="' + slug + '.html"]') || document.createElement("a");
+        link.href = path + ".html";
+        link.textContent = label;
+        link.setAttribute("role", "menuitem");
+        if (window.location.pathname.replace(/\.html$/, "") === path) link.setAttribute("aria-current", "page");
+        previous.after(link);
+        previous = link;
+      }
+    }
+
     let toggle = header.querySelector(".mobile-nav-toggle");
     if (!toggle) {
       toggle = document.createElement("button");

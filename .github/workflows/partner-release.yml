@@ -1,7 +1,7 @@
-name: Publish CIC Charities menu and direct partner registration
+name: Publish CIC joint research, contact forms and partner alerts
 on:
   push:
-    branches: [dot/cic-charity-registration-20261220]
+    branches: [dot/cic-research-alerts-20261220]
     paths: [".github/workflows/partner-release.yml"]
 
 permissions:
@@ -14,15 +14,15 @@ concurrency:
 
 jobs:
   publish:
-    if: github.repository == 'modecodeai/pathfinder-therapy-web' && github.ref == 'refs/heads/dot/cic-charity-registration-20261220' && github.event.deleted == false
+    if: github.repository == 'modecodeai/pathfinder-therapy-web' && github.ref == 'refs/heads/dot/cic-research-alerts-20261220' && github.event.deleted == false
     runs-on: ubuntu-latest
     timeout-minutes: 20
     defaults:
       run:
         shell: bash
     env:
-      BASE_SHA: 57a73a67bb14fd53e701d15acf658a22c364c86f
-      BASE_DEPLOYMENT: 16e44b70-761a-4179-bd67-701d46a6f5df
+      BASE_SHA: e6564d163856e41834aa2c4cb68ef6c58b36db5f
+      BASE_DEPLOYMENT: b04c88cf-2488-4f73-8b1f-ef206649ab41
     steps:
       - uses: actions/checkout@v4
         with:
@@ -36,20 +36,20 @@ jobs:
           git diff --name-only --no-renames "$BASE_SHA" "$GITHUB_SHA" > "$RUNNER_TEMP/changes"
           while IFS= read -r item; do
             case "$item" in
-              .github/workflows/partner-release.yml|tests/private-sharing.mjs) ;;
-              cic-site/assets/charity-referrals.css|cic-site/assets/site-navigation.js) ;;
-              cic-site/styles.css|scripts/verify-cic-login-breakpoints.mjs) ;;
-              cic-site/about.html|cic-site/accessibility.html|cic-site/armed-forces-covenant.html) ;;
-              cic-site/charity-referrals.html|cic-site/complaints.html|cic-site/contact.html) ;;
-              cic-site/cookie-notice.html|cic-site/crisis-safeguarding.html|cic-site/edi.html) ;;
-              cic-site/get-support.html|cic-site/immersive-trauma-therapy.html|cic-site/impact-reports.html) ;;
-              cic-site/impact.html|cic-site/index.html|cic-site/news/adaptive-immersive-trauma-therapy-pilot.html) ;;
-              cic-site/online-emdr-for-veterans.html|cic-site/our-journey.html|cic-site/partner-organisations.html) ;;
-              cic-site/pathfinder-project.html|cic-site/privacy.html|cic-site/professional-standards.html) ;;
-              cic-site/research-innovation.html|cic-site/resources.html|cic-site/services.html) ;;
-              cic-site/standards-and-accreditations.html|cic-site/support-us.html|cic-site/team/gregg-stevenson-mbe.html) ;;
-              cic-site/team.html|cic-site/terms.html|cic-site/trauma-therapy-training.html) ;;
-              cic-site/veterans.html) ;;
+              .github/workflows/partner-release.yml) ;;
+              cic-site/assets/contact-form.js) ;;
+              cic-site/assets/research-partnerships.css) ;;
+              cic-site/assets/site-navigation.js) ;;
+              cic-site/charity-referrals.html) ;;
+              cic-site/contact.html) ;;
+              cic-site/military-mental-health-research.html) ;;
+              cic-site/partner-organisations.html) ;;
+              cic-site/privacy.html) ;;
+              cic-site/research-innovation.html) ;;
+              cic-site/sitemap.xml) ;;
+              cic-site/styles.css) ;;
+              tests/private-sharing.mjs) ;;
+              tests/research-contact.mjs) ;;
               *) echo "Unexpected release file: $item"; exit 1 ;;
             esac
             test -f "$item" && test ! -L "$item" || exit 1
@@ -138,6 +138,12 @@ jobs:
           if [[ ! -x /opt/google/chrome/chrome ]]; then pnpm exec playwright install chrome; fi
           node scripts/verify-cic-login-breakpoints.mjs
           node tests/private-sharing.mjs
+          node tests/research-contact.mjs
+          node --check cic-out/assets/contact-form.js
+          grep -Fq 'id="joint-projects"' cic-out/research-innovation.html
+          grep -Fq 'id="terrain-model"' cic-out/research-innovation.html
+          grep -Fq 'id="collaborate"' cic-out/military-mental-health-research.html
+          if grep -Ei 'mailto:|pathfindertherapy\.com' cic-out/{contact,military-mental-health-research}.html; then exit 1; fi
           grep -Fq 'https://studio.pathfindertherapy.org.uk/partner-request' cic-out/charity-referrals.html
           grep -Fq 'https://pathfindertherapy.org.uk/charity-referrals.html' cic-out/sitemap.xml
           grep -Fq 'id="partnerships"' cic-out/privacy.html
@@ -193,7 +199,7 @@ jobs:
           }
           "$RUNNER_TEMP/cic-cli/node_modules/.bin/wrangler" pages deploy . \
             --project-name="$project" --branch=main --commit-hash="$GITHUB_SHA" \
-            --commit-message="Publish CIC Charities menu and direct partner registration $GITHUB_SHA"
+            --commit-message="Publish CIC joint research, contact forms and partner alerts $GITHUB_SHA"
           id="$(jq -er 'select(.type == "pages-deploy") | .deployment_id' "$WRANGLER_OUTPUT_FILE_PATH")"
           [[ "$id" =~ ^[a-f0-9-]{36}$ && "$id" != "$BASE_DEPLOYMENT" ]]
           for attempt in {1..12}; do

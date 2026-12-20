@@ -17,8 +17,16 @@
 
   updatePageSource();
 
+  const enquiryType = form.querySelector('select[name="enquiryType"]');
+  if (enquiryType) {
+    document.querySelectorAll('a[href="#contact-form"][data-enquiry]').forEach((link) => {
+      link.addEventListener("click", () => { enquiryType.value = link.dataset.enquiry; });
+    });
+  }
+
   form.addEventListener("submit", async function (event) {
     event.preventDefault();
+    if (form.getAttribute("aria-busy") === "true") return;
     setStatus("", "");
 
     if (!form.checkValidity()) {
@@ -74,7 +82,7 @@
       if (window.turnstile) window.turnstile.reset();
     } catch {
       setStatus(
-        "The form could not be sent yet. Please email hello@pathfindertherapy.org.uk directly.",
+        "We couldn’t confirm your enquiry was sent. Check your connection and try again, or call 01282 964788.",
         "error"
       );
       if (window.turnstile) window.turnstile.reset();
