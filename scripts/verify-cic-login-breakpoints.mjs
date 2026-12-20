@@ -81,7 +81,7 @@ async function dismissChrome(page) {
 }
 
 const { server, origin } = await startServer();
-const browser = await chromium.launch();
+const browser = await chromium.launch({channel:"chrome"});
 const issues = [];
 
 try {
@@ -132,11 +132,13 @@ try {
       }
     }
 
-    const studio = page.locator(".main-nav > a.nav-studio");
-    if (await studio.count() !== 1 || !await studio.isVisible() ||
-        await studio.getAttribute("href") !== "https://studio.pathfindertherapy.org.uk/" ||
-        !await studio.evaluate(el => el.getBoundingClientRect().right <= innerWidth && el.offsetHeight >= 44)) {
-      issues.push(`${width}px: expected one visible EMDR Studio link to practitioner access`);
+    const charities = page.locator(".main-nav > a.nav-charities");
+    if (await charities.count() !== 1 || !await charities.isVisible() ||
+        await charities.getAttribute("href") !== "/charity-referrals.html" || await charities.textContent() !== "Charities" ||
+        await page.locator(".main-nav a[href*='studio.pathfindertherapy.org.uk']").count() !== 0 ||
+        await page.locator("footer a.practitioner-access").count() !== 1 ||
+        !await charities.evaluate(el => el.getBoundingClientRect().right <= innerWidth && el.offsetHeight >= 44)) {
+      issues.push(`${width}px: expected one visible Charities link and practitioner access in the footer`);
     }
     if (width < DESKTOP_MIN) {
       await page.keyboard.press("Escape");

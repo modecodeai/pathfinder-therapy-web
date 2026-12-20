@@ -4749,11 +4749,10 @@ body{background:radial-gradient(ellipse at 87% 7%,#07345d8a,transparent 58%),rad
   color:#d5e2ef;letter-spacing:-.02em;white-space:nowrap;
 }
 .nav-dropdown-toggle span{font-size:.77em;margin-left:2px;color:var(--accent)}
-.main-nav a.nav-studio{
+.main-nav a.nav-charities{
   display:flex;align-items:center;gap:4px;min-height:44px;color:var(--accent);
 }
-.main-nav a.nav-studio span{font:1.05em/1 Arial,sans-serif;font-variant-emoji:text}
-.main-nav a.nav-studio:hover{text-decoration:underline;text-underline-offset:.25em}
+.main-nav a.nav-charities[aria-current="page"],.main-nav a.nav-charities:hover{text-decoration:underline;text-underline-offset:.25em}
 .nav-group.active .nav-dropdown-toggle,.main-nav .nav-link:is(:hover,.active),.main-nav .nav-client-login,.site-header .header-client-login,.nav-dropdown-toggle:hover{color:var(--accent)}
 .nav-group.active .nav-dropdown-toggle::after,.main-nav .nav-link.active::after{
   height:2px;width:100%;bottom:-10px;box-shadow:0 0 12px #00b3ff96;
@@ -4894,8 +4893,7 @@ main :where(.container,.hero-actions,.form-row,.legal-grid,.latest-update-inner,
   .main-nav a.nav-link,.main-nav .nav-dropdown-toggle{
     font-size:16px;min-height:48px;white-space:normal;overflow-wrap:anywhere;
   }
-  .main-nav a.nav-studio{justify-content:space-between}
-  .main-nav a.nav-studio span{font-size:19px}
+  .main-nav a.nav-charities{justify-content:space-between}
   .main-nav .nav-dropdown-toggle{
     display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--accent);
   }

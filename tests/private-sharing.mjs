@@ -11,6 +11,7 @@ const origin='https://pathfindertherapy.org.uk'
 const destination='/online-emdr-for-veterans'
 const publicUrl=origin+destination
 const partnerUrl='https://studio.pathfindertherapy.org.uk/partners'
+const registerUrl='https://studio.pathfindertherapy.org.uk/partner-request'
 const selfUrl='https://studio.pathfindertherapy.org.uk/self-refer'
 const obsoleteRoute=/callback|call back|ask for a call|[Rr]equest%20a%20call|live exchange|live messaging|private invitation|referral invitation|eight-digit|studio\.pathfindertherapy\.org\.uk\/share|funding is available|Keep all client details out of the partner portal/i
 const csp=(await readFile(path.join(site,'_headers'),'utf8')).match(/Content-Security-Policy: (.+)/)[1]
@@ -22,6 +23,8 @@ try{
   page.on('pageerror',err=>errors.push(err.message))
   await page.route('**/*',async route=>{
     const url=new URL(route.request().url())
+    // Intercept the outgoing navigation locally. A 204 keeps this page in place.
+    if(url.href===registerUrl)return route.fulfill({status:204})
     if(url.origin!==origin)return route.abort()
     const file=path.resolve(site,'.'+url.pathname+(url.pathname===destination?'.html':''))
     if(!file.startsWith(site))return route.abort()
@@ -41,6 +44,25 @@ try{
   async function checkSecureLink(link,url){
     assert.equal(await link.getAttribute('href'),url)
     assert.equal(await link.getAttribute('rel'),'noreferrer')
+  }
+  async function checkRegistration(count){
+    const navigation=page.locator('.main-nav')
+    assert.equal(await navigation.locator('a[href="/charity-referrals.html"]').count(),1)
+    assert.equal(await page.locator('.main-nav > a[href="/charity-referrals.html"]').textContent(),'Charities')
+    assert.equal(await navigation.locator('a[href^="https://studio.pathfindertherapy.org.uk/"]').count(),0)
+    const links=page.getByRole('link',{name:/^register your (organisation|charity)$/i})
+    assert.equal(await links.count(),count,page.url()+' registration actions')
+    const destinations=await page.locator('main a[href]').evaluateAll(links=>links.map(a=>a.href))
+    for(const url of destinations)assert.doesNotMatch(url,/#partner$|^mailto:.*partnership%20(enquiry|request)/i)
+    for(const link of await links.all()){
+      await checkSecureLink(link,registerUrl)
+      const [request]=await Promise.all([
+        page.waitForRequest(req=>req.url()===registerUrl&&req.isNavigationRequest()),
+        link.click()
+      ])
+      assert.equal(request.method(),'GET')
+      assert.equal(request.headers().referer,undefined)
+    }
   }
   async function checkAnchor(id){
     const heading=await page.locator(id).boundingBox()
@@ -69,19 +91,17 @@ try{
       await page.getByRole('button',{name:button,exact:true}).click()
       assert.equal(await page.evaluate(()=>window.copied),expected)
     }
-    await page.locator('a[href="#charity-referrals"]').click()
-    await page.getByRole('link',{name:'Make a secure referral',exact:true}).click()
+    await page.locator('.charity-gateway').getByRole('link',{name:'Make a secure referral',exact:true}).click()
     assert.equal(page.url(),origin+'/charity-referrals.html#refer')
     assert.equal(await page.locator('main form,main input,main textarea').count(),0)
     assert.equal(await page.locator('h1').count(),1)
     assert.equal(await page.locator('h1').textContent(),'Charity partnerships and referrals')
     assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'),origin+'/charity-referrals.html')
-    const email=new URL(await page.getByRole('link',{name:'Email a partnership request'}).getAttribute('href'))
-    assert.equal(email.protocol,'mailto:')
-    assert.equal(email.pathname,'hello@pathfindertherapy.org.uk')
-    assert.equal(email.searchParams.get('subject'),'Charity partnership request')
-    assert.equal(email.searchParams.get('body'),'Organisation\r\n\r\nWork email or telephone\r\n\r\nPlease leave out all client information and attachments.')
-    assert.deepEqual([...email.searchParams.keys()],['subject','body'])
+    await checkRegistration(width<=760?3:2)
+    assert.equal(await page.locator('main a[href^="mailto:"]').count(),0)
+    const registration=await page.locator('#partner').textContent()
+    for(const word of ['main contact and wellbeing lead','deputy and self-referral preferences are optional','Leave out all client information','reviews each registration before sending an invitation','no automatic email'])assert.ok(registration.includes(word),word)
+    assert.ok((await page.locator('#partner .button').boundingBox()).height>=44)
     assert.doesNotMatch(await page.locator('main').innerHTML(),obsoleteRoute)
     const referral=await page.locator('#refer').textContent()
     for(const word of ['active agreement','consent','medical PDF','Word document (.docx)','reference','secure messages','read replies','don’t need to be online together'])assert.ok(referral.includes(word),word)
@@ -95,7 +115,7 @@ try{
     assert.equal(await page.locator('.charity-intro p a').getAttribute('href'),destination+'#charities')
     assert.equal(await page.locator('.charity-jump').isVisible(),width<=760)
     if(width<=760){
-      for(const path of ['#portal','#refer','#funding'])assert.ok((await page.locator('.charity-jump a[href="'+path+'"]').boundingBox()).height>=44)
+      for(const path of [registerUrl,'#portal','#refer','#funding'])assert.ok((await page.locator('.charity-jump a[href="'+path+'"]').boundingBox()).height>=44)
     }
     await checkLayout('main,main *')
     const portal=page.locator('#portal')
@@ -104,7 +124,8 @@ try{
     assert.ok((await signIn.boundingBox()).height>=44)
     const copy=await portal.textContent()
     for(const word of ['work email','one-time code sent by email','organisation’s details','key wellbeing contacts','agreement','therapy rates','request changes'])assert.ok(copy.includes(word))
-    assert.equal(await page.locator('main a[href^="https://studio."]').count(),2)
+    assert.ok(copy.includes('already filled in'))
+    assert.equal(await page.locator('main a[href^="https://studio."]').count(),5)
     assert.ok((await page.locator('.charity-separation').textContent()).includes('Keep client information out of email and public forms.'))
     const cta=page.getByRole('link',{name:'Sign in to refer'})
     await checkSecureLink(cta,partnerUrl)
@@ -126,18 +147,21 @@ try{
     await page.getByRole('link',{name:'How we use partner details'}).click()
     assert.equal(page.url(),origin+'/privacy.html#partnerships')
     await checkAnchor('h2#partnerships')
+    await checkRegistration(1)
+    for(const word of ['main contact and wellbeing lead','deputy’s work details','does not automatically send an email','fill in your partner profile','from the review inbox when we process it or after 30 days'])assert.ok(notice.includes(word),word)
     assert.equal(await page.getByRole('link',{name:'Return to partner sign-in'}).getAttribute('href'),'/charity-referrals.html#portal')
     if(process.env.CAPTURE_PARTNERSHIP==='yes'&&[390,1440].includes(width)){
       await page.goto(origin+'/charity-referrals.html')
       const suffix=width===390?'-mobile':''
       await page.screenshot({path:fileURLToPath(new URL('../../partnership-cic'+suffix+'.png',import.meta.url)),fullPage:true})
     }
-    for(const route of ['/index.html','/partner-organisations.html','/get-support.html','/contact.html','/veterans.html',destination]){
+    await page.goto(origin+'/support-us.html')
+    await checkRegistration(1)
+    await checkLayout('main a[href="'+registerUrl+'"]')
+    for(const [route,registrations] of [['/index.html',1],['/partner-organisations.html',2],['/get-support.html',2],['/contact.html',3],['/veterans.html',1],[destination,2]]){
       await page.goto(origin+route)
       const gateway=page.locator('.charity-gateway')
       assert.equal(await gateway.count(),1)
-      assert.equal(await page.locator('.main-nav a[href="/charity-referrals.html"]').count(),1)
-      assert.equal(await page.locator('.main-nav a[href="/charity-referrals.html"]').textContent(),'Charity partners & referrals')
       assert.doesNotMatch(await page.locator('main').innerHTML(),obsoleteRoute)
       await checkSecureLink(gateway.getByRole('link',{name:'Sign in to the partner portal'}),partnerUrl)
       assert.equal(await gateway.getByRole('link',{name:'matched funding and fees'}).getAttribute('href'),'/charity-referrals.html#funding')
@@ -147,7 +171,9 @@ try{
         for(const link of await links.all())await checkSecureLink(link,selfUrl)
         await checkLayout('main a[href="'+selfUrl+'"]')
       }
-      assert.equal(await gateway.getByRole('link',{name:'Partner with us'}).getAttribute('href'),'/charity-referrals.html#partner')
+      await checkRegistration(registrations)
+      await checkLayout('main a[href="'+registerUrl+'"]')
+      await checkSecureLink(gateway.getByRole('link',{name:'Register your organisation'}),registerUrl)
       assert.equal(await gateway.getByRole('link',{name:'Make a secure referral'}).getAttribute('href'),'/charity-referrals.html#refer')
       assert.equal(await gateway.locator('form,input,textarea').count(),0)
       if(route==='/get-support.html')assert.equal(await page.locator('#pathfinderContactForm').getAttribute('action'),'/api/contact')
@@ -155,9 +181,7 @@ try{
       await checkLayout('.charity-gateway,.charity-gateway *')
       if(route===destination)await checkLayout('#charities,#charities *')
     }
-    await page.locator('.charity-gateway').getByRole('link',{name:'Partner with us'}).click()
-    assert.equal(page.url(),origin+'/charity-referrals.html#partner')
-    console.log(width+'px public copy, six routes, mail template, fees, secure referral and self-referral links, privacy anchors and layout OK')
+    console.log(width+'px public copy, registration clicks across nine pages, fees, secure referral and self-referral links, privacy anchors and layout OK')
   }
   assert.deepEqual(errors,[])
 }finally{
