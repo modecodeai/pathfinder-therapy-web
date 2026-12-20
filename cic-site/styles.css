@@ -30,7 +30,7 @@ body{
   margin:0;
   background:var(--black);
   color:var(--white);
-  font-family:Inter,Arial,sans-serif;
+  font-family:Inter,system-ui,sans-serif;
   overflow-x:hidden;
 }
 
@@ -223,7 +223,7 @@ h1{
   margin:0 0 16px;
   font-family:Inter,system-ui,sans-serif;
   font-size:clamp(72px,7.1vw,108px);
-  line-height:.86;
+  line-height:1.08;
   letter-spacing:-.035em;
   text-transform:none;
   font-weight:700;
@@ -2767,12 +2767,12 @@ body[data-build*="RESOURCE"] main section article{
 
 .terrain-model-grid{
   display:grid;
-  grid-template-columns:repeat(7,1fr);
+  grid-template-columns:repeat(4,minmax(0,1fr));
   gap:12px;
 }
 
 .terrain-model-grid article{
-  min-height:315px;
+  min-width:0;
   display:flex;
   flex-direction:column;
   padding:24px;
@@ -2802,9 +2802,10 @@ body[data-build*="RESOURCE"] main section article{
 }
 
 .terrain-model-grid p{
+  margin:0;
   color:var(--copy);
-  font-size:15px;
-  line-height:1.5;
+  font-size:16px;
+  line-height:1.55;
 }
 
 .terrain-domain-list,
@@ -2855,9 +2856,6 @@ body[data-build*="RESOURCE"] main section article{
 
 .references-section li + li{margin-top:10px}
 
-@media(max-width:1360px){
-  .terrain-model-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
-}
 
 @media(max-width:980px){
   .terrain-model-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -4864,7 +4862,7 @@ main :is(.service-card,.service-copy,.pathfinder-form,.pathway-card,.referral-ca
 }
 main .service-copy{border-radius:0;flex:1}
 main :is(.service-card,.pathway-card,.project-story-gallery article,.resource-card):focus-within{border-color:var(--accent)}
-main .service-copy h3{font-size:26px}
+main .service-copy h3{font-size:26px;margin-bottom:10px}
 main .service-copy h4{font-size:18px}
 main .service-copy a{font-size:15px}
 main .container :where(p,li,a){overflow-wrap:break-word}
@@ -5021,10 +5019,6 @@ main .timeline-grid article{padding-inline:clamp(20px,1.8vw,28px)}
   .veteran-terrain-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .terrain-panel{min-height:0}
 }
-@media(min-width:1361px){
-  .terrain-model-grid article{padding-inline:14px}
-  .terrain-model-grid h3{font-size:19px}
-}
 @media(min-width:981px) and (max-width:1100px){
   .terrain-model-grid article{padding-inline:18px}
   .terrain-model-grid h3{font-size:21px}
@@ -5069,4 +5063,33 @@ main .timeline-grid article{padding-inline:clamp(20px,1.8vw,28px)}
   .cic-enquiry .form-intro,.cic-enquiry .form-warning{font-size:1rem;line-height:1.45}
   .cic-enquiry .form-warning{margin-top:.7rem;padding:.7rem}
   .contact-page-hero .hero-actions,.research-page-hero .hero-actions{margin-top:1.15rem;gap:.8rem}
+}
+
+/* Reading rhythm and inset panels across the CIC site. Existing component type scales take precedence. */
+:where(main,footer) :where(p,li,blockquote,summary,figcaption,dt,dd,.notice,.aitt-form-warning,.aitt-highlight){line-height:1.6}
+main .legal-article{
+  padding:clamp(1.15rem,2.5vw,2.25rem);
+  overflow-wrap:anywhere;
+  border:1px solid var(--stroke)
+}
+main .legal-article>:first-child{margin-top:0}
+main .legal-article>:last-child{margin-bottom:0}
+main .legal-article.aitt-stack h1{
+  font-size:clamp(1.85rem,3.6vw,3.2rem);
+  line-height:1.1;letter-spacing:-.04em;
+  font-weight:600;max-width:25ch;
+  margin:0;text-shadow:none;text-wrap:balance
+}
+main .legal-article.aitt-stack > :is(p,h2,ul){margin-block:0}
+main .legal-article.aitt-stack > h2:not(:first-child){margin-top:1rem}
+main .legal-article.aitt-stack .aitt-list{gap:.7rem}
+main .contact-ncps-note p+p{margin-top:.55rem}
+main :is(.impact-dashboard-section,.power-of-place-section) .container>p,
+main :is(.resource-disclaimer-card,.resource-format-note) p{max-width:74ch}
+main .pathfinder-form fieldset.form-row{padding:1rem;min-width:0;border:1px solid #527491;border-radius:.75rem}
+main .pathfinder-form legend{padding-inline:.4rem}
+main .pathfinder-form .form-status:empty{margin:0;min-height:0;padding:0;border:0}
+@media(max-width:760px){
+  main :is(.timeline-grid,.terrain-model-grid) article{min-height:0;padding:1.25rem}
+  main .legal-article .standards-card-list li{padding:1rem}
 }

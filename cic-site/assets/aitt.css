@@ -31,11 +31,11 @@
 }
 
 .aitt-announce h2{
-  font-family:'Barlow Condensed',Inter,sans-serif;
+  font-family:Inter,system-ui,sans-serif;
   font-size:clamp(2.2rem,4vw,3.4rem);
-  font-weight:800;
-  letter-spacing:.02em;
-  line-height:1.05;
+  font-weight:600;
+  letter-spacing:-.04em;
+  line-height:1.12;
   margin:0;
 }
 
@@ -50,18 +50,19 @@
 .aitt-section{padding:clamp(3.2rem,5.5vw,5rem) 0}
 .aitt-section + .aitt-section{border-top:1px solid var(--stroke)}
 .aitt-section h2{
-  font-family:'Barlow Condensed',Inter,sans-serif;
+  font-family:Inter,system-ui,sans-serif;
   font-size:clamp(1.9rem,3.2vw,2.8rem);
-  font-weight:800;
-  letter-spacing:.02em;
-  line-height:1.08;
+  font-weight:600;
+  letter-spacing:-.04em;
+  line-height:1.12;
   margin:0 0 1rem;
 }
 .aitt-section h3{
-  font-family:'Barlow Condensed',Inter,sans-serif;
+  font-family:Inter,system-ui,sans-serif;
   font-size:1.45rem;
   font-weight:700;
-  letter-spacing:.03em;
+  letter-spacing:-.025em;
+  line-height:1.22;
   margin:0 0 .65rem;
 }
 .aitt-section p,
@@ -97,7 +98,7 @@
 .aitt-vision blockquote{
   margin:0;
   max-width:48rem;
-  font-family:'Barlow Condensed',Inter,sans-serif;
+  font-family:Inter,system-ui,sans-serif;
   font-size:clamp(1.55rem,2.8vw,2.25rem);
   font-weight:700;
   line-height:1.25;

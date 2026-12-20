@@ -14,21 +14,19 @@
 .veteran-emdr .ve-card .ve-outline{color:var(--white);border:1px solid #82b5df;background:var(--soft)}
 .veteran-emdr .ve-card .ve-outline:hover{color:var(--accent);border-color:var(--accent)}
 .veteran-emdr .ve-card .ve-small{font-size:.92rem;margin:.75rem 0 0;color:var(--muted)}
-.veteran-emdr .ve-section[id],.veteran-emdr #enquire{scroll-margin-top:7rem}
 .veteran-emdr main :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 body.veteran-emdr.a11y-high-contrast main .button{background:#000 !important;color:#ffb000 !important;border-color:#ffb000 !important}
 body.veteran-emdr.a11y-high-contrast .ve-care-steps li::marker{color:#fff}
 @media(max-width:720px){.veteran-emdr .ve-grid{grid-template-columns:1fr}}
 
 .veteran-emdr .ve-intro .page-hero-content{min-height:0;padding-block:clamp(2rem,4vw,4.5rem)}
-.veteran-emdr .ve-intro h1{max-width:18ch;font-size:clamp(2.35rem,6.6vw,5.75rem);line-height:.96;margin-bottom:.75rem}
+.veteran-emdr .ve-intro h1{max-width:18ch;font-size:clamp(2.35rem,6.6vw,5.75rem);line-height:1.065;margin-bottom:1.2rem}
 .veteran-emdr .ve-intro .ve-summary{font-size:clamp(1.05rem,2.1vw,1.3rem);max-width:38ch;line-height:1.45}
 .veteran-emdr .ve-intro .ve-primary-actions{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:1.15rem;align-items:flex-start}
 .veteran-emdr .ve-primary-actions .button,.veteran-emdr .ve-actions .button{min-height:44px;max-width:100%;white-space:normal;text-align:center}
 .veteran-emdr .ve-intro .ve-phone,.veteran-emdr .ve-intro .ve-reassurance,.veteran-emdr .ve-intro .ve-trust{font-size:.98rem;line-height:1.45;margin-top:.55rem}
 .veteran-emdr .ve-intro .ve-phone a,.veteran-emdr .ve-intro .ve-trust a{color:var(--white);text-decoration:underline;text-underline-offset:.17em}
 .veteran-emdr .ve-intro :focus-visible{outline-color:var(--white);outline-offset:4px}
-.veteran-emdr #charities{scroll-margin-top:8rem}
 @media(max-width:520px){
   .veteran-emdr .ve-intro .page-hero-content{padding-block:1.9rem}
   .veteran-emdr .ve-intro .ve-primary-actions{display:grid;grid-template-columns:1fr;max-width:26rem}

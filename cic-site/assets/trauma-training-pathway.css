@@ -8,7 +8,7 @@
 .training-pathway .pathway-note{padding:.85rem 0;border-block:1px solid var(--stroke);background:var(--panel-fill);color:var(--muted)}
 .training-pathway .section{padding-block:clamp(2.5rem,5vw,4.5rem)}
 .training-pathway .section.wrap{background:none}
-.training-pathway .section h2{max-width:24ch;font-size:clamp(2rem,5vw,3.625rem);line-height:1}
+.training-pathway .section h2{max-width:24ch;font-size:clamp(2rem,5vw,3.625rem);line-height:1.12}
 .training-pathway .section p,.training-pathway .section li{color:var(--muted)}
 .training-pathway .section .eyebrow{color:var(--accent)}
 .training-pathway .section p,.training-pathway .section li{line-height:1.62;font-size:1.0625rem}
@@ -29,7 +29,6 @@
 .training-pathway details{padding:.8rem 0;border-bottom:1px solid var(--stroke)}
 .training-pathway summary{font-weight:750;cursor:pointer}
 .training-pathway details p{margin:.5rem 0 .25rem}
-.training-pathway [id]{scroll-margin-top:calc(var(--header-height) + 1rem)}
 .training-pathway .section.end{border-top:2px solid var(--accent)}
 body.a11y-high-contrast .training-pathway .tag,
 body.a11y-high-contrast .training-pathway summary{color:#ffb000}

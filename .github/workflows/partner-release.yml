@@ -1,4 +1,4 @@
-name: Publish CIC joint research, contact forms and partner alerts
+name: Publish CIC research, contact forms, partner alerts and site spacing
 on:
   push:
     branches: [dot/cic-research-alerts-20261220]
@@ -47,6 +47,10 @@ jobs:
               cic-site/privacy.html) ;;
               cic-site/research-innovation.html) ;;
               cic-site/sitemap.xml) ;;
+              cic-site/assets/aitt.css) ;;
+              cic-site/assets/charity-referrals.css) ;;
+              cic-site/assets/trauma-training-pathway.css) ;;
+              cic-site/assets/veteran-emdr.css) ;;
               cic-site/styles.css) ;;
               tests/private-sharing.mjs) ;;
               tests/research-contact.mjs) ;;
@@ -199,7 +203,7 @@ jobs:
           }
           "$RUNNER_TEMP/cic-cli/node_modules/.bin/wrangler" pages deploy . \
             --project-name="$project" --branch=main --commit-hash="$GITHUB_SHA" \
-            --commit-message="Publish CIC joint research, contact forms and partner alerts $GITHUB_SHA"
+            --commit-message="Publish CIC research, contact forms, partner alerts and site spacing $GITHUB_SHA"
           id="$(jq -er 'select(.type == "pages-deploy") | .deployment_id' "$WRANGLER_OUTPUT_FILE_PATH")"
           [[ "$id" =~ ^[a-f0-9-]{36}$ && "$id" != "$BASE_DEPLOYMENT" ]]
           for attempt in {1..12}; do

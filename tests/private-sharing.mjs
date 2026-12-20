@@ -109,6 +109,11 @@ try{
     for(const word of ['only if needed','5 MiB','30 days without a new message','Ask separately for permission','initial call','therapist being appointed','does not guarantee'])assert.ok(how.includes(word),word)
     const alertPrivacy='no client details, referral references, progress stages, message text or attachments'
     for(const word of ['reply or share a progress update with the veteran’s permission','only to your verified sign-in email address',alertPrivacy])assert.ok(how.includes(word),word)
+    const insets=await page.locator('#funding').evaluate(panel=>{
+      const style=getComputedStyle(panel)
+      return [style.paddingLeft,style.paddingRight,style.paddingTop,style.paddingBottom].map(parseFloat)
+    })
+    assert.ok(insets.every(x=>x>=19),'Funding panel inset at '+width+'px')
     const funding=await page.locator('#funding').textContent()
     for(const word of ['initial clinical assessment is free','charity-funded referrals','in writing before treatment starts','subject to availability','veteran pays nothing','shortfall','individual places','block funding','joint funding bids'])assert.ok(funding.includes(word),word)
     assert.deepEqual(await page.locator('#funding dt').allTextContents(),['Your charity','Available Pathfinder donations','Total per matched therapy session'])
