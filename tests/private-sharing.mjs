@@ -104,7 +104,8 @@ try{
     assert.ok((await page.locator('#partner .button').boundingBox()).height>=44)
     assert.doesNotMatch(await page.locator('main').innerHTML(),obsoleteRoute)
     const referral=await page.locator('#refer').textContent()
-    for(const word of ['active agreement','consent','medical PDF','Word document (.docx)','reference','secure messages','read replies','don’t need to be online together'])assert.ok(referral.includes(word),word)
+    for(const word of ['active agreement','consent','medical PDF','Word document (.docx)','reference','secure messages','read replies'])assert.ok(referral.includes(word),word)
+    assert.doesNotMatch(referral,/online together/i)
     const how=await page.locator('.charity-guidance').textContent()
     for(const word of ['only if needed','5 MiB','30 days without a new message','Ask separately for permission','initial call','therapist being appointed','does not guarantee'])assert.ok(how.includes(word),word)
     const alertPrivacy='no client details, referral references, progress stages, message text or attachments'

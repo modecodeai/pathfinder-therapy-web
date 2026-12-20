@@ -1,7 +1,7 @@
-name: Refine CIC research and contact navigation
+name: Clarify the CIC charity referral instructions
 on:
   push:
-    branches: [dot/cic-enquiry-panels-20261220]
+    branches: [dot/cic-referral-copy-20261220]
     paths: [".github/workflows/partner-release.yml"]
 
 permissions:
@@ -14,15 +14,15 @@ concurrency:
 
 jobs:
   publish:
-    if: github.repository == 'modecodeai/pathfinder-therapy-web' && github.ref == 'refs/heads/dot/cic-enquiry-panels-20261220' && github.event.deleted == false
+    if: github.repository == 'modecodeai/pathfinder-therapy-web' && github.ref == 'refs/heads/dot/cic-referral-copy-20261220' && github.event.deleted == false
     runs-on: ubuntu-latest
     timeout-minutes: 20
     defaults:
       run:
         shell: bash
     env:
-      BASE_SHA: 6cfea1069c3eeaf670696dae34006c980f6b2b05
-      BASE_DEPLOYMENT: da04940e-17b3-4eeb-a2fb-ada3d3dd6503
+      BASE_SHA: 6d5a2d401da4a22832137c55f4bc1978a1b040a8
+      BASE_DEPLOYMENT: 593bd51b-6c5a-45ec-b967-4222ee49078e
     steps:
       - uses: actions/checkout@v4
         with:
@@ -203,7 +203,7 @@ jobs:
           }
           "$RUNNER_TEMP/cic-cli/node_modules/.bin/wrangler" pages deploy . \
             --project-name="$project" --branch=main --commit-hash="$GITHUB_SHA" \
-            --commit-message="Refine CIC research and contact navigation $GITHUB_SHA"
+            --commit-message="Clarify the CIC charity referral instructions $GITHUB_SHA"
           id="$(jq -er 'select(.type == "pages-deploy") | .deployment_id' "$WRANGLER_OUTPUT_FILE_PATH")"
           [[ "$id" =~ ^[a-f0-9-]{36}$ && "$id" != "$BASE_DEPLOYMENT" ]]
           for attempt in {1..12}; do
