@@ -5093,3 +5093,32 @@ main .pathfinder-form .form-status:empty{margin:0;min-height:0;padding:0;border:
   main :is(.timeline-grid,.terrain-model-grid) article{min-height:0;padding:1.25rem}
   main .legal-article .standards-card-list li{padding:1rem}
 }
+
+/* Related routes sit alongside the form on wide screens and follow it on phones. */
+.cic-enquiry .enquiry-routes{
+  display:grid;gap:.7rem;min-width:0;margin-top:.7rem
+}
+main .cic-enquiry .enquiry-routes a:not(.button){
+  display:grid;grid-template-columns:2.55rem minmax(0,1fr) 1.2rem;
+  align-items:center;gap:1rem;
+  padding:1rem 1.2rem;
+  border:1px solid #335875;border-radius:.9rem;
+  background:linear-gradient(112deg,#102941,#08192b);
+  text-decoration:none;color:var(--accent);line-height:1.35;
+  transition:background-color .15s ease,border-color .15s ease
+}
+main .cic-enquiry .enquiry-routes a:not(.button):is(:hover,:focus-visible){
+  background:#133351;border-color:var(--accent);color:var(--white)
+}
+.enquiry-routes svg:first-child{
+  width:2.55rem;height:2.55rem;padding:.54rem;border-radius:.75rem;
+  background:#68d8ff18;color:var(--accent)
+}
+.enquiry-routes svg:last-child{width:1.2rem}
+.enquiry-routes strong{display:block;color:var(--white);font-size:1.05rem;font-weight:600;letter-spacing:-.02em}
+.enquiry-routes span span{display:block;color:var(--copy);font-size:.92rem;margin-top:.22rem}
+@media(max-width:540px),(min-width:901px) and (max-width:1070px){
+  main .cic-enquiry .enquiry-routes a:not(.button){padding:.9rem;gap:.75rem;grid-template-columns:2rem minmax(0,1fr) 1rem}
+  .enquiry-routes svg:first-child{width:2rem;height:2rem;padding:.38rem;border-radius:.55rem}
+  .enquiry-routes strong{font-size:1rem}
+}

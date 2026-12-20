@@ -36,6 +36,15 @@ try {
     assert.deepEqual(out,[],page.url()+' at '+page.viewportSize().width+'px '+JSON.stringify(out))
     assert.equal(await page.locator('a[href^="mailto:" i],a[href*="pathfindertherapy.com"]').count(),0)
     assert.equal(await page.locator('h1').count(),1)
+    if(!page.url().includes(hub)){
+      const routes=page.locator('nav.enquiry-routes > a')
+      assert.equal(await routes.count(),3)
+      for(const link of await routes.all()){
+        assert.equal(await link.locator('strong').count(),1)
+        assert.ok((await link.boundingBox()).height>=60)
+        assert.equal(await link.evaluate(a=>getComputedStyle(a).textDecorationLine),'none')
+      }
+    }
   }
   async function formTest(isResearch){
     const form=page.locator('#pathfinderContactForm')
@@ -88,6 +97,7 @@ try {
     assert.equal(page.url(),origin+research+'#collaborate')
     await checkLayout()
     assert.equal(await page.locator('.research-questions li').count(),4)
+    assert.deepEqual(await page.locator('.enquiry-routes a').evaluateAll(nodes=>nodes.map(a=>a.pathname)),['/charity-referrals.html','/get-support.html',hub])
     for(const route of ['how-we-fund/our-priorities','our-grant-making-approach-2027-2031']){
       assert.equal(await page.locator('a[href="https://www.fim-trust.org/'+route+'/"]').count(),1)
     }
