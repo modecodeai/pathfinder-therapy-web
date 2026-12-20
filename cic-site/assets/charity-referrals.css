@@ -1,0 +1,76 @@
+.charity-gateway,.charity-forward{
+  background:linear-gradient(112deg,#12304c,#08192e 78%);
+  border-block:1px solid var(--stroke);
+  scroll-margin-top:7rem
+}
+.charity-gateway .container,.charity-forward .container{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:center;
+  gap:1.5rem;
+  padding-block:clamp(1.5rem,3vw,2.4rem)
+}
+.charity-gateway h2,.charity-forward h2{margin:0;font-size:clamp(1.45rem,2.2vw,2rem)}
+.charity-gateway p,.charity-forward p{margin:.5rem 0 0;max-width:65ch;color:var(--copy);line-height:1.55}
+.charity-actions{display:flex;gap:.8rem;flex-wrap:wrap}
+.charity-actions .button{gap:.65rem}
+.charity-actions svg{flex:none}
+.charity-page main{color:var(--white)}
+.charity-page main p,.charity-page main li{color:var(--copy);line-height:1.62}
+.charity-page main strong{color:var(--white);font-weight:650}
+.charity-page main .eyebrow{margin:0;display:flex;align-items:center;gap:.6rem;color:var(--accent)}
+.charity-intro{
+  background:linear-gradient(90deg,#030c1afc,#041123de 40%,#04112317 95%),
+             linear-gradient(0deg,var(--bg),transparent 75%),
+             url("hero-mountain-path.jpg") 64% 48% / cover no-repeat;
+  padding:clamp(2.5rem,5vw,5rem) 0 clamp(2rem,4vw,4rem)
+}
+.charity-intro h1{font-size:clamp(2rem,4.6vw,4.25rem);letter-spacing:-.05em;font-weight:600;line-height:1.06;margin:.7rem 0 1rem;text-wrap:balance}
+.charity-intro p:not(.eyebrow){font-size:clamp(1.05rem,1.5vw,1.25rem);max-width:61ch;margin:0}
+.charity-jump{display:none}
+.charity-paths,.charity-guidance{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.2rem,2.5vw,2.5rem)}
+.charity-paths{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,1.5vw,1.45rem)}
+.charity-paths section{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  padding:clamp(1.15rem,2vw,2.25rem);
+  border:1px solid #335875;
+  border-radius:1rem;
+  background:var(--panel-fill);
+  scroll-margin-top:7rem
+}
+.charity-paths #portal{background:linear-gradient(135deg,#12324b,#091928);border-color:#83e4ff99}
+.charity-paths #refer{background:linear-gradient(135deg,#0d2e39,#091928);border-color:#77e4d87a}
+.charity-page .charity-paths .eyebrow{font-size:.82rem;letter-spacing:.08em}
+.charity-paths .eyebrow svg{flex:none}
+.charity-page #refer .eyebrow,.charity-guidance li::marker{color:var(--green)}
+.charity-paths section:target,.charity-paths section:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.charity-paths h2,.charity-guidance h2{font-size:clamp(1.42rem,2.05vw,1.95rem);letter-spacing:-.03em;margin:.75rem 0 1rem}
+.charity-paths p{margin:0 0 1rem}
+.charity-paths p:last-of-type{margin-bottom:1.6rem}
+.charity-paths .button{margin-top:auto;gap:.6rem;width:100%;padding-inline:.85rem}
+.charity-paths #refer .button{background:var(--green)}
+.charity-separation{display:flex;align-items:center;justify-content:space-between;gap:1.2rem;padding-block:1.5rem;border-bottom:1px solid var(--stroke)}
+.charity-separation p{margin:0;max-width:85ch}
+.charity-separation a{flex:none}
+.charity-guidance{padding-block:clamp(1.5rem,3.2vw,3.5rem);column-gap:clamp(2rem,6vw,6rem)}
+.charity-guidance h2{font-size:clamp(1.4rem,2vw,1.9rem)}
+.charity-guidance a,.charity-intro a,.charity-separation a,.charity-gateway p a,.form-intro a[href*="charity-referrals"],.referral-card a[href*="charity-referrals"]{color:var(--accent);text-decoration:underline;text-underline-offset:.2em}
+.charity-guidance ol{padding-inline-start:1.25rem}
+.charity-guidance li{padding-left:.4rem;margin-bottom:.75rem}
+.charity-guidance li::marker{font-weight:650}
+.charity-guidance p:last-child{margin-bottom:0}
+@media (max-width:990px){
+  .charity-paths{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .charity-paths #refer{grid-column:1/-1}
+  .charity-separation{align-items:flex-start;flex-direction:column;gap:.6rem}
+  .charity-gateway .container,.charity-forward .container{grid-template-columns:minmax(0,1fr);justify-items:start;gap:1rem}
+  .charity-intro{background-image:linear-gradient(90deg,#030c1af0,#041123a8),linear-gradient(0deg,var(--bg),transparent),url("hero-mountain-path.jpg")}
+}
+@media (max-width:760px){
+  .charity-paths,.charity-guidance{grid-template-columns:minmax(0,1fr)}
+  .charity-actions{width:100%}
+  .charity-jump{display:flex;gap:.5rem 1.15rem;flex-wrap:wrap;margin-top:.5rem}
+  .charity-jump a{display:flex;align-items:center;min-height:44px;font-size:.95rem;font-weight:600}
+}

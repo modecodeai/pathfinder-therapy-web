@@ -27,6 +27,16 @@
       nav.insertBefore(recruitment, contact || nav.querySelector(".nav-client-login"));
     }
 
+    // Keep the partner gateway under Support on both mobile and desktop.
+    const support = nav.querySelector('.nav-dropdown a[href$="get-support.html"]');
+    if (support && !nav.querySelector('a[href$="charity-referrals.html"]')) {
+      const referrals = document.createElement("a");
+      referrals.href = "/charity-referrals.html";
+      referrals.setAttribute("role", "menuitem");
+      referrals.textContent = "Charity partners & referrals";
+      support.after(referrals);
+    }
+
     let toggle = header.querySelector(".mobile-nav-toggle");
     if (!toggle) {
       toggle = document.createElement("button");

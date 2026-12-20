@@ -1,0 +1,194 @@
+name: Publish CIC charity partnerships and referrals
+on:
+  push:
+    branches: [dot/cic-partners-20261220]
+    paths: [".github/workflows/partner-release.yml"]
+
+permissions:
+  contents: read
+
+# Serialise with the previous CIC production workflow.
+concurrency:
+  group: pathfinder-cic-production-recruitment
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'modecodeai/pathfinder-therapy-web' && github.ref == 'refs/heads/dot/cic-partners-20261220' && github.event.deleted == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    env:
+      BASE_SHA: 9d390969522c72e9731582631ec22855caf3e9e2
+      BASE_DEPLOYMENT: ca80562b-9d4c-47f5-96c2-0b84e46bc0db
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Check release ancestry and scope
+        run: |
+          set -euo pipefail
+          git merge-base --is-ancestor "$BASE_SHA" "$GITHUB_SHA"
+          git diff --name-only --no-renames "$BASE_SHA" "$GITHUB_SHA" > "$RUNNER_TEMP/changes"
+          while IFS= read -r item; do
+            case "$item" in
+              .github/workflows/partner-release.yml|tests/private-sharing.mjs) ;;
+              cic-site/assets/charity-referrals.css|cic-site/assets/site-navigation.js) ;;
+              cic-site/charity-referrals.html|cic-site/partner-organisations.html|cic-site/online-emdr-for-veterans.html) ;;
+              cic-site/index.html|cic-site/get-support.html|cic-site/contact.html|cic-site/veterans.html) ;;
+              cic-site/privacy.html|cic-site/sitemap.xml) ;;
+              *) echo "Unexpected release file: $item"; exit 1 ;;
+            esac
+            test -f "$item" && test ! -L "$item" || exit 1
+          done < "$RUNNER_TEMP/changes"
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build CIC and check veteran access, navigation and recruitment
+        run: |
+          set -euo pipefail
+          pnpm install --frozen-lockfile
+          pnpm run build:cic
+          grep -Fxq "  X-Pathfinder-Build: $GITHUB_SHA" cic-out/_headers
+          node scripts/verify-cic-client-login.mjs
+          node --check cic-out/assets/site-navigation.js
+          grep -Fq 'nav.dataset.disclosures' cic-out/assets/site-navigation.js
+          grep -Fq '.main-nav[data-disclosures]' cic-out/styles.css
+          for file in index.html research-innovation.html ai-summary.json llms.txt; do
+            grep -Fq 'https://studio.pathfindertherapy.org.uk/emdr-software' "cic-out/${file}"
+          done
+          grep -Fq -- '--service-stripe:' cic-out/styles.css
+          grep -Fq '#68d8ff' cic-out/assets/logo.svg
+          while IFS= read -r -d '' page; do
+            grep -Fq '<strong>Pathfinder</strong>' "$page"
+            grep -Fq 'https://my.pathfindertherapy.org.uk/my/login' "$page"
+            test "$(grep -Fo 'class="nav-link nav-studio" href="https://studio.pathfindertherapy.org.uk/"' "$page" | wc -l)" -eq 1
+            grep -Fq '/assets/optimized/styles-' "$page"
+            grep -Fq '/assets/site-navigation.js?v=' "$page"
+          done < <(find cic-out -type f -name '*.html' -print0)
+          test -f cic-out/online-emdr-for-veterans.html
+          grep -Fq 'id="what-happens-next"' cic-out/online-emdr-for-veterans.html
+          test "$(grep -o '<li><h3>' cic-out/online-emdr-for-veterans.html | wc -l)" -eq 5
+          grep -Fq 'id="help-with-access"' cic-out/online-emdr-for-veterans.html
+          grep -Fq 'We also draw on funding and support from other Armed Forces charities.' cic-out/online-emdr-for-veterans.html
+          grep -Fq 'usual secure intake form' cic-out/online-emdr-for-veterans.html
+          grep -Fq 'your regiment, corps, unit or department' cic-out/online-emdr-for-veterans.html
+          test -f cic-out/assets/veteran-emdr.js
+          test -f cic-out/assets/veteran-emdr.css
+          node --check cic-out/assets/veteran-emdr.js
+          grep -Fxq '/online-emdr-for-veterans' cic-out/_headers
+          grep -Fq 'cloudflare-static/email-decode.min.js' cic-out/_headers
+          grep -Fq 'Online trauma therapy and EMDR for veterans' cic-out/online-emdr-for-veterans.html
+          if grep -Fiq 'for UK veterans' cic-out/online-emdr-for-veterans.html cic-out/index.html cic-out/veterans.html; then exit 1; fi
+          grep -q 'Content-Security-Policy: .*script-src .*assets/veteran-emdr.js' cic-out/_headers
+          for file in index.html services.html veterans.html sitemap.xml; do
+            grep -q 'online-emdr-for-veterans' "cic-out/${file}"
+          done
+          grep -Fq 'mailto:hello@pathfindertherapy.org.uk?subject=Request%20a%20call' cic-out/online-emdr-for-veterans.html
+          grep -Fq 'tel:+441282964788' cic-out/online-emdr-for-veterans.html
+          grep -Fq 'Email us to ask for a call' cic-out/online-emdr-for-veterans.html
+          grep -Fq 'href="#charities"' cic-out/online-emdr-for-veterans.html
+          if grep -Fq 'booking.pathfindertherapy.com/book/uk-enquiry' cic-out/online-emdr-for-veterans.html; then exit 1; fi
+          grep -q 'NCPS Recognised Counselling Service' cic-out/online-emdr-for-veterans.html
+          if grep -qiE 'googletagmanager|facebook.net|form action=' cic-out/online-emdr-for-veterans.html; then exit 1; fi
+          grep -q 'recruitment-title' cic-out/index.html
+          grep -q 'Outdoor therapeutic space now operational' cic-out/index.html
+          grep -q 'The Mark Widdowson Bursary' cic-out/trauma-therapy-training.html
+          grep -q 'The Mark Widdowson Bursary' cic-out/index.html
+          if grep -qi 'Mark Widdowson Memorial Bursary' cic-out/index.html cic-out/trauma-therapy-training.html; then exit 1; fi
+          grep -q 'must complete Pathfinder' cic-out/trauma-therapy-training.html
+          grep -q 'caseload will not be limited to veterans' cic-out/trauma-therapy-training.html
+          grep -q 'PATHFINDER_TRAINING_MAILER' cic-out/functions/api/contact.js
+          grep -q '/api/training-enquiry' cic-out/trauma-therapy-training.html
+          test -f cic-out/functions/api/training-enquiry.js
+          grep -q 'leads to eligibility for UKCP registration' cic-out/trauma-therapy-training.html
+          grep -q 'start in Year 1 and complete the full four years with the Psychotherapy Institute' cic-out/trauma-therapy-training.html
+          grep -q 'does not accept transfers into later years' cic-out/trauma-therapy-training.html
+          grep -q 'Service leaver or veteran exploring Year 1' cic-out/trauma-therapy-training.html
+          grep -q 'Year 1' cic-out/index.html
+          grep -q 'four-year pathway for service leavers and veterans' cic-out/services.html
+          if grep -Ei 'existing trainees|currently in training|bring your training with you|already in training' cic-out/{index,services,professional-standards,trauma-therapy-training}.html cic-out/functions/api/contact.js; then
+            echo "Outdated mid-course recruitment offer"
+            exit 1
+          fi
+
+      - name: Check the partner and referral journeys on the local build
+        run: |
+          set -euo pipefail
+          if [[ ! -x /opt/google/chrome/chrome ]]; then pnpm exec playwright install chrome; fi
+          node tests/private-sharing.mjs
+          grep -Fq 'https://pathfindertherapy.org.uk/charity-referrals.html' cic-out/sitemap.xml
+          grep -Fq 'id="partnerships"' cic-out/privacy.html
+          grep -Fq 'id="private-sharing"' cic-out/privacy.html
+
+      - name: Prepare isolated CIC Pages directory and CLI
+        run: |
+          set -euo pipefail
+          test -z "$(find cic-out -type l -print -quit)"
+          test -f cic-out/functions/_middleware.js
+          test -f cic-out/functions/api/contact.js
+          test -f cic-out/functions/api/training-enquiry.js
+          release="$(mktemp -d "$RUNNER_TEMP/cic-public.XXXXXXXX")"
+          cp -R cic-out/. "$release/"
+          for forbidden in wrangler.toml wrangler.jsonc wrangler.json _worker.js .env .dev.vars .git node_modules; do
+            test ! -e "$release/$forbidden"
+          done
+          echo "CIC_RELEASE=$release" >> "$GITHUB_ENV"
+          npm install --prefix "$RUNNER_TEMP/cic-cli" --no-fund --no-audit --no-save wrangler@4.123.0
+
+      - name: Guard the CIC baseline, publish to Pages and verify both aliases
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_SEND_METRICS: "false"
+        run: |
+          set -euo pipefail
+          test -n "$CLOUDFLARE_ACCOUNT_ID"
+          test -n "$CLOUDFLARE_API_TOKEN"
+          project='pathfinder-therapy-cic-v10'
+          api="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/$project"
+          check_release() {
+            curl -fsS --retry 2 --max-time 25 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$api" |
+              jq -e --arg project "$project" --arg id "$1" --arg sha "$2" '
+                .success == true and (.result |
+                  .name == $project and .production_branch == "main" and
+                  (.domains | sort) == (["pathfindertherapy.org.uk", "www.pathfindertherapy.org.uk", ($project + ".pages.dev")] | sort) and
+                  (.deployment_configs.production.services.PATHFINDER_TRAINING_MAILER |
+                    .service == "pathfinder-training-enquiry-mailer" and .environment == "production") and
+                  (.canonical_deployment |
+                    .id == $id and .environment == "production" and
+                    .deployment_trigger.metadata.commit_hash == $sha and
+                    .latest_stage.name == "deploy" and .latest_stage.status == "success" and
+                    (.aliases | index("https://pathfindertherapy.org.uk") != null and index("https://www.pathfindertherapy.org.uk") != null)
+                  )
+                )' > /dev/null
+          }
+          cd "$CIC_RELEASE"
+          export WRANGLER_OUTPUT_FILE_PATH="$RUNNER_TEMP/cic-pages.jsonl"
+          check_release "$BASE_DEPLOYMENT" "$BASE_SHA" || {
+            echo "CIC production changed or could not be confirmed. No upload attempted."
+            exit 1
+          }
+          "$RUNNER_TEMP/cic-cli/node_modules/.bin/wrangler" pages deploy . \
+            --project-name="$project" --branch=main --commit-hash="$GITHUB_SHA" \
+            --commit-message="Publish CIC charity partnerships and referrals $GITHUB_SHA"
+          id="$(jq -er 'select(.type == "pages-deploy") | .deployment_id' "$WRANGLER_OUTPUT_FILE_PATH")"
+          [[ "$id" =~ ^[a-f0-9-]{36}$ && "$id" != "$BASE_DEPLOYMENT" ]]
+          for attempt in {1..12}; do
+            if check_release "$id" "$GITHUB_SHA"; then
+              echo "Confirmed CIC production deployment $id at $GITHUB_SHA on the apex and www domains."
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "Upload completed but the expected canonical deployment was not confirmed. Inspect CIC Pages before retrying."
+          exit 1
