@@ -26,7 +26,6 @@
 }
 .charity-intro h1{font-size:clamp(2rem,4.6vw,4.25rem);letter-spacing:-.05em;font-weight:600;line-height:1.06;margin:.7rem 0 1rem;text-wrap:balance}
 .charity-intro p:not(.eyebrow){font-size:clamp(1.05rem,1.5vw,1.25rem);max-width:61ch;margin:0}
-.charity-jump{display:none}
 .charity-paths,.charity-guidance,.charity-funding{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.2rem,2.5vw,2.5rem)}
 .charity-paths{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,1.5vw,1.45rem)}
 .charity-paths section{
@@ -98,8 +97,32 @@
 @media (max-width:760px){
   .charity-paths,.charity-guidance,.charity-funding{grid-template-columns:minmax(0,1fr)}
   .charity-actions{width:100%}
-  .charity-jump{display:flex;gap:.5rem 1.15rem;flex-wrap:wrap;margin-top:.5rem}
-  .charity-jump a{display:flex;align-items:center;min-height:44px;font-size:.95rem;font-weight:600}
 }
 .charity-research{border-top:1px solid var(--stroke);padding-block:1.5rem}
 .charity-research p{margin:0}
+
+/* Keep both new and returning partners within reach of their next step. */
+.charity-page .charity-intro{padding-block:clamp(2rem,4vw,4rem) 1rem}
+.charity-page .charity-intro h1{max-width:23ch;letter-spacing:-.04em}
+.charity-page .charity-intro p:not(.eyebrow){max-width:58ch}
+.partnership-actions,.charity-page .charity-jump{display:flex;align-items:center;flex-wrap:wrap;gap:.8rem;margin-top:1.35rem}
+.charity-page .partnership-actions .button{gap:.5rem;text-decoration:none}
+.charity-page .partnership-actions .button-primary{color:var(--ink)}
+.charity-page .partnership-actions .button-secondary{color:var(--white)}
+.charity-page .charity-jump{gap:0 1.4rem;margin-top:.7rem}
+.charity-page .charity-jump a{display:flex;align-items:center;min-height:44px;font-weight:600}
+.charity-page .charity-funding{margin-top:0}
+.partner-assurance{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.5rem,5vw,5rem);padding-block:clamp(2rem,4vw,4rem)}
+.partner-assurance h2{margin:0 0 .75rem;font-size:clamp(1.35rem,2vw,1.9rem)}
+.partner-assurance p{margin:0}
+.partnership-options article{display:flex;flex-direction:column;align-items:start}
+.partnership-options article a{margin-top:auto}
+@media (max-width:760px){
+  .partner-assurance{grid-template-columns:minmax(0,1fr)}
+  .partnership-actions .button{width:100%}
+  .charity-page .charity-jump{gap:0 1rem;font-size:.95rem}
+}
+
+.partnership-options article h3{text-transform:none;margin-top:0;font-size:clamp(1.35rem,1.8vw,1.65rem)}
+.partnership-options article a{font-size:1rem}
+#partnership-hint[hidden]{display:none}

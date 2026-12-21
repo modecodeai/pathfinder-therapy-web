@@ -5122,3 +5122,31 @@ main .cic-enquiry .enquiry-routes a:not(.button):is(:hover,:focus-visible){
   .enquiry-routes svg:first-child{width:2rem;height:2rem;padding:.38rem;border-radius:.55rem}
   .enquiry-routes strong{font-size:1rem}
 }
+
+/* Service directory and routes for individuals and organisations. */
+#home .hero-copy h1{font-size:clamp(2rem,7.05vw,5.25rem);max-width:16ch;line-height:1.06;letter-spacing:-.045em;text-wrap:balance}
+#home .hero-copy h1 span{display:block}
+#home .home-services-link{display:inline-flex;align-items:center;gap:.55rem;min-height:44px;color:var(--accent);margin-top:.7rem;font-weight:600;text-underline-offset:.25em}
+#services .service-copy a,.service-more a,.service-detail p a,.support-page-hero p a{color:var(--accent);text-underline-offset:.25em}
+.service-directory{margin-top:2rem;text-align:center}
+#service-list .services-overview-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+#service-list .service-jump{display:grid;grid-template-columns:5.5rem 1fr auto;align-items:center;min-height:5.5rem;gap:1rem;border-radius:.85rem}
+#service-list .service-jump img{height:100%;width:100%;max-height:8rem;border:0}
+#service-list .service-jump strong{font-size:1.12rem;padding:.7rem 0}
+#service-list .service-jump span{padding:0 1rem 0 0;font-size:1.3rem}
+#service-list .service-jump:is(:hover,:focus-visible){border-color:var(--accent);background:#102a44}
+.service-more{display:flex;align-items:center;gap:.3rem 1.5rem;flex-wrap:wrap;margin-top:1.25rem}
+.service-more a{display:flex;align-items:center;min-height:44px}
+.service-more span{font-weight:600}
+@media(max-width:1110px){
+  #service-list .services-overview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+  #home .hero-copy h1{font-size:clamp(2rem,10.2vw,4rem)}
+  #service-list .services-overview-grid{grid-template-columns:1fr;gap:.7rem}
+  #service-list .service-jump{grid-template-columns:4rem 1fr auto;min-height:4.4rem;gap:.8rem}
+  #service-list .service-jump strong{font-size:1rem}
+  .service-more{flex-direction:column;align-items:flex-start}
+}
+.home-mission-grid p a,#veterans p a{color:var(--accent);text-underline-offset:.2em}
+main :is(.services-page-hero,.partners-page-hero,.support-page-hero,.contact-page-hero) h1{letter-spacing:-.04em;text-wrap:balance}

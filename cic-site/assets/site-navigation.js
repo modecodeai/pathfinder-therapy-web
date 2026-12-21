@@ -1,5 +1,6 @@
 (function () {
   const breakpoint = window.matchMedia("(max-width: 1100px)");
+  const cleanPath = (pathname) => pathname.replace(/\.html$/, "");
 
   function closeDropdowns(nav, except) {
     nav.querySelectorAll(".nav-group.is-open").forEach((group) => {
@@ -16,18 +17,31 @@
 
     if (!nav.id) nav.id = "main-nav";
 
+    // Both the static source and the published site use the same navigation.
+    const pages = new Map();
+    for (const link of nav.querySelectorAll("a[href]")) {
+      if (link.origin === window.location.origin) pages.set(cleanPath(link.pathname), link);
+    }
+
+    // Separate the current service directory from the pilot in development.
+    for (const link of nav.querySelectorAll(".nav-dropdown a[href]")) {
+      const path = cleanPath(link.pathname);
+      if (path === "/services") link.textContent = "Therapy services";
+      if (path === "/immersive-trauma-therapy") link.textContent = "Immersive therapy pilot";
+    }
+
     // Pages that use the shared header inherit the recruitment tab.
     if (!nav.querySelector("[data-recruitment-nav]")) {
       const recruitment = document.createElement("a");
-      recruitment.href = "/trauma-therapy-training.html";
+      recruitment.href = "/trauma-therapy-training";
       recruitment.className = "nav-link";
       recruitment.textContent = "Recruitment";
       recruitment.setAttribute("data-recruitment-nav", "");
-      const contact = nav.querySelector('a.nav-link[href="contact.html"], a.nav-link[href="/contact.html"]');
+      const contact = pages.get("/contact");
       nav.insertBefore(recruitment, contact || nav.querySelector(".nav-client-login"));
     }
 
-    const reports = nav.querySelector('.nav-dropdown a[href$="impact-reports.html"]');
+    const reports = pages.get("/impact-reports");
     if (reports) {
       let previous = reports;
       for (const [slug, label] of [
@@ -35,11 +49,11 @@
         ["military-mental-health-research", "Joint research projects"]
       ]) {
         const path = "/" + slug;
-        const link = nav.querySelector('a[href$="' + slug + '.html"]') || document.createElement("a");
-        link.href = path + ".html";
+        const link = pages.get(path) || document.createElement("a");
+        link.href = path;
         link.textContent = label;
         link.setAttribute("role", "menuitem");
-        if (window.location.pathname.replace(/\.html$/, "") === path) link.setAttribute("aria-current", "page");
+        if (cleanPath(window.location.pathname) === path) link.setAttribute("aria-current", "page");
         previous.after(link);
         previous = link;
       }

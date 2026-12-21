@@ -19,8 +19,25 @@
 
   const enquiryType = form.querySelector('select[name="enquiryType"]');
   if (enquiryType) {
+    const hint = document.getElementById("partnership-hint");
+    const heading = document.getElementById("contact-heading");
+    const partnership = "Partnership / funding enquiry";
+    function showTopic() {
+      if (!hint || !heading) return;
+      hint.hidden = enquiryType.value !== partnership;
+      heading.textContent = hint.hidden ? "Send an enquiry" : "Ask about a partnership";
+    }
+    if (hint && !enquiryType.value && new URLSearchParams(location.search).get("topic") === "partnership") {
+      enquiryType.value = partnership;
+    }
+    showTopic();
+    enquiryType.addEventListener("change", showTopic);
+    form.addEventListener("reset", () => queueMicrotask(showTopic));
     document.querySelectorAll('a[href="#contact-form"][data-enquiry]').forEach((link) => {
-      link.addEventListener("click", () => { enquiryType.value = link.dataset.enquiry; });
+      link.addEventListener("click", () => {
+        enquiryType.value = link.dataset.enquiry;
+        showTopic();
+      });
     });
   }
 

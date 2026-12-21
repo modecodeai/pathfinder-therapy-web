@@ -7,9 +7,9 @@ import {chromium} from 'playwright'
 
 const site=fileURLToPath(new URL('../cic-out/',import.meta.url))
 const origin='https://pathfindertherapy.org.uk'
-const research='/military-mental-health-research.html'
-const hub='/research-innovation.html'
-assert.ok((await readFile(path.join(site,'sitemap.xml'),'utf8')).includes(origin+research))
+const research='/military-mental-health-research'
+const hub='/research-innovation'
+assert.ok((await readFile(path.join(site,'sitemap.xml'),'utf8')).includes('<loc>'+origin+research+'</loc>'))
 const browser=await chromium.launch({channel:'chrome',headless:true})
 try {
   const page=await browser.newPage({reducedMotion:'reduce'})
@@ -24,7 +24,8 @@ try {
       posts.push(req.postDataJSON())
       return route.fulfill({status:succeeds?200:503,json:{ok:succeeds}})
     }
-    const file=path.resolve(site,'.'+url.pathname)
+    const pathname=url.pathname.endsWith('/')?url.pathname+'index.html':url.pathname
+    const file=path.resolve(site,'.'+pathname+(path.extname(pathname)?'':'.html'))
     if(!file.startsWith(site)||req.method()!=='GET')return route.abort()
     return route.fulfill({path:file})
   })
@@ -79,7 +80,7 @@ try {
     await form.locator('#formStatus.success').waitFor()
     assert.equal(posts.length,n+2)
     assert.deepEqual(posts.at(-1),{
-      name:'Example Contact',email:'example@example.test',website:'',pageSource:isResearch?research:'/contact.html',
+      name:'Example Contact',email:'example@example.test',website:'',pageSource:isResearch?research:'/contact',
       enquiryType:isResearch?'Military mental health research partnership':'Partnership / funding enquiry',
       preferredContact:'Email',message:'A fictional project enquiry',consent:'on',crisisAcknowledgement:'on',
       turnstileToken:'fixture-only'
@@ -97,14 +98,23 @@ try {
     assert.equal(page.url(),origin+research+'#collaborate')
     await checkLayout()
     assert.equal(await page.locator('.research-questions li').count(),4)
-    assert.deepEqual(await page.locator('.enquiry-routes a').evaluateAll(nodes=>nodes.map(a=>a.pathname)),['/charity-referrals.html','/get-support.html',hub])
+    assert.deepEqual(await page.locator('.enquiry-routes a').evaluateAll(nodes=>nodes.map(a=>a.pathname)),['/charity-referrals','/get-support',hub])
     for(const route of ['how-we-fund/our-priorities','our-grant-making-approach-2027-2031']){
       assert.equal(await page.locator('a[href="https://www.fim-trust.org/'+route+'/"]').count(),1)
     }
     assert.equal(await page.locator('.main-nav a[aria-current="page"]').getAttribute('href'),research)
     assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),origin+research)
     if([390,1440].includes(width))await formTest(true)
-    await page.goto(origin+'/contact.html')
+    await page.goto(origin+'/charity-referrals')
+    await page.getByRole('link',{name:'Ask about a partnership',exact:true}).click()
+    assert.equal(page.url(),origin+'/contact?topic=partnership#contact-form')
+    assert.equal(await page.locator('#enquiryType').inputValue(),'Partnership / funding enquiry')
+    assert.ok(await page.locator('#partnership-hint').isVisible())
+    await checkLayout()
+    await page.locator('#enquiryType').selectOption({label:'General enquiry'})
+    assert.ok(await page.locator('#partnership-hint').isHidden())
+    await page.goto(origin+'/contact')
+    assert.equal(await page.locator('#enquiryType').inputValue(),'')
     await checkLayout()
     await page.locator('a[data-enquiry="Partnership / funding enquiry"]').first().click()
     assert.equal(await page.locator('#enquiryType').inputValue(),'Partnership / funding enquiry')

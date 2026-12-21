@@ -16,8 +16,8 @@
 
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Contact | Pathfinder Therapy CIC</title>
-  <meta name="description" content="Contact Pathfinder Therapy CIC for referral enquiries, general enquiries, partnership conversations and support information.">
+  <title>Contact Pathfinder Therapy CIC | Support and Partnerships</title>
+  <meta name="description" content="Ask about counselling, referrals or a charity partnership. Call Pathfinder Therapy CIC or send a short enquiry without sharing personal health information.">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=ice1">
   <link rel="stylesheet" href="styles.css?v=62">
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
@@ -26,40 +26,64 @@
   <meta name="robots" content="index, follow">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Pathfinder Therapy CIC">
-  <meta property="og:title" content="Contact | Pathfinder Therapy CIC">
-  <meta property="og:description" content="Contact Pathfinder Therapy CIC for referral enquiries, general enquiries, partnership conversations and support information.">
+  <meta property="og:title" content="Contact Pathfinder Therapy CIC | Support and Partnerships">
+  <meta property="og:description" content="Ask about counselling, referrals or a charity partnership. Call Pathfinder Therapy CIC or send a short enquiry without sharing personal health information.">
   <meta property="og:url" content="https://pathfindertherapy.org.uk/contact.html">
   <meta property="og:image" content="https://pathfindertherapy.org.uk/assets/hero-mountain-path.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Contact | Pathfinder Therapy CIC">
-  <meta name="twitter:description" content="Contact Pathfinder Therapy CIC for referral enquiries, general enquiries, partnership conversations and support information.">
+  <meta name="twitter:title" content="Contact Pathfinder Therapy CIC | Support and Partnerships">
+  <meta name="twitter:description" content="Ask about counselling, referrals or a charity partnership. Call Pathfinder Therapy CIC or send a short enquiry without sharing personal health information.">
   <meta name="twitter:image" content="https://pathfindertherapy.org.uk/assets/hero-mountain-path.jpg">
   <script src="assets/site-navigation.js" defer></script>
+  <link rel="stylesheet" href="/assets/charity-referrals.css?v=4">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": [
-    "Organization",
-    "ProfessionalService"
-  ],
-  "name": "Pathfinder Therapy CIC",
-  "url": "https://pathfindertherapy.org.uk/",
-  "logo": "https://pathfindertherapy.org.uk/assets/logo.svg",
-  "email": "hello@pathfindertherapy.org.uk",
-  "telephone": "+441282964788",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "Ribble Court, 1 Mead Way, Padiham",
-    "addressLocality": "Burnley",
-    "postalCode": "BB12 7NG",
-    "addressCountry": "GB"
-  },
-  "areaServed": "United Kingdom",
-  "description": "Veteran-founded counselling and psychotherapy support for veterans and adults in the wider community.",
-  "award": "NCPS Recognised Counselling Service, Membership No. RCS6035"
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://pathfindertherapy.org.uk/#organisation",
+      "name": "Pathfinder Therapy CIC",
+      "url": "https://pathfindertherapy.org.uk/",
+      "logo": "https://pathfindertherapy.org.uk/assets/logo.svg",
+      "email": "hello@pathfindertherapy.org.uk",
+      "telephone": "+441282964788",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Ribble Court, 1 Mead Way, Padiham",
+        "addressLocality": "Burnley",
+        "postalCode": "BB12 7NG",
+        "addressCountry": "GB"
+      },
+      "areaServed": "United Kingdom",
+      "description": "Veteran-founded counselling and psychotherapy support for veterans and adults in the wider community.",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "General and partnership enquiries",
+        "telephone": "+441282964788",
+        "url": "https://pathfindertherapy.org.uk/contact.html#contact-form"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://pathfindertherapy.org.uk/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Contact",
+          "item": "https://pathfindertherapy.org.uk/contact.html"
+        }
+      ]
+    }
+  ]
 }
   </script>
-  <link rel="stylesheet" href="/assets/charity-referrals.css?v=4">
 </head>
 
 <body data-build="PATHFINDER_V54_NCPS_RCS"><a class="skip-link" href="#main-content">Skip to main content</a>
@@ -151,8 +175,8 @@
   <section class="page-hero contact-page-hero">
     <div class="page-hero-bg" aria-hidden="true"></div>
     <div class="container page-hero-content">
-      <p class="eyebrow">Contact Pathfinder</p>
-      <h1>Start the<br>Conversation</h1>
+      <p class="eyebrow">Support and partnerships</p>
+      <h1>Contact <span>Pathfinder Therapy CIC</span></h1>
       <p>Ask us about support, referrals, funding or working with Pathfinder Therapy CIC.</p>
 
       <div class="hero-actions">
@@ -169,7 +193,8 @@
   <section class="form-section" id="contact-form" tabindex="-1">
     <div class="container form-grid cic-enquiry">
       <div>
-        <h2>Send an enquiry</h2>
+        <h2 id="contact-heading">Send an enquiry</h2>
+        <p class="form-intro" id="partnership-hint" hidden>Tell us which organisation you represent and whether you’d like to discuss referrals, fees or funding. You can ask a question before registering.</p>
         <p class="form-intro">We receive and reply to enquiries by email. Leave out health information and other people’s details.</p>
         <p class="form-warning">If there is immediate danger to life, call 999 or go to your nearest A&amp;E.</p>
       </div>
@@ -249,7 +274,7 @@
     <div class="container">
       <div>
         <h2 id="charity-gateway-title">For charities and welfare teams</h2>
-        <p>Explore <a href="/charity-referrals.html#funding">matched funding and fees</a> or <a href="https://studio.pathfindertherapy.org.uk/partners" rel="noreferrer">sign in to the partner portal</a>. Approved partners can send referrals, secure messages and PDF or Word (.docx) files with the veteran’s consent.</p>
+        <p>Check <a href="/charity-referrals.html#funding">matched funding and fees</a> or <a href="https://studio.pathfindertherapy.org.uk/partners" rel="noreferrer">sign in to the partner portal</a>. Approved partners can send referrals, messages and PDF or Word files securely with the veteran’s consent.</p>
       </div>
       <div class="charity-actions">
         <a class="button button-secondary" href="https://studio.pathfindertherapy.org.uk/partner-request" rel="noreferrer">Register your organisation</a>
@@ -278,7 +303,7 @@
       <article class="contact-option-card">
         <span>03</span>
         <h2>Partnerships</h2>
-        <p>For charities, employers, funders and community partners. <a href="#contact-form" data-enquiry="Partnership / funding enquiry">Ask about funding</a>.</p>
+        <p>For charities, employers, funders and community partners. <a href="/partner-organisations.html">See ways to work together</a>. <a href="#contact-form" data-enquiry="Partnership / funding enquiry">Ask about funding</a>.</p>
         <a href="https://studio.pathfindertherapy.org.uk/partner-request" rel="noreferrer">Register your organisation <span aria-hidden="true">↗</span></a>
       </article>
 

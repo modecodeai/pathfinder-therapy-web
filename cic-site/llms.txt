@@ -26,6 +26,13 @@ Pathfinder Therapy CIC is an NCPS Recognised Counselling Service (NCPS Membershi
 
 Pathfinder Therapy CIC is directed by Brent Kelly and Tim Felton. The team page also includes trusted online clinical collaborators where relevant to Pathfinder's therapy offer. Sophie Gidley is listed as an online couples therapist and clinical collaborator; she is not presented as a CIC director or employee.
 
+## Veterans and partner organisations
+
+- [Online trauma therapy and EMDR for veterans](https://pathfindertherapy.org.uk/online-emdr-for-veterans) explains assessment, self-referral and low-cost options.
+- [Charity referrals and fees](https://pathfindertherapy.org.uk/charity-referrals.html) covers registration, secure referrals and matched funding. An initial clinical assessment is free for charity-funded referrals. Funding depends on availability and written agreement. A referral does not guarantee therapy or funding.
+- [Partnerships](https://pathfindertherapy.org.uk/partner-organisations.html) and [military mental health research](https://pathfindertherapy.org.uk/military-mental-health-research.html) are open to enquiries.
+- [Psychotherapy training](https://pathfindertherapy.org.uk/trauma-therapy-training.html) describes the pathway in development.
+
 ## Core Pages
 
 - Home: https://pathfindertherapy.org.uk/
@@ -55,7 +62,7 @@ Pathfinder Therapy CIC is directed by Brent Kelly and Tim Felton. The team page 
 - Men's mental health support
 - Community therapy
 - Online couples therapy collaboration
-- Training and development
+- Psychotherapy training pathway in development
 - Referral guidance and signposting
 - Free downloadable wellbeing and therapy-preparation resources
 - Adaptive Immersive Trauma Therapy Pilot (service-evaluation programme in development)
