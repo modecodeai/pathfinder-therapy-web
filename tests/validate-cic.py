@@ -208,9 +208,46 @@ def run(root, verbose):
             else:
                 crawled.add(path)
 
+    # Check the public summaries against the same deployed targets as HTML.
+    summary = json.loads(files["/ai-summary.json"].read_text())
+    for name in ("/llms.txt", "/ai-summary.json"):
+        links = re.findall(r'https://pathfindertherapy\.org\.uk/[^\s)"]*', files[name].read_text())
+        check(name, [("summary", ref, 0) for ref in links])
+        for url in ("/services", "/charity-referrals", "/online-emdr-for-veterans", "/partner-organisations"):
+            if not any(urlsplit(link).path == url for link in links):
+                issue("missing service link", name, url)
+
+    identified = set()
+    def verify_identity(path, obj):
+        if isinstance(obj, list):
+            for item in obj:
+                verify_identity(path, item)
+        elif isinstance(obj, dict):
+            if obj.get("name") == summary["name"] and obj.get("@type") == "Organization":
+                if obj.get("@id") != SITE + "/#organisation":
+                    issue("inconsistent organisation ID", path)
+                if obj.get("url") == SITE + "/":
+                    if (obj.get("identifier") != summary["companyNumber"]
+                            or summary["companyRegister"] not in obj.get("sameAs", [])):
+                        issue("company identity mismatch", path)
+                    identified.add(path)
+            for value in obj.values():
+                verify_identity(path, value)
+
+    # The resources list must describe the PDFs that visitors can download.
+    downloads = [ref for tag, ref, _ in pages["/resources"].refs
+                 if tag == "a" and ref.endswith(".pdf")]
+    catalog = next((entry for entry in pages["/resources"].values["ld"]
+                    if isinstance(entry, dict) and entry.get("@type") == "CollectionPage"), {})
+    listed_pdfs = [item["url"] for item in catalog.get("mainEntity", {}).get("itemListElement", [])]
+    if not downloads or listed_pdfs != [urljoin(SITE + "/resources", ref) for ref in downloads]:
+        issue("PDF list and downloads differ", "/resources")
+
     for path, doc in pages.items():
+        verify_identity(path, doc.values["ld"])
         url = SITE + path
-        for agent in ("Googlebot", "AdsBot-Google", "Bingbot", "SiteAudit"):
+        for agent in ("Googlebot", "AdsBot-Google", "Bingbot", "SiteAudit", "OAI-SearchBot",
+                      "ChatGPT-User", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User"):
             if not robots.can_fetch(agent, url):
                 issue("robots blocks page", path, agent)
         if any(fnmatch.fnmatch(path, s) for s in blocked):
@@ -235,6 +272,8 @@ def run(root, verbose):
             if verbose:
                 print("No structured data", path)
         check(path, doc.refs)
+    for path in {"/", "/services", "/charity-referrals", "/resources", "/veterans"} - identified:
+        issue("no organisation identity found", path)
     for (field, val), locations in values.items():
         if len(locations) > 1:
             issue("duplicate " + field, ", ".join(locations), val)

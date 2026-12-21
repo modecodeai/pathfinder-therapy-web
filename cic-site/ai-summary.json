@@ -8,7 +8,7 @@
     "url": "https://studio.pathfindertherapy.org.uk/emdr-software",
     "description": "Browser-based EMDR software. Free during the UK beta for verified practitioners registered with EMDR Europe or EMDRIA. Private client appointments require separate approval."
   },
-  "summary": "Pathfinder Therapy CIC is a veteran-founded Community Interest Company providing counselling and psychotherapy for veterans, serving personnel and adults in the wider community. Veterans can enquire about online trauma therapy, EMDR and help with fees. Charities and welfare teams can discuss funding and secure referrals. The Adaptive Immersive Trauma Therapy Pilot is in development.",
+  "summary": "Pathfinder Therapy CIC provides counselling and psychotherapy for veterans, serving personnel and adults in the wider community. Veterans can refer themselves without a charity. A clinician assesses whether online work and EMDR are suitable. The CIC welcomes enquiries about funding sessions, referrals and military mental health research.",
   "recognition": {
     "body": "National Counselling and Psychotherapy Society",
     "status": "NCPS Recognised Counselling Service",
@@ -31,7 +31,9 @@
     "adults in the wider community",
     "families and supporters",
     "professional referrers",
-    "community partners"
+    "community partners",
+    "Armed Forces charities and welfare teams",
+    "researchers and funders"
   ],
   "services": [
     "veteran trauma therapy",
@@ -41,9 +43,7 @@
     "community therapy",
     "online trauma therapy and EMDR for veterans, subject to assessment",
     "charity referrals and matched funding, subject to agreement and availability",
-    "psychotherapy training pathway in development",
-    "wellbeing resources",
-    "adaptive immersive trauma therapy pilot (in development)"
+    "wellbeing resources"
   ],
   "keyPages": {
     "home": "https://pathfindertherapy.org.uk/",
@@ -63,7 +63,9 @@
     "charityReferrals": "https://pathfindertherapy.org.uk/charity-referrals.html",
     "partnerships": "https://pathfindertherapy.org.uk/partner-organisations.html",
     "militaryResearch": "https://pathfindertherapy.org.uk/military-mental-health-research.html",
-    "training": "https://pathfindertherapy.org.uk/trauma-therapy-training.html"
+    "training": "https://pathfindertherapy.org.uk/trauma-therapy-training.html",
+    "team": "https://pathfindertherapy.org.uk/team",
+    "privacy": "https://pathfindertherapy.org.uk/privacy"
   },
   "patron": {
     "name": "Gregg Stevenson MBE",
@@ -86,5 +88,19 @@
   ],
   "safetyBoundary": "Pathfinder Therapy CIC is not an emergency or crisis service. If there is immediate danger to life, call 999 or go to the nearest A&E. For urgent mental health help in England, call NHS 111 and select the mental health option.",
   "sitemap": "https://pathfindertherapy.org.uk/sitemap.xml",
-  "llms": "https://pathfindertherapy.org.uk/llms.txt"
+  "llms": "https://pathfindertherapy.org.uk/llms.txt",
+  "companyRegister": "https://find-and-update.company-information.service.gov.uk/company/17248842",
+  "inDevelopment": [
+    "Psychotherapy training pathway",
+    "Adaptive Immersive Trauma Therapy Pilot",
+    "Programmes at the Pathfinder Project woodland site"
+  ],
+  "charityReferrals": {
+    "source": "https://pathfindertherapy.org.uk/charity-referrals#funding",
+    "initialAssessment": "The initial clinical assessment is free for charity-funded referrals.",
+    "matchedFunding": "Subject to availability of donations and places and written agreement before treatment. For each agreed £80 matched session, the charity pays £40, Pathfinder covers £40 from donations and the veteran pays nothing.",
+    "access": "Clinical suitability is assessed individually. A referral does not guarantee treatment or funding.",
+    "privacy": "Approved partners use the secure portal with consent. Sharing progress requires separate permission. Keep client details out of public forms and email.",
+    "generalEnquiry": "https://pathfindertherapy.org.uk/contact?topic=partnership#contact-form"
+  }
 }

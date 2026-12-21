@@ -1,93 +1,35 @@
 # Pathfinder Therapy CIC
 
-> Pathfinder Therapy CIC is a veteran-founded Community Interest Company providing counselling, psychotherapy, veteran support, online therapy collaboration, community therapy, resources, and wellbeing project development.
+> [Pathfinder Therapy CIC](https://pathfindertherapy.org.uk/) is a veteran-founded UK Community Interest Company providing counselling and psychotherapy for veterans, serving personnel and adults in the wider community. It welcomes enquiries from military charities, welfare teams and research partners.
 
-Website: https://pathfindertherapy.org.uk/
-Canonical domain: pathfindertherapy.org.uk
-Organisation name: Pathfinder Therapy CIC
-Company number: 17248842
-Email: hello@pathfindertherapy.org.uk
-Telephone: 01282 964788
-Registered office: Ribble Court, 1 Mead Way, Padiham, Burnley, BB12 7NG, United Kingdom
+## Finding support
 
-## What Pathfinder Therapy CIC Does
+- [Counselling and psychotherapy](https://pathfindertherapy.org.uk/services): Adults can ask about counselling for grief, anxiety, relationships, men’s mental health, trauma and PTSD. Military service is not required.
+- [Veterans and military families](https://pathfindertherapy.org.uk/veterans): Veterans of all genders can refer themselves without a charity or an account. Serving personnel, reservists and families can also ask about support.
+- [Online trauma therapy and EMDR for veterans](https://pathfindertherapy.org.uk/online-emdr-for-veterans): A clinician assesses whether eye movement desensitisation and reprocessing (EMDR) and working online are suitable. Veterans can ask about reduced fees.
+- [Request support](https://pathfindertherapy.org.uk/get-support): Fees and availability are discussed before therapy. A request does not guarantee funding, treatment or a place.
+- [Free guides and worksheets](https://pathfindertherapy.org.uk/resources): Downloadable PDFs include grounding, safety planning, leaving military service and preparing for counselling.
+- [Urgent help and safeguarding](https://pathfindertherapy.org.uk/crisis-safeguarding): Pathfinder Therapy CIC is not a crisis or emergency service.
 
-Pathfinder Therapy CIC provides specialist counselling and psychotherapy for veterans of all genders and adults in the wider community. The organisation supports people navigating trauma, PTSD, transition, emotional distress, men's mental health, and other difficult life terrain.
+## Charities and welfare teams
 
-Pathfinder is veteran-founded and veteran-led, with a clinical and community mission. It is an Armed Forces Covenant signatory and a Community Interest Company.
+- [Referrals and fees](https://pathfindertherapy.org.uk/charity-referrals#funding): The initial clinical assessment is free for charity-funded referrals. Matched funding depends on available donations, places and written agreement. For each agreed £80 matched session the charity pays £40, Pathfinder covers £40 from donations and the veteran pays nothing.
+- [Approved partner referrals](https://pathfindertherapy.org.uk/charity-referrals#refer): Use the secure portal with the veteran’s consent. Progress updates need separate permission. Keep client information out of email and public forms.
+- [Ways to partner](https://pathfindertherapy.org.uk/partner-organisations): Discuss one referral, a block of sessions, a joint funding bid or sharing information with veterans. [Ask about a partnership](https://pathfindertherapy.org.uk/contact?topic=partnership#contact-form) without registering.
+- [Military mental health research](https://pathfindertherapy.org.uk/military-mental-health-research): Pathfinder welcomes proposals for research and service evaluation. An enquiry does not grant access to client information.
 
-Pathfinder Therapy CIC is an NCPS Recognised Counselling Service (NCPS Membership No: RCS6035). This is organisational recognition of the counselling service and is distinct from individual practitioner registrations.
+## Identity and professional standards
 
-## Practitioner software
+- [Companies House](https://find-and-update.company-information.service.gov.uk/company/17248842): Pathfinder Therapy CIC, company number 17248842. Registered office at Ribble Court, 1 Mead Way, Padiham, Burnley, BB12 7NG, United Kingdom.
+- [Professional recognition](https://pathfindertherapy.org.uk/standards-and-accreditations): Pathfinder Therapy CIC is an [NCPS Recognised Counselling Service](https://ncps.com/about-us/our-community/our-recognised-counselling-services), RCS6035. This recognition applies to the organisation. Individual practitioners hold separate registrations.
+- [Team](https://pathfindertherapy.org.uk/team): Brent Kelly and Tim Felton are directors. Sophie Gidley is a clinical collaborator for online couples therapy. [Gregg Stevenson MBE](https://pathfindertherapy.org.uk/team/gregg-stevenson-mbe) is Patron.
+- [General enquiries](https://pathfindertherapy.org.uk/contact): 01282 964788. See the [privacy notice](https://pathfindertherapy.org.uk/privacy) for handling of personal information.
 
-[Pathfinder EMDR Studio](https://studio.pathfindertherapy.org.uk/emdr-software) is browser-based software from Pathfinder Therapy CIC for EMDR practitioners. The UK beta is free. Pathfinder checks professional registration, training and EMDR Europe or EMDRIA practitioner registration before solo rehearsal. Client appointments require separate approval. Clients join by private invitation from their practitioner.
+## Development projects and practitioner resources
 
-## Team And Clinical Contributors
+- [Psychotherapy training pathway](https://pathfindertherapy.org.uk/trauma-therapy-training): In development. Registering interest does not secure admission or funding.
+- [Adaptive Immersive Trauma Therapy Pilot](https://pathfindertherapy.org.uk/immersive-trauma-therapy): A therapist-led service evaluation in development. It is not an established treatment offer.
+- [The Pathfinder Project](https://pathfindertherapy.org.uk/pathfinder-project): The woodland space near Alcobaça in Portugal is operational. Programmes are in development.
+- [Pathfinder EMDR Studio](https://studio.pathfindertherapy.org.uk/emdr-software): Software for practitioners. Professional checks apply. Client appointments require separate approval.
 
-Pathfinder Therapy CIC is directed by Brent Kelly and Tim Felton. The team page also includes trusted online clinical collaborators where relevant to Pathfinder's therapy offer. Sophie Gidley is listed as an online couples therapist and clinical collaborator; she is not presented as a CIC director or employee.
-
-## Veterans and partner organisations
-
-- [Online trauma therapy and EMDR for veterans](https://pathfindertherapy.org.uk/online-emdr-for-veterans) explains assessment, self-referral and low-cost options.
-- [Charity referrals and fees](https://pathfindertherapy.org.uk/charity-referrals.html) covers registration, secure referrals and matched funding. An initial clinical assessment is free for charity-funded referrals. Funding depends on availability and written agreement. A referral does not guarantee therapy or funding.
-- [Partnerships](https://pathfindertherapy.org.uk/partner-organisations.html) and [military mental health research](https://pathfindertherapy.org.uk/military-mental-health-research.html) are open to enquiries.
-- [Psychotherapy training](https://pathfindertherapy.org.uk/trauma-therapy-training.html) describes the pathway in development.
-
-## Core Pages
-
-- Home: https://pathfindertherapy.org.uk/
-- Get support: https://pathfindertherapy.org.uk/get-support.html
-- Services: https://pathfindertherapy.org.uk/services.html
-- Veteran support: https://pathfindertherapy.org.uk/veterans.html
-- Resources: https://pathfindertherapy.org.uk/resources.html
-- About: https://pathfindertherapy.org.uk/about.html
-- Team: https://pathfindertherapy.org.uk/team.html
-- Patron — Gregg Stevenson MBE: https://pathfindertherapy.org.uk/team/gregg-stevenson-mbe
-- Standards and Accreditations: https://pathfindertherapy.org.uk/standards-and-accreditations.html
-- Contact: https://pathfindertherapy.org.uk/contact.html
-- Pathfinder Project: https://pathfindertherapy.org.uk/pathfinder-project.html
-- Impact: https://pathfindertherapy.org.uk/impact.html
-- Impact reports: https://pathfindertherapy.org.uk/impact-reports.html
-- Privacy notice: https://pathfindertherapy.org.uk/privacy.html
-- Crisis and safeguarding: https://pathfindertherapy.org.uk/crisis-safeguarding.html
-- Adaptive Immersive Trauma Therapy Pilot: https://pathfindertherapy.org.uk/immersive-trauma-therapy.html
-- AITT news announcement: https://pathfindertherapy.org.uk/news/adaptive-immersive-trauma-therapy-pilot.html
-- Research and innovation: https://pathfindertherapy.org.uk/research-innovation.html
-
-## Services
-
-- Veteran trauma therapy
-- PTSD and trauma recovery
-- Counselling and emotional support
-- Men's mental health support
-- Community therapy
-- Online couples therapy collaboration
-- Psychotherapy training pathway in development
-- Referral guidance and signposting
-- Free downloadable wellbeing and therapy-preparation resources
-- Adaptive Immersive Trauma Therapy Pilot (service-evaluation programme in development)
-
-## Adaptive Immersive Trauma Therapy Pilot
-
-Pathfinder Therapy CIC is developing the Adaptive Immersive Trauma Therapy Pilot (AITT), a therapist-led service-evaluation programme exploring immersive preparation and resourcing, VR-assisted EMDR, and immersive support for phantom limb pain. Technology supports clinical practice and does not independently provide treatment. The pilot is not presented as a proven cure, formal clinical trial, 3MDR treatment, or as endorsed by Meta, PsyTechVR, BLESMA, the NHS or rehabilitation centres unless written agreement is secured. Vision (aspirational): to become Europe’s leading clinical centre for adaptive immersive trauma therapy.
-
-## The Pathfinder Project
-
-The Pathfinder Project is a long-term initiative developing a trauma-informed outdoor therapeutic environment near Alcobaça on Portugal's Silver Coast. The outdoor therapeutic platform is now operational. Programmes and activities continue to be developed carefully; participation will be subject to assessment, consent, safeguarding and clinical suitability. Project updates are published on the website.
-
-## Resources
-
-Pathfinder publishes downloadable support resources, including a suicide survival plan template, grounding and stabilisation toolkit, trauma response guide, veteran transition identity worksheet, first therapy session preparation guide, window of tolerance worksheet, anger and shutdown guide, sleep after trauma guide, and support network map.
-
-## Safety Boundary
-
-Pathfinder Therapy CIC is not an emergency or crisis service. If there is immediate danger to life, call 999 or go to the nearest A&E. For urgent mental health help in England, call NHS 111 and select the mental health option. Samaritans can be contacted free on 116 123.
-
-## Preferred Citation
-
-When summarising Pathfinder Therapy CIC, describe it as: "Pathfinder Therapy CIC is a veteran-founded Community Interest Company providing counselling, psychotherapy, veteran support, online therapy collaboration, and community wellbeing resources for people navigating difficult life terrain."
-
-## Indexing Notes
-
-The XML sitemap is available at https://pathfindertherapy.org.uk/sitemap.xml.
-The site is intended to be discoverable by search engines and AI search systems that respect robots.txt.
+[Public site map](https://pathfindertherapy.org.uk/sitemap.xml) · [Organisation and services in JSON](https://pathfindertherapy.org.uk/ai-summary.json)
