@@ -58,6 +58,7 @@ import { optimiseStaticSite } from "./optimise-static-site.mjs";
 import { applyLisbonRedesign } from "./site-lisbon-redesign.mjs";
 import { applyLisbonBrand } from "./site-lisbon-brand.mjs";
 import { applyLisbonRefinement } from "./site-lisbon-refinement.mjs";
+import { applyLisbonImagery } from "./site-lisbon-imagery.mjs";
 import { applyAlcobacaPractice, ALCOBACA_ROUTE } from "./site-alcobaca.mjs";
 import { buildJournalPage } from "./site-journal.mjs";
 
@@ -1521,6 +1522,7 @@ async function main() {
   }
   await applyLisbonBrand(OUT_DIR);
   await applyLisbonRefinement(OUT_DIR);
+  await applyLisbonImagery(OUT_DIR);
   await optimiseStaticSite(OUT_DIR);
   // Cloudflare Pages uses this file for unmatched paths instead of serving the homepage.
   await cp(path.join(repoRoot, "public", "404.html"), path.join(OUT_DIR, "404.html"));
