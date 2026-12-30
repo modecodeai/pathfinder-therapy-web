@@ -57,6 +57,7 @@ import { CONTACT_VISUAL_CSS } from "./site-contact-visual.mjs";
 import { optimiseStaticSite } from "./optimise-static-site.mjs";
 import { applyLisbonRedesign } from "./site-lisbon-redesign.mjs";
 import { applyLisbonBrand } from "./site-lisbon-brand.mjs";
+import { applyLisbonRefinement } from "./site-lisbon-refinement.mjs";
 import { applyAlcobacaPractice, ALCOBACA_ROUTE } from "./site-alcobaca.mjs";
 import { buildJournalPage } from "./site-journal.mjs";
 
@@ -1519,6 +1520,7 @@ async function main() {
     await writeFile(file, applyDiscoveryCallCopy(await readFile(file, "utf8")).replaceAll("€75", "€95").replaceAll("€120", "€170").replaceAll("EUR75", "EUR95").replaceAll("EUR 75", "EUR 95").replaceAll('"price":"75","priceCurrency":"EUR"', '"price":"95","priceCurrency":"EUR"'), "utf8");
   }
   await applyLisbonBrand(OUT_DIR);
+  await applyLisbonRefinement(OUT_DIR);
   await optimiseStaticSite(OUT_DIR);
   // Cloudflare Pages uses this file for unmatched paths instead of serving the homepage.
   await cp(path.join(repoRoot, "public", "404.html"), path.join(OUT_DIR, "404.html"));
