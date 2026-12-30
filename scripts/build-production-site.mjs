@@ -820,7 +820,7 @@ function buildAboutPage(shellHtml) {
         "Brent leads Pathfinder Therapy. He meets adults at the Lisbon clinic, at our nature-based practice in Alcobaça and online.",
       detail:
         "His work is relational, trauma-informed and grounded in Transactional Analysis, EMDR and careful attention to attachment, identity, anxiety and life transitions.",
-      tags: ["EATA registered", "ITAA member", "EMDR Therapist", "Transactional Analysis"]
+      tags: ["EATA registered", "ITAA member", `<a href="https://www.emdria.org/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Member of EMDRIA</a>`, "EMDR Therapist", "Transactional Analysis"]
     },
     {
       name: "Tim Felton",

@@ -413,6 +413,7 @@ export function buildSiteFooter() {
         ${buildNcpsAccreditationBlock()}
         <p class="pfFooterColNavNote"><a href="/privacy/#hipaa-compliance">HIPAA compliant</a></p>
         <p class="pfFooterColNavNote">Also: EATA registered practice · ITAA membership · clinical supervision · professional indemnity insurance</p>
+        <p class="pfFooterColNavNote"><a href="https://www.emdria.org/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Brent Kelly — Member of EMDRIA</a></p>
       </div>
       <div class="pfFooterCol">
         <h2>Quick Links</h2>

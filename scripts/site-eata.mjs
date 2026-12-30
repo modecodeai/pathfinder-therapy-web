@@ -80,6 +80,7 @@ export function buildMembershipBadges() {
     </a>
   </div>
   <p class="lpEataNote">Brent Kelly is registered with EATA and a member of ITAA.</p>
+  <p class="lpEataNote"><a href="https://www.emdria.org/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Brent Kelly — Member of EMDRIA</a></p>
 </div>`;
 }
 
