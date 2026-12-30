@@ -1,7 +1,7 @@
-name: Publish CIC service answers and AI search updates
+name: Publish CIC individual EMDRIA membership
 on:
   push:
-    branches: [dot/cic-ai-search-20261221]
+    branches: [dot/cic-emdria-membership-20261230]
     paths: [".github/workflows/partner-release.yml"]
 
 permissions:
@@ -14,15 +14,15 @@ concurrency:
 
 jobs:
   publish:
-    if: github.repository == 'modecodeai/pathfinder-therapy-web' && github.ref == 'refs/heads/dot/cic-ai-search-20261221' && github.event.deleted == false
+    if: github.repository == 'modecodeai/pathfinder-therapy-web' && github.ref == 'refs/heads/dot/cic-emdria-membership-20261230' && github.event.deleted == false
     runs-on: ubuntu-latest
     timeout-minutes: 20
     defaults:
       run:
         shell: bash
     env:
-      BASE_SHA: 23274d541468c2deae399a178de47124522326b4
-      BASE_DEPLOYMENT: 8f04ff96-4108-4fbc-93fc-b2c6b3bf1413
+      BASE_SHA: 4edfb6859261f20a20935b7797ebe5f9f1696578
+      BASE_DEPLOYMENT: a0b19a50-74c8-4b94-8041-76ddba1041d8
     steps:
       - uses: actions/checkout@v4
         with:
@@ -37,17 +37,39 @@ jobs:
           while IFS= read -r item; do
             case "$item" in
               .github/workflows/partner-release.yml) ;;
-              cic-site/ai-summary.json) ;;
+              cic-site/404.html) ;;
+              cic-site/about.html) ;;
+              cic-site/accessibility.html) ;;
+              cic-site/armed-forces-covenant.html) ;;
               cic-site/charity-referrals.html) ;;
+              cic-site/complaints.html) ;;
+              cic-site/contact.html) ;;
+              cic-site/cookie-notice.html) ;;
+              cic-site/crisis-safeguarding.html) ;;
+              cic-site/edi.html) ;;
+              cic-site/get-support.html) ;;
+              cic-site/immersive-trauma-therapy.html) ;;
+              cic-site/impact-reports.html) ;;
+              cic-site/impact.html) ;;
               cic-site/index.html) ;;
-              cic-site/llms.txt) ;;
+              cic-site/military-mental-health-research.html) ;;
+              cic-site/news/adaptive-immersive-trauma-therapy-pilot.html) ;;
+              cic-site/online-emdr-for-veterans.html) ;;
+              cic-site/our-journey.html) ;;
+              cic-site/partner-organisations.html) ;;
+              cic-site/pathfinder-project.html) ;;
+              cic-site/privacy.html) ;;
+              cic-site/professional-standards.html) ;;
+              cic-site/research-innovation.html) ;;
               cic-site/resources.html) ;;
               cic-site/services.html) ;;
-              cic-site/sitemap.xml) ;;
-              cic-site/styles.css) ;;
+              cic-site/standards-and-accreditations.html) ;;
+              cic-site/support-us.html) ;;
+              cic-site/team.html) ;;
+              cic-site/team/gregg-stevenson-mbe.html) ;;
+              cic-site/terms.html) ;;
+              cic-site/trauma-therapy-training.html) ;;
               cic-site/veterans.html) ;;
-              scripts/build-cic-site.mjs) ;;
-              tests/validate-cic.py) ;;
               *) echo "Unexpected release file: $item"; exit 1 ;;
             esac
             test -f "$item" && test ! -L "$item" || exit 1
@@ -67,6 +89,10 @@ jobs:
           pnpm run build:cic
           grep -Fxq "  X-Pathfinder-Build: $GITHUB_SHA" cic-out/_headers
           python3 tests/validate-cic.py
+          while IFS= read -r -d '' page; do
+            grep -Fq 'Brent Kelly — <a href="https://www.emdria.org/">Member of EMDRIA</a>' "$page"
+          done < <(find cic-out -type f -name '*.html' -print0)
+          grep -Fq 'not accreditation of Pathfinder Therapy CIC or EMDRIA certification' cic-out/standards-and-accreditations.html
           grep -Fq 'name="robots" content="noindex"' cic-out/404.html
           grep -Fq 'href="/contact?topic=partnership#contact-form"' cic-out/charity-referrals.html
           grep -Fq 'id="service-list"' cic-out/services.html
@@ -212,7 +238,7 @@ jobs:
           }
           "$RUNNER_TEMP/cic-cli/node_modules/.bin/wrangler" pages deploy . \
             --project-name="$project" --branch=main --commit-hash="$GITHUB_SHA" \
-            --commit-message="Publish CIC service answers and AI search updates $GITHUB_SHA"
+            --commit-message="Publish CIC individual EMDRIA membership $GITHUB_SHA"
           id="$(jq -er 'select(.type == "pages-deploy") | .deployment_id' "$WRANGLER_OUTPUT_FILE_PATH")"
           [[ "$id" =~ ^[a-f0-9-]{36}$ && "$id" != "$BASE_DEPLOYMENT" ]]
           for attempt in {1..12}; do
