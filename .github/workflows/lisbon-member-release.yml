@@ -1,0 +1,134 @@
+name: Publish Lisbon individual EMDRIA membership
+
+on:
+  push:
+    branches: [dot/lisbon-emdria-membership-20261230]
+    paths: [".github/workflows/lisbon-member-release.yml"]
+
+concurrency:
+  group: pathfinder-lisbon-production-release
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.repository == 'modecodeai/pathfinder-therapy-web' && github.ref == 'refs/heads/dot/lisbon-emdria-membership-20261230' && github.event.deleted == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      deployments: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Confirm release changes are isolated
+        run: |
+          set -euo pipefail
+          base=5ecd777c62b58b5dcd4e254e2b609affdc02567d
+          git merge-base --is-ancestor "$base" "$GITHUB_SHA"
+          test "$(git diff --name-only "$base" "$GITHUB_SHA" | wc -l)" -eq 4
+          while IFS= read -r item; do
+            case "$item" in
+              .github/workflows/lisbon-member-release.yml|scripts/build-production-site.mjs|scripts/site-eata.mjs|scripts/site-shell-v2.mjs) ;;
+              *) echo "Unexpected release file: $item"; exit 1 ;;
+            esac
+            test -f "$item" && test ! -L "$item"
+          done < <(git diff --name-only "$base" "$GITHUB_SHA")
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Clean build output and caches
+        run: rm -rf out node_modules/.cache .next tsconfig.tsbuildinfo
+
+      - name: Install dependencies
+        run: pnpm install --no-frozen-lockfile
+
+      - name: Build production mirror with lead funnel
+        env:
+          PATHFINDER_PREVIEW_ORIGIN: ${{ github.event.inputs.preview_origin || 'https://9aa49f15.pathfinder-therapy-web.pages.dev' }}
+          PATHFINDER_BUILD_SHA: ${{ github.sha }}
+          GITHUB_SHA: ${{ github.sha }}
+          PATHFINDER_BOOKING_URL: ${{ secrets.PATHFINDER_BOOKING_URL || vars.PATHFINDER_BOOKING_URL }}
+          PATHFINDER_GA_ID: ${{ secrets.PATHFINDER_GA_ID || vars.PATHFINDER_GA_ID }}
+          PATHFINDER_GOOGLE_ADS_ID: ${{ secrets.PATHFINDER_GOOGLE_ADS_ID || vars.PATHFINDER_GOOGLE_ADS_ID }}
+          PATHFINDER_GOOGLE_ADS_LEAD_LABEL: ${{ secrets.PATHFINDER_GOOGLE_ADS_LEAD_LABEL || vars.PATHFINDER_GOOGLE_ADS_LEAD_LABEL }}
+          PATHFINDER_GOOGLE_ADS_BOOKING_LABEL: ${{ secrets.PATHFINDER_GOOGLE_ADS_BOOKING_LABEL || vars.PATHFINDER_GOOGLE_ADS_BOOKING_LABEL }}
+        run: |
+          if [ -z "$PATHFINDER_BOOKING_URL" ]; then
+            echo "PATHFINDER_BOOKING_URL is empty — /book/ will use the Pathfinder booking fallback."
+          else
+            echo "PATHFINDER_BOOKING_URL is set."
+          fi
+          if [ -z "$PATHFINDER_GOOGLE_ADS_LEAD_LABEL" ]; then
+            echo "::warning::PATHFINDER_GOOGLE_ADS_LEAD_LABEL is empty — /thank-you/ form conversions will not fire in Google Ads."
+          fi
+          if [ -z "$PATHFINDER_GOOGLE_ADS_BOOKING_LABEL" ]; then
+            echo "Booking conversion tracking is handled by booking.pathfindertherapy.com /book/confirmed."
+          fi
+          echo "Building commit ${GITHUB_SHA}"
+          pnpm run build
+
+      - name: Verify the built credentials and footer
+        run: |
+          set -euo pipefail
+          count=0
+          while IFS= read -r -d '' page; do
+            grep -Fq 'Brent Kelly — Member of EMDRIA</a>' "$page"
+            count=$((count+1))
+          done < <(find out -type f -name '*.html' -print0)
+          test "$count" -eq 39
+          grep -Fq 'Member of EMDRIA</a></li>' out/about/index.html
+          grep -Fq 'href="https://www.emdria.org/"' out/about/index.html
+          grep -Fq 'href="https://www.emdria.org/"' out/index.html
+
+      - name: Confirm current Lisbon production is unchanged
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          test -n "$CLOUDFLARE_API_TOKEN"
+          test "$CLOUDFLARE_ACCOUNT_ID" = "eb167ea93fff636899a04c81643de77c"
+          project="$(curl --fail --silent --show-error -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/pathfinder-therapy-web")"
+          jq -e '.success == true and .result.name == "pathfinder-therapy-web" and (.result.domains | index("www.pathfindertherapy.com") != null) and .result.canonical_deployment.id == "63ee2d4e-672d-442b-bb4e-581c5d8fd876" and .result.canonical_deployment.deployment_trigger.metadata.commit_hash == "5ecd777c62b58b5dcd4e254e2b609affdc02567d"' <<< "$project" >/dev/null
+
+      - name: Deploy to Cloudflare Pages
+        id: deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          OUTPUT="$(npx --yes wrangler@4.148.0 pages deploy out --project-name=pathfinder-therapy-web --branch=main --commit-hash="${GITHUB_SHA}")"
+          printf '%s\n' "$OUTPUT"
+          DEPLOY_URL="$(printf '%s\n' "$OUTPUT" | grep -Eo 'https://[a-z0-9]+\.pathfinder-therapy-web\.pages\.dev' | head -1)"
+          test -n "$DEPLOY_URL"
+          echo "deployment-url=${DEPLOY_URL}" >> "$GITHUB_OUTPUT"
+
+      - name: Promote deployment and purge production cache
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          DEPLOYMENT_URL: ${{ steps.deploy.outputs.deployment-url }}
+          PATHFINDER_BUILD_SHA: ${{ github.sha }}
+        run: |
+          echo "Deployed preview URL: ${DEPLOYMENT_URL}"
+          node scripts/promote-and-purge-cloudflare.mjs
+
+      - name: Verify production HTML markers
+        env:
+          PATHFINDER_BUILD_SHA: ${{ github.sha }}
+        run: |
+          node scripts/verify-production-html.mjs
+          for route in / /about/; do
+            html="$(curl --fail --silent --show-error --retry 4 "https://www.pathfindertherapy.com${route}?verify=${GITHUB_SHA}")"
+            grep -Fq 'Brent Kelly — Member of EMDRIA</a>' <<< "$html"
+            grep -Fq 'href="https://www.emdria.org/"' <<< "$html"
+          done
