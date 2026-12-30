@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" aria-label="Pathfinder">
+  <defs>
+    <clipPath id="disc"><circle cx="80" cy="80" r="77"/></clipPath>
+    <path id="step" d="M0 -6.8 6.8 0 0 6.8 -6.8 0Z"/>
+  </defs>
+  <circle cx="80" cy="80" r="77" fill="#041122" stroke="#719ab8" stroke-width="3"/>
+  <g clip-path="url(#disc)" stroke="#d8efff" stroke-width="1.75" opacity=".92" fill="none" stroke-linejoin="round">
+    <path d="M-5 47 41 27 67 37 97 23 122 14 150 7"/>
+    <path d="M-4 71 46 51 76 61 114 44 156 33"/>
+    <path d="M-5 100 48 78 79 90 112 74 161 56"/>
+    <path d="M0 123 61 103 104 119 153 85 168 90"/>
+    <path d="M19 150 78 132 115 148 165 126"/>
+  </g>
+  <g fill="#68d8ff">
+    <use href="#step" x="59" y="144"/><use href="#step" x="58" y="126"/>
+    <use href="#step" x="58" y="108"/><use href="#step" x="59" y="90"/>
+    <use href="#step" x="63" y="72"/><use href="#step" x="69" y="54"/>
+    <use href="#step" x="81" y="39"/><use href="#step" x="98" y="29"/>
+    <use href="#step" x="118" y="29"/><use href="#step" x="134" y="40"/>
+    <use href="#step" x="141" y="57"/><use href="#step" x="136" y="75"/>
+    <use href="#step" x="119" y="87"/><use href="#step" x="99" y="88"/>
+    <use href="#step" x="81" y="82"/>
+  </g>
+</svg>
