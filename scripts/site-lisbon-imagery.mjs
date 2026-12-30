@@ -64,6 +64,10 @@ const CSS=`
 .ukHero.pfUkTextHero{background:radial-gradient(ellipse at 80% 10%,#123b6088,transparent 68%),linear-gradient(135deg,#040c18,#081729);isolation:isolate}
 .ukHero.pfUkTextHero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#8fd4ff0b 1px,transparent 1px),linear-gradient(90deg,#8fd4ff0b 1px,transparent 1px);background-size:64px 64px;mask-image:linear-gradient(to right,#0000,#0007)}
 .ukEmdr .ukPerson.pfUkTextPerson{grid-template-columns:minmax(0,1fr)!important;align-items:start;gap:6px!important;padding:22px!important}.ukEmdr .pfUkTextPerson h3{margin-top:0!important}
+/* Restore layout context for paired calls to action. A gap on a block container has no effect. */
+.lpInteriorBody .lpHeroActions{display:flex!important;flex-wrap:wrap;align-items:center;gap:10px 12px!important}
+.lpInteriorBody .lpBookingPanel .lpHeroActions{flex-direction:column;align-items:stretch}
+@media(max-width:760px){.lpInteriorBody .lpHeroActions{flex-direction:column;align-items:stretch}.lpInteriorBody .lpHeroActions :is(.lpPrimaryCta,.lpSecondaryCta){width:100%;justify-content:center}}
 /* A real location photograph belongs on its dedicated practice page. Cross-link
    cards are compact, text-led wayfinders rather than six repeats of that photo. */
 .pfNatureFeature.pfNatureTextFeature{background:linear-gradient(135deg,#102338,#081729)!important;color:var(--studio-white);border-block:1px solid #315071;padding:clamp(30px,4.2vw,48px) 0!important}

@@ -101,6 +101,12 @@ function auditLegacyMarkers() {
       issues.push(`${rel}: ol.lpSteps combines ordered-list numbering with manual step numbers`);
     }
 
+    // The compact nature feature hides its optional line break, so the
+    // source must keep whitespace independently of the line-break element.
+    if (/Therapy, with(?:<br\s*\/?>)?nature around you\./i.test(html)) {
+      issues.push(`${rel}: nature feature heading has a missing space`);
+    }
+
     if (/enquiry first \./.test(html)) {
       issues.push(`${rel}: enquiry note has space before full stop`);
     }
