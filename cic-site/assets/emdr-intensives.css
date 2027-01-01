@@ -59,21 +59,30 @@
 .intensive-current{border-top:1px solid var(--stroke);padding-top:1.5rem}
 .intensive-help{padding-block:1.5rem;border-top:1px solid var(--stroke);color:var(--muted);line-height:1.55;margin-block:0}
 .intensives main #five-day{border-bottom:1px solid var(--stroke);row-gap:1rem}
-.intensive-week{grid-column:2;grid-row:1 / span 2}
-.intensive-week dl{margin:1rem 0 0}
-.intensive-week dl div{display:grid;grid-template-columns:7.55rem minmax(0,1fr);gap:1rem;line-height:1.55;padding-block:1rem;border-top:1px solid #31506d}
-.intensive-week dl div:last-child{padding-bottom:0}
-.intensive-week dt{color:var(--white);font-weight:600}
-.intensive-week dt span{display:block;color:var(--accent);font-size:.95rem}
+.intensive-week{min-width:0}
+.intensive-week details{border-block-end:1px solid #31506d}
+.intensive-week details:first-of-type{margin-top:1rem;border-top:1px solid #31506d}
+.intensive-week summary{cursor:pointer;padding-block:.9rem;color:var(--white);font-weight:600}
+.intensive-week summary::marker,.intensive-week summary span{color:var(--accent)}
+.intensive-week summary span{display:inline-block;margin-right:.45rem}
+.intensive-week summary:hover{text-decoration:underline;text-underline-offset:.22em}
+.intensive-week dl{margin:0 0 .45rem}
+.intensive-week dl div{display:grid;grid-template-columns:6.7rem minmax(0,1fr);gap:.9rem;padding-block:.65rem;border-top:1px solid var(--stroke)}
+.intensive-week dt{color:var(--white);font-weight:600;font-variant-numeric:tabular-nums}
 .intensive-week dd{margin:0;color:var(--copy)}
+.intensive-week .intensive-break :is(dt,dd){color:var(--accent)}
+.intensive-week .intensive-rest{padding-bottom:1rem;border-bottom:1px solid #31506d}
+.intensive-week p strong{display:block}
 @media(max-width:850px){
-  .intensive-week{grid-column:auto;grid-row:auto;margin-top:1rem}
+  .intensive-week{margin-top:1rem}
   .intensives main :is(.intensive-plan,.intensive-fees,.intensive-contact){grid-template-columns:minmax(0,1fr)}
   .intensive-actions{justify-self:start}
 }
 @media(max-width:520px){
   .intensive-actions{width:100%}
-  .intensive-week dt span{display:inline;margin-left:.4rem}
+  .intensive-week summary span{display:block}
+  .intensive-week summary{list-style-position:outside;margin-left:1rem}
   .intensive-steps div,.intensive-day dl div,.intensive-week dl div{grid-template-columns:1fr;gap:.2rem}
+  .intensive-week dl div.intensive-break{grid-template-columns:6.7rem minmax(0,1fr);gap:.9rem}
   .intensives .page-hero h1{font-size:clamp(1.95rem,9.7vw,3.1rem)}
 }
