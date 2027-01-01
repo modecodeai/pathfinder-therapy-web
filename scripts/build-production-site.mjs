@@ -60,6 +60,7 @@ import { applyLisbonBrand } from "./site-lisbon-brand.mjs";
 import { applyLisbonRefinement } from "./site-lisbon-refinement.mjs";
 import { applyLisbonImagery } from "./site-lisbon-imagery.mjs";
 import { applyAlcobacaPractice, ALCOBACA_ROUTE } from "./site-alcobaca.mjs";
+import { buildPractitionerGuide, guideRoute, guideUrl, programmePdf } from "./site-emdr-practitioner.mjs";
 import { buildIntensivePage, intensiveRoute, intensiveUrl, intensiveFeeRows } from "./site-emdr-intensives.mjs";
 import { buildJournalPage } from "./site-journal.mjs";
 
@@ -1146,6 +1147,7 @@ function patchSitemap(sitemapXml) {
     { loc: "https://www.pathfindertherapy.com/therapy/couples/", priority: "0.9" },
     { loc: "https://www.pathfindertherapy.com/therapy/emdr/", priority: "0.9" },
     { loc: intensiveUrl, priority: "0.9" },
+    { loc: guideUrl, priority: "0.8" },
     { loc: "https://www.pathfindertherapy.com/therapy/online/", priority: "0.9" },
     { loc: "https://www.pathfindertherapy.com/psychotherapy-lisbon/", priority: "0.88" },
     { loc: "https://www.pathfindertherapy.com/trauma-therapy-lisbon/", priority: "0.88" },
@@ -1182,7 +1184,7 @@ function patchSitemap(sitemapXml) {
     const location = entry.match(/<loc>([^<]+)<\/loc>/)?.[1];
     if (!location) return entry;
     const route = new URL(location).pathname;
-    const releaseDate = [intensiveRoute, "/", "/knowledge-library/veterans-and-trauma/", "/knowledge-library/how-does-emdr-work/", "/knowledge-library/what-is-trauma-therapy/", "/knowledge-library/can-therapy-help-anxiety/", "/therapy/", "/fees/", "/therapy/emdr/", "/emdr-therapy-lisbon/", UK_EMDR_ROUTE, "/journal/", "/knowledge-library/", "/trauma-therapy-lisbon/", "/english-speaking-therapist-lisbon/"].includes(route) ? "2027-01-01"
+    const releaseDate = [guideRoute, intensiveRoute, "/", "/knowledge-library/veterans-and-trauma/", "/knowledge-library/how-does-emdr-work/", "/knowledge-library/what-is-trauma-therapy/", "/knowledge-library/can-therapy-help-anxiety/", "/therapy/", "/fees/", "/therapy/emdr/", "/emdr-therapy-lisbon/", UK_EMDR_ROUTE, "/journal/", "/knowledge-library/", "/trauma-therapy-lisbon/", "/english-speaking-therapist-lisbon/"].includes(route) ? "2027-01-01"
       : route === "/knowledge-library/autonomy-attachment-and-the-search-for-security/" ? "2026-02-14"
       : decemberReview.has(route) ? "2026-12-14"
       : seoMetadataUpdates.has(route) ? "2026-12-03"
@@ -1254,6 +1256,8 @@ async function main() {
 
   const repoRoot = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
   const staticAssets = [
+    ["public/_headers", "_headers"],
+    ["public" + programmePdf, programmePdf.slice(1)],
     ["public/assets/images/about-brent-pathfinder-logo.webp", "assets/images/about-brent-pathfinder-logo.webp"],
     ["public/assets/images/pathfinder-path-icon.png", "assets/images/pathfinder-path-icon.png"],
     ["public/assets/images/pathfinder-path-icon-hq.png", "assets/images/pathfinder-path-icon-hq.png"],
@@ -1304,6 +1308,7 @@ async function main() {
     "/",
     ...getServicePageRoutes(),
     intensiveRoute,
+    guideRoute,
     UK_EMDR_ROUTE,
     ALCOBACA_ROUTE,
     ...getLocalLandingRoutes(),
@@ -1433,6 +1438,10 @@ async function main() {
   const intensiveHtml = stripHydrationScripts(buildIntensivePage(shellHtml, buildInteriorPageV2));
   await writeRoute(PREVIEW_ORIGIN, intensiveRoute, intensiveHtml);
   console.log(`Added ${intensiveRoute} (EMDR intensives)`);
+
+  const guideHtml = stripHydrationScripts(buildPractitionerGuide(shellHtml, buildInteriorPageV2));
+  await writeRoute(PREVIEW_ORIGIN, guideRoute, guideHtml);
+  console.log(`Added ${guideRoute} (EMDR practitioner resource)`);
 
   const crisisHtml = stripHydrationScripts(buildCrisisPage(shellHtml, buildInteriorPageV2));
   await writeRoute(PREVIEW_ORIGIN, "/crisis-support/", crisisHtml);

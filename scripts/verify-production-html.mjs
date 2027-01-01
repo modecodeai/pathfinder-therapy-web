@@ -4,7 +4,7 @@ import process from "node:process";
 const sha = process.env.PATHFINDER_BUILD_SHA || "";
 const baseUrl = process.env.PATHFINDER_VERIFY_BASE_URL || "https://www.pathfindertherapy.com";
 const nativeBookingUrl = "https://booking.pathfindertherapy.com/book";
-const routes = ["/", "/emdr-intensives/", "/start/", "/book/", "/fees/", "/about/", "/approach/", "/therapy/", "/contact/", "/faq/"];
+const routes = ["/", "/emdr-intensives/", "/emdr-intensives/practitioner-guide/", "/start/", "/book/", "/fees/", "/about/", "/approach/", "/therapy/", "/contact/", "/faq/"];
 
 const LEGACY_LABELS = [
   "Book Zoom call",
@@ -24,8 +24,12 @@ if (!sha) {
 
 const contentChecks = [
   {
+    route: "/emdr-intensives/practitioner-guide/",
+    test: (html) => html.includes('href="/downloads/five-day-veteran-emdr-intensive-programme.pdf" download') && html.includes('id="planning-prompts"')
+  },
+  {
     route: "/emdr-intensives/",
-    test: (html) => ["Launching soon", "seven calendar days", "€760", "€646", "£480", "€1,330", "€1,102", "£800", "feeder memories", 'id="five-day"', 'id="timetable"', 'Day 5 · Sunday', '12:15–13:15', '14:45–16:00', '14:30–15:30', "€3,040", "€2,470", "£1,760"].every(text => html.includes(text)) &&
+    test: (html) => ["Launching soon", "seven calendar days", "€760", "€646", "£480", "€1,330", "€1,102", "£800", "feeder memories", 'id="five-day"', 'id="timetable"', 'Day 5 · Wednesday', 'Day 1 · Thursday', 'Saturday and Sunday · Two rest days', '/downloads/five-day-veteran-emdr-intensive-programme.pdf', '12:15–13:15', '14:45–16:00', '14:30–15:30', "€3,040", "€2,470", "£1,760"].every(text => html.includes(text)) &&
       html.includes('href="https://booking.pathfindertherapy.com/book/enquiry"')
   },
   {

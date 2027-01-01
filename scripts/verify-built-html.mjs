@@ -12,6 +12,7 @@ const ROUTES = [
   "/therapy/couples/",
   "/therapy/emdr/",
   "/emdr-intensives/",
+  "/emdr-intensives/practitioner-guide/",
   "/therapy/online/",
   "/start/",
   "/book/",
@@ -426,9 +427,20 @@ function main() {
   }
 
   const intensive = readRouteHtml("/emdr-intensives/");
+  const guideRoute = "/emdr-intensives/practitioner-guide/";
+  const pdfRoute = "/downloads/five-day-veteran-emdr-intensive-programme.pdf";
+  const guide = readRouteHtml(guideRoute);
+  for (const html of [intensive, guide]) {
+    if (!html.includes('href="' + pdfRoute + '" download') || !html.includes('"encodingFormat":"application/pdf"')) {
+      errors.push("Missing direct, documented veteran PDF download");
+    }
+  }
+  if (!fs.readFileSync(path.join(OUT_DIR,pdfRoute)).equals(fs.readFileSync(path.join('public',pdfRoute)))) errors.push("Wrong veteran PDF");
+  if (!guide.includes('id="planning-prompts"') || !guide.includes('"@type":"LearningResource"') || !intensive.includes('href="' + guideRoute + '"')) errors.push("Missing practitioner guide");
+  if (/Day [1-5] · (?:Saturday|Sunday)/.test(intensive)) errors.push("Unexpected weekend appointment");
   for (const text of ["EMDR intensive therapy", "Launching soon", "seven calendar days", "Day 1 ·", "Day 2 ·",
                        'id="five-day"', 'href="#five-day"', "Day 3 ·", "Day 4 ·", "Day 5 ·", "Two rest days",
-                       'id="timetable"', 'href="#timetable"', 'Day 5 · Sunday', 'Day 3 · Friday',
+                       'id="timetable"', 'href="#timetable"', 'Day 1 · Thursday', 'Day 2 · Friday', 'Day 3 · Monday', 'Day 4 · Tuesday', 'Day 5 · Wednesday',
                        '09:30–16:00', '10:00–15:30', 'Morning break · 15 minutes', 'Lunch · 1 hour', 'Afternoon break · 15 minutes',
                        "€2,850", "€3,040", "€2,280", "€2,470", "£1,600", "£1,760",
                        "feeder memories", "Three consecutive days", "One to two weeks later",

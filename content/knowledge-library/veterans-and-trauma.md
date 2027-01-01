@@ -74,4 +74,6 @@ If you’re finding it hard to adjust to civilian life, you can bring that to [i
 
 For a veteran who finds it hard to sit through breakfast in a busy café, that ordinary routine could be the starting point. Our guide to [EMDR intensive therapy for veterans](/emdr-intensives/) shows how two treatment days might work. A [five-day example](/emdr-intensives/#five-day) explores several service memories, how an earlier memory can surface and what happens at follow-up. Both examples include costs. The programme is launching soon.
 
+For therapists working with veterans, the [EMDR intensive practitioner guide](/emdr-intensives/practitioner-guide/) explains how to adapt the example around a client’s own priorities.
+
 You found your way through service. There is a way through this too, and you do not have to find it alone.

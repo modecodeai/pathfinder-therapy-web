@@ -6,6 +6,7 @@ import {
   ENQUIRY_LABEL,
   ENQUIRY_PATH
 } from "./site-ux-layer.mjs";
+import { guideRoute } from "./site-emdr-practitioner.mjs";
 import { intensiveRoute, enquiry } from "./site-emdr-intensives.mjs";
 import { applyContentFixes, applyContentFixesToPage, stripLegacyMarkup } from "./site-content-fixes.mjs";
 import {
@@ -339,7 +340,7 @@ function buildResourcesDropdown(route) {
 }
 
 function primaryInvitation(route) {
-  return route === intensiveRoute
+  return route.startsWith(intensiveRoute)
     ? { url: enquiry, label: "Ask a question" }
     : { url: BOOKING_PATH, label: BOOKING_LABEL };
 }
@@ -391,6 +392,7 @@ export function buildSiteFooter(route) {
     { href: "/therapy/couples/", label: "Couples therapy" },
     { href: "/emdr-therapy-lisbon/", label: "EMDR in Lisbon" },
     { href: intensiveRoute, label: "EMDR intensives · Launching soon" },
+    { href: guideRoute, label: "EMDR practitioner guide" },
     { href: "/english-speaking-therapist-lisbon/", label: "English-speaking therapy" },
     { href: "/online-emdr-therapy-uk/", label: "Online EMDR · UK" },
     { href: "/therapy/online/", label: "Online therapy" },
@@ -440,7 +442,7 @@ export function buildSiteFooter(route) {
     </div>
     <div class="pfFooterBottom">
       <p>© ${new Date().getFullYear()} Pathfinder Therapy · ${TRADING_NAME_STATEMENT} · Brent Kelly, Lisboa · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/crisis-support/">Crisis support</a> · <a href="#" data-cookie-manage>Manage cookies</a> · Non-urgent enquiries only</p>
-      <a class="pfFooterCta" href="${invitation.url}" aria-label="${invitation.label}${route === intensiveRoute ? "" : " — opens booking page"}">${invitation.label}</a>
+      <a class="pfFooterCta" href="${invitation.url}" aria-label="${invitation.label}${route.startsWith(intensiveRoute) ? "" : " — opens booking page"}">${invitation.label}</a>
     </div>
   </div>
 </footer>`;
@@ -460,8 +462,8 @@ export function wrapInShellV2({ head, route, mainInner, tail, bodySchemas = [], 
     route !== "/thank-you/" &&
     route !== "/book/" &&
     route !== "/book-confirmed/";
-  const floatMarkup = showFloat && route !== intensiveRoute ? buildFloatingCta(BOOKING_PATH, BOOKING_LABEL) : "";
-  const floatScript = showFloat && route !== intensiveRoute ? FLOATING_CTA_SCRIPT : "";
+  const floatMarkup = showFloat && !route.startsWith(intensiveRoute) ? buildFloatingCta(BOOKING_PATH, BOOKING_LABEL) : "";
+  const floatScript = showFloat && !route.startsWith(intensiveRoute) ? FLOATING_CTA_SCRIPT : "";
   const stickyMarkup = showFloat ? "" : buildStickyBar();
 
   return `${head.replace(/<\/head>\s*$/i, "")}${SHELL_V2_CSS}

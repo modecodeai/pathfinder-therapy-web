@@ -86,6 +86,8 @@ In an intensive you can work on several linked memories over two or three consec
 
 If you’re weighing up the time involved, [compare weekly EMDR and an intensive](/emdr-intensives/). The intensive programme is launching soon in Lisbon and online.
 
+If you’re an EMDR practitioner, our [five-day intensive planning guide](/emdr-intensives/practitioner-guide/) includes a downloadable example and questions for supervision.
+
 ## How to know if it might help.
 
 If there are specific experiences that still feel active — memories you avoid, images that intrude, situations your body reacts to out of all proportion to the present — EMDR may be worth exploring. If what you carry is more diffuse, the answer may still be yes, but the route in will be slower and more relational.

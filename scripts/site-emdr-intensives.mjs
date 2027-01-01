@@ -1,3 +1,5 @@
+import { guideRoute, download, downloadStyles, programmePdf, programmeResource } from './site-emdr-practitioner.mjs';
+
 const origin = 'https://www.pathfindertherapy.com';
 export const intensiveRoute = '/emdr-intensives/';
 export const intensiveUrl = origin + intensiveRoute;
@@ -38,7 +40,7 @@ export const timetableSlots = [
 
 export const veteranTimetable = [
   {
-    weekday: 'Monday', title: 'Agree where to start',
+    weekday: 'Thursday', title: 'Agree where to start',
     activities: [
       'Check how the veteran is feeling. Talk through the café incident and what staying for breakfast would mean.',
       'Map the convoy crash, the alarm on base and the sound of the tray. Practise a signal to pause and ways to settle.',
@@ -47,7 +49,7 @@ export const veteranTimetable = [
     ]
   },
   {
-    weekday: 'Tuesday', title: 'Revisit the convoy memory',
+    weekday: 'Friday', title: 'Revisit the convoy memory',
     activities: [
       'Check sleep and how the crash feels today. An earlier memory of listening for trouble at home comes to mind.',
       'Explore how this possible feeder memory connects to feeling on guard. Choose together what to work on next.',
@@ -56,7 +58,7 @@ export const veteranTimetable = [
     ]
   },
   {
-    weekday: 'Friday', title: 'Pick up after the rest days',
+    weekday: 'Monday', title: 'Pick up after the rest days',
     activities: [
       'Review sleep, energy and any reactions to sudden sounds over the break. Decide whether to restart today.',
       'Practise what helped the veteran feel present. Revisit the plan for the convoy, the alarm and the earlier memory.',
@@ -65,7 +67,7 @@ export const veteranTimetable = [
     ]
   },
   {
-    weekday: 'Saturday', title: 'Work on the alarm and the café noise',
+    weekday: 'Tuesday', title: 'Work on the alarm and the café noise',
     activities: [
       'Review the night. Check whether the alarm on base still brings up a need to scan the room for danger.',
       'If the veteran chooses, work on the alarm memory in short stages. Slow down and settle before lunch.',
@@ -74,7 +76,7 @@ export const veteranTimetable = [
     ]
   },
   {
-    weekday: 'Sunday', title: 'Picture the next breakfast',
+    weekday: 'Wednesday', title: 'Picture the next breakfast',
     activities: [
       'Check how the veteran feels. Revisit the original goal and choose any remaining work that feels manageable.',
       'Return to an agreed target if there is time to finish comfortably. Otherwise, review what has changed so far.',
@@ -93,8 +95,8 @@ function buildVeteranTimetable() {
         <dd>${pause ? slot : activities[slot]}</dd>
       </div>`;
     }).join('');
-    const rest = i === 1 ? `<div class="pfTimetableRest"><strong>Wednesday and Thursday · Two rest days</strong>
-      <p>No appointments. The veteran has a written support plan and can make a note of anything they want to bring back on Friday.</p></div>` : '';
+    const rest = i === 1 ? `<div class="pfTimetableRest"><strong>Saturday and Sunday · Two rest days</strong>
+      <p>No weekend appointments or scheduled calls. The veteran has a written support plan and can make a note of anything they want to bring back on Monday.</p></div>` : '';
     return `<details class="pfTimeDay"${i === 0 ? ' open' : ''}>
       <summary><span>Day ${i + 1} · ${weekday}</span> ${title}</summary>
       <div class="pfSlotHead" aria-hidden="true"><span>Lisbon · In person</span><span>Online · UK or Portugal</span><span>Focus of the session</span></div>
@@ -230,11 +232,12 @@ const styles = `<style id="pf-intensive-style">
  .pfDay .dayRates thead th{font-size:12px}
  .pfDay .dayRates td{white-space:nowrap}
 }
+${downloadStyles}
 </style>`;
 
 export function buildIntensivePage(shell, buildInterior) {
   const title = 'EMDR Intensive Therapy in Lisbon and Online | Pathfinder';
-  const description = 'EMDR intensive therapy in Lisbon and online for veterans and other adults. See a five-day timetable, compare weekly EMDR and check fees. Launching soon.';
+  const description = 'EMDR intensive therapy in Lisbon and online for veterans and other adults. Compare weekly EMDR, check fees and download the five-day PDF. Launching soon.';
   const service = {
     '@context': 'https://schema.org', '@type': 'Service', '@id': intensiveUrl + '#service',
     name: 'EMDR intensive therapy in Lisbon and online', serviceType: 'EMDR intensive therapy',
@@ -254,7 +257,7 @@ export function buildIntensivePage(shell, buildInterior) {
       <h1>EMDR intensive therapy</h1>
       <p class="dayLead">Work on connected memories and present triggers in blocks of two or three consecutive treatment days. For veterans and other adults, the whole programme spans at least seven calendar days, including preparation, rest and follow-up.</p>
       <div class="dayActions"><a class="dayEnquire" href="#weekly">Compare with weekly EMDR <span aria-hidden="true">↓</span></a><a href="#five-day">Five-day veteran example</a><a href="#fees">See planned fees <span aria-hidden="true">↓</span></a></div>
-      <p class="dayNote">You can ask questions now. Intensive bookings haven’t opened yet.</p>
+      <p class="dayNote">You can ask questions now. Intensive bookings haven’t opened yet.<br><a href="${programmePdf}" download type="application/pdf">Download the five-day veteran programme (PDF)</a> &nbsp;·&nbsp; <a href="${guideRoute}">Guide for EMDR practitioners</a></p>
     </div></header>
     <section class="dayTint" aria-labelledby="weekly"><div class="dayWrap dayPair">
       <div><p class="dayLabel">Choosing a pace</p><h2 id="weekly">Weekly EMDR or an intensive?</h2>
@@ -294,11 +297,13 @@ export function buildIntensivePage(shell, buildInterior) {
       <p class="dayLabel">A veteran’s example · Lisbon · Launching soon</p>
       <h2 id="five-day-title">What could a five-day EMDR intensive look like?</h2>
       <p class="fiveLead">Imagine a veteran who wants to enjoy breakfast with their daughter. A tray clatters in the café and they find themselves watching the door. They remember a crash during a convoy and, separately, an alarm on base. Both bring up the same feeling of having to be on guard.</p>
-      <p class="fiveLead">Here’s one possible week after assessment and a separate preparation appointment. The five treatment days fall into two blocks with two rest days between them. We agree dates together. <a href="#timetable">See the daily timetable</a> or <a href="#five-price">check the five-day cost</a>.</p>
+      <p class="fiveLead">Here’s one possible week after assessment and a separate preparation appointment. We work on weekdays only. The five treatment days fall into two blocks with the weekend free for rest. We agree dates together. <a href="#timetable">See the daily timetable</a> or <a href="#five-price">check the five-day cost</a>.</p>
+      <div class="pfDownloadRow">${download}<small>3 pages · About 400 KB · No sign-up</small></div>
+      <p>Planning an intensive with a client? <a href="${guideRoute}">Use our practitioner guide and planning questions</a>.</p>
       <div class="fiveWeek">
-        <div><b>Mon–Tue</b><span>2 treatment days</span></div>
-        <div class="fiveRest"><b>Wed–Thu</b><span>2 rest days</span></div>
-        <div><b>Fri–Sun</b><span>3 treatment days</span></div>
+        <div><b>Thu–Fri</b><span>2 treatment days</span></div>
+        <div class="fiveRest"><b>Sat–Sun</b><span>2 rest days</span></div>
+        <div><b>Mon–Wed</b><span>3 treatment days</span></div>
       </div>
       ${buildVeteranTimetable()}
       <div class="dayPair">
@@ -351,6 +356,6 @@ export function buildIntensivePage(shell, buildInterior) {
   </article>`;
   return buildInterior(shell, {
     title, description, canonical: intensiveUrl, mainInner,
-    schema: styles + '<script type="application/ld+json">' + JSON.stringify(service) + '</script>'
+    schema: styles + '<script type="application/ld+json">' + JSON.stringify(service) + '</script><script type="application/ld+json">' + JSON.stringify({ '@context': 'https://schema.org', ...programmeResource }) + '</script>'
   }).replace(/<link\b(?=[^>]*rel="preload")(?=[^>]*as="image")[^>]*>/g, '');
 }
