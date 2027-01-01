@@ -6,7 +6,8 @@ export const download = `<a class="pfProgrammeDownload" href="${programmePdf}" d
 const programmeName = 'Five-day veteran EMDR intensive programme';
 const provider = { '@type': 'Organization', name: 'Pathfinder Therapy', url: origin + '/' };
 const emdria = 'https://www.emdria.org/blog/the-eight-phases-of-emdr-therapy/';
-const nice = 'https://www.nice.org.uk/guidance/ng116/chapter/Recommendations';
+export const nice = 'https://www.nice.org.uk/guidance/ng116/chapter/Recommendations';
+export const emdrUk = 'https://emdrassociation.org.uk/discover-emdr/the-basics/';
 export const programmeResource = {
   '@type': 'DigitalDocument', '@id': origin + programmePdf + '#programme', name: programmeName,
   url: origin + programmePdf, inLanguage: 'en-GB', isAccessibleForFree: true, publisher: provider,
@@ -52,7 +53,7 @@ const guideStyle = `<style id="pf-emdr-guide">
 .pfGuide .pgSteps li:last-child{padding-bottom:0;border:0}
 .pfGuide .pgSteps h3{font-size:18px}
 .pfGuide .pgSource p{font-size:15px}
-.pfGuide #planning-prompts{scroll-margin-top:95px}
+.pfGuide :is(#planning-prompts,#block-review){scroll-margin-top:110px}
 .pfGuide .pgList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:50px;list-style:none;margin-top:25px}
 .pfGuide .pgList li{display:block;border-top:1px solid #36516b;padding:18px 0;break-inside:avoid}
 .pfGuide .pgList strong{color:var(--studio-white);display:block;margin-bottom:5px;font-weight:600}
@@ -63,14 +64,15 @@ ${downloadStyles}
 
 export function buildPractitionerGuide(shell, buildInterior) {
   const title = 'EMDR Intensive Planning Guide for Practitioners | Pathfinder';
-  const description = 'Download a five-day veteran EMDR intensive programme PDF. Adapt the weekday timetable, target planning, rest and follow-up prompts for your own practice.';
+  const description = 'Plan a five-day EMDR intensive for a veteran. Download the example PDF, compare clinical and diary hours, and use questions for the break and follow-up.';
   const name = 'Planning an EMDR intensive for a veteran';
   const data = { '@context': 'https://schema.org', '@graph': [
     { '@type': 'LearningResource', '@id': guideUrl + '#guide', url: guideUrl, name, description,
       inLanguage: 'en-GB', isAccessibleForFree: true, publisher: provider,
       audience: { '@type': 'Audience', audienceType: 'EMDR-trained practitioners' },
       learningResourceType: 'Practitioner planning guide', datePublished: '2027-01-01',
-      hasPart: { '@id': programmeResource['@id'] }, citation: [emdria, nice] },
+      teaches: 'Comparing clinical time with time reserved, planning a weekend break and reviewing an everyday goal after an intensive.',
+      hasPart: { '@id': programmeResource['@id'] }, citation: [emdria, nice, emdrUk] },
     programmeResource,
     { '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: origin + '/' },
@@ -85,7 +87,7 @@ export function buildPractitionerGuide(shell, buildInterior) {
         <h1>${name}</h1>
         <p class="pgLead">This five-day EMDR intensive example starts with a veteran who wants to enjoy breakfast with their daughter again. If you’re trained in EMDR, you can adapt the timetable and planning questions to your own practice.</p>
         <div class="pfDownloadRow">${download}<small>3 pages · About 400 KB · No sign-up</small></div>
-        <p><a href="#planning-prompts">Use the planning questions</a> &nbsp;·&nbsp; <a href="/emdr-intensives/#timetable">Read the timetable online</a></p>
+        <p><a href="#planning-prompts">Use the planning questions</a> &nbsp;·&nbsp; <a href="/emdr-intensives/#timetable">Read the timetable online</a> &nbsp;·&nbsp; <a href="#block-review">Review the weekend break</a></p>
       </div>
       <aside class="pgWeek" aria-labelledby="pg-week">
         <h2 id="pg-week">Five treatment days in two blocks</h2>
@@ -122,14 +124,27 @@ export function buildPractitionerGuide(shell, buildInterior) {
         <li><strong>6. Follow-up</strong>What happened during the next ordinary activity, such as breakfast? What support is still needed? With consent, who should be involved in ongoing care?</li>
       </ol>
     </section>
-    <section class="pgTint"><div class="pgWrap pgGrid pgSource">
+    <section class="pgTint" id="block-review" aria-labelledby="block-review-title"><div class="pgWrap pgGrid">
+      <div><p class="pgLabel">Worked example · Friday to Monday</p><h2 id="block-review-title">What should carry over the weekend?</h2>
+        <p>In this fictional example, the veteran and therapist agree to leave the alarm memory for a later conversation. On Friday they make two short records for different purposes.</p>
+        <p>The client takes away a support plan in their own words. The practitioner records unfinished work and the decisions to revisit on Monday in the secure clinical record.</p>
+      </div>
+      <ol class="pgSteps">
+        <li><h3>Friday · Client’s plan</h3><p>“If I’m on edge after a sudden noise, what usually helps? Who is actually available this weekend? Where can I find local urgent support?” Agree answers together before leaving.</p></li>
+        <li><h3>Friday · Practitioner’s note</h3><p>“We paused work on the convoy memory. The client would like to return to the café goal. We agreed to leave the alarm for now.” Record what the client chose and what remains open.</p></li>
+        <li><h3>Monday · Review together</h3><p>“What did you notice over the weekend? What would make today manageable?” Decide together whether to continue, change the focus or postpone the next block.</p></li>
+      </ol>
+    </div></section>
+    <section><div class="pgWrap pgGrid pgSource">
       <div><h2>Adapting the hours</h2>
         <p>Our Lisbon illustration allows five clinical hours a day. The online illustration allows four for an existing client when suitable. Both include check-ins and closure. Two 15-minute breaks and an hour for lunch sit outside the fee.</p>
+        <p>For a UK online client, five days of 5½ hours plus two one-hour appointments reserve 29½ hours in the diary. Of those, 22 hours are clinical time, including preparation and review. <a href="/emdr-intensives/#time-away">Compare two, three and five days across the three settings</a> and <a href="/emdr-intensives/#five-price">check the example fees</a>.</p>
         <p>For online work, agree privacy, the client’s location, local support and a plan for a lost connection. See the <a href="https://pathfindertherapy.org.uk/emdr-intensives#practitioners">UK veteran example and funding arrangements</a>.</p>
       </div>
       <div><h2>Using the model responsibly</h2>
         <p>Pathfinder Therapy developed this illustration drawing on Larisa A. Traga’s EMDR intensives training. The timings and prices are Pathfinder’s choices. Use your training, supervision and local guidance when considering the format. The five-day timetable is a planning example and has not been validated as a treatment protocol.</p>
-        <p><a href="${emdria}">EMDRIA describes the eight phases of EMDR</a>, including preparation, closure and re-evaluation. In the UK, <a href="${nice}">NICE NG116, sections 1.6.18–20</a>, specifies non-combat-related trauma in its adult EMDR recommendations. A veteran’s service history alone does not determine the nature of their trauma.</p>
+        <p><a href="${emdria}">EMDRIA describes the eight phases of EMDR</a>, including preparation, closure and re-evaluation. In the UK, the recommendations on when to offer or consider EMDR for adults in <a href="${nice}">NICE NG116, sections 1.6.18–1.6.19</a> cover non-combat-related trauma. A veteran’s service history alone does not determine the nature of their trauma.</p>
+        <p>For a client-facing explanation, see <a href="${emdrUk}">EMDR Association UK’s guide to the basics</a> and <a href="/emdr-intensives/#weekly">Pathfinder’s comparison with weekly EMDR</a>.</p>
       </div>
     </div></section>
   </article>`;

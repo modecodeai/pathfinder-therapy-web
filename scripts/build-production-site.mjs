@@ -1082,7 +1082,7 @@ function buildFeesPage(shellHtml) {
     <h2 class="approachSectionTitle" id="fees-intensives">EMDR intensives · Launching soon</h2>
     <div class="approachBody">
       <p>Allow at least seven calendar days for preparation, blocks of two or three treatment days, rest and follow-up. Each intensive day includes five clinical hours in Lisbon or four online. Breaks, the hour for lunch and rest days carry no charge.</p>
-      <p>We confirm the total cost in writing, including any separate appointments, before you decide. <a href="${intensiveRoute}">Compare day rates and example programme totals</a>, including a <a href="${intensiveRoute}#five-day">five-day intensive for a veteran</a>.</p>
+      <p>We confirm the total cost in writing, including any separate appointments, before you decide. <a href="${intensiveRoute}#fees">Compare day rates and example programme totals</a>, including a <a href="${intensiveRoute}#five-day">five-day intensive for a veteran</a>. For work or childcare arrangements, <a href="${intensiveRoute}#time-away">check the full time to reserve</a> including breaks and lunch.</p>
     </div>
   </div>
 </section>
@@ -1184,7 +1184,7 @@ function patchSitemap(sitemapXml) {
     const location = entry.match(/<loc>([^<]+)<\/loc>/)?.[1];
     if (!location) return entry;
     const route = new URL(location).pathname;
-    const releaseDate = [guideRoute, intensiveRoute, "/", "/knowledge-library/veterans-and-trauma/", "/knowledge-library/how-does-emdr-work/", "/knowledge-library/what-is-trauma-therapy/", "/knowledge-library/can-therapy-help-anxiety/", "/therapy/", "/fees/", "/therapy/emdr/", "/emdr-therapy-lisbon/", UK_EMDR_ROUTE, "/journal/", "/knowledge-library/", "/trauma-therapy-lisbon/", "/english-speaking-therapist-lisbon/"].includes(route) ? "2027-01-01"
+    const releaseDate = [guideRoute, intensiveRoute, "/", "/knowledge-library/veterans-and-trauma/", "/knowledge-library/how-does-emdr-work/", "/knowledge-library/what-is-trauma-therapy/", "/knowledge-library/can-therapy-help-anxiety/", "/therapy/", "/fees/", "/therapy/emdr/", "/therapy/online/", "/emdr-therapy-lisbon/", UK_EMDR_ROUTE, "/journal/", "/knowledge-library/", "/trauma-therapy-lisbon/", "/english-speaking-therapist-lisbon/"].includes(route) ? "2027-01-01"
       : route === "/knowledge-library/autonomy-attachment-and-the-search-for-security/" ? "2026-02-14"
       : decemberReview.has(route) ? "2026-12-14"
       : seoMetadataUpdates.has(route) ? "2026-12-03"

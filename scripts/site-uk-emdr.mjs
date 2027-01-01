@@ -84,6 +84,7 @@ function body() {
     <p>At Pathfinder, the work starts with understanding your circumstances and whether EMDR is appropriate. Preparation, the therapeutic relationship and your ability to pause are part of the process. You do not need to know in advance whether EMDR is the right approach for you.</p>
     <p>EMDR is included in <a href="https://www.nice.org.uk/guidance/ng116/chapter/recommendations">NICE guidance for PTSD</a> in specified circumstances. Suitability is assessed individually; the guidance does not mean it is the right treatment for everyone.</p>
     <p><a href="/knowledge-library/how-does-emdr-work/">Read more about how EMDR works</a></p>
+    <p>Considering a longer block of time? Our <a href="/emdr-intensives/#online">online EMDR intensives for UK adults</a> are launching soon. The two-day example costs £800 including preparation and follow-up, before any separate assessment. See <a href="/emdr-intensives/#time-away">how much time to set aside</a> for the appointments and breaks.</p>
   </div></section>
   <section class="ukSection" id="uk-practitioners" aria-labelledby="uk-practitioners-title"><h2 id="uk-practitioners-title">Meet your EMDR therapists</h2><p>Brent Kelly and Tim Felton offer online EMDR through Pathfinder Therapy for clients in the UK. Let us know if you have a practitioner preference when you enquire.</p>
     <div class="ukPractitioners">
