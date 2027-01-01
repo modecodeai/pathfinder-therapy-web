@@ -168,7 +168,7 @@ export function buildLlmsTxt() {
 - [Individual therapy in Lisbon](https://www.pathfindertherapy.com/therapy/individual/)
 - [Online couples therapy with Sophie Gidley](https://www.pathfindertherapy.com/therapy/couples/)
 - [EMDR in Lisbon](https://www.pathfindertherapy.com/therapy/emdr/)
-- [EMDR intensive therapy in Lisbon and online · Launching soon](https://www.pathfindertherapy.com/emdr-intensives/) — allow at least seven calendar days for preparation, treatment in blocks of two or three days, rest and follow-up. Enquiries only. Planned day fees are €570 in Lisbon, €456 online in Portugal and £320 online in the UK. The [five-day veteran example](https://www.pathfindertherapy.com/emdr-intensives/#five-day) has two treatment days, two rest days and three more treatment days. In Lisbon the total with preparation and review is €3,040 before any separate assessment.
+- [EMDR intensive therapy in Lisbon and online · Launching soon](https://www.pathfindertherapy.com/emdr-intensives/) — allow at least seven calendar days for preparation, treatment in blocks of two or three days, rest and follow-up. Enquiries only. Planned day fees are €570 in Lisbon, €456 online in Portugal and £320 online in the UK. The [five-day veteran example](https://www.pathfindertherapy.com/emdr-intensives/#five-day) has two treatment days, two rest days and three more treatment days. In Lisbon the total with preparation and review is €3,040 before any separate assessment. The [sample timetable](https://www.pathfindertherapy.com/emdr-intensives/#timetable) shows both daily breaks and lunch. Times are examples only.
 - [Online therapy](https://www.pathfindertherapy.com/therapy/online/)
 - [Online EMDR for UK clients](https://www.pathfindertherapy.com/online-emdr-therapy-uk/)
 
@@ -255,6 +255,7 @@ export function buildAiSummaryJson() {
         description: "For veterans and other adults. Work on connected memories and current triggers in blocks of two or three consecutive treatment days, with preparation, rest and a review one to two weeks later. Online days require individual assessment. Breaks, lunch and rest days carry no charge.",
         day_fees: { lisbon: "€570 for five clinical hours", online_portugal: "€456 for four clinical hours", online_uk: "£320 for four clinical hours" },
         example_two_day_totals: { lisbon: "€1,330", online_portugal: "€1,102", online_uk: "£800", includes: "Two full treatment days plus one preparation appointment and one follow-up. Any separate assessment is extra. Total agreed before booking." },
+        example_timetable: { lisbon: "09:30–16:00", online: "10:00–15:30", lunch: "12:15–13:15", breaks: "Two 15-minute breaks each day. Illustrative local times only, agreed individually.", source: "https://www.pathfindertherapy.com/emdr-intensives/#timetable" },
         example_five_day_totals: { lisbon: "€3,040", online_portugal: "€2,470", online_uk: "£1,760", includes: "Two treatment days, two rest days, three treatment days, one separate preparation appointment and one follow-up. Assessment extra if agreed. Online illustration for an existing client only where appropriate. Funding agreed separately." },
         source: "https://www.pathfindertherapy.com/emdr-intensives/"
       }],

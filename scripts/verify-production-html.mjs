@@ -25,7 +25,7 @@ if (!sha) {
 const contentChecks = [
   {
     route: "/emdr-intensives/",
-    test: (html) => ["Launching soon", "seven calendar days", "€760", "€646", "£480", "€1,330", "€1,102", "£800", "feeder memories", 'id="five-day"', "€3,040", "€2,470", "£1,760"].every(text => html.includes(text)) &&
+    test: (html) => ["Launching soon", "seven calendar days", "€760", "€646", "£480", "€1,330", "€1,102", "£800", "feeder memories", 'id="five-day"', 'id="timetable"', 'Day 5 · Sunday', '12:15–13:15', '14:45–16:00', '14:30–15:30', "€3,040", "€2,470", "£1,760"].every(text => html.includes(text)) &&
       html.includes('href="https://booking.pathfindertherapy.com/book/enquiry"')
   },
   {

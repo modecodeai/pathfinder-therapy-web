@@ -428,12 +428,19 @@ function main() {
   const intensive = readRouteHtml("/emdr-intensives/");
   for (const text of ["EMDR intensive therapy", "Launching soon", "seven calendar days", "Day 1 ·", "Day 2 ·",
                        'id="five-day"', 'href="#five-day"', "Day 3 ·", "Day 4 ·", "Day 5 ·", "Two rest days",
+                       'id="timetable"', 'href="#timetable"', 'Day 5 · Sunday', 'Day 3 · Friday',
+                       '09:30–16:00', '10:00–15:30', 'Morning break · 15 minutes', 'Lunch · 1 hour', 'Afternoon break · 15 minutes',
                        "€2,850", "€3,040", "€2,280", "€2,470", "£1,600", "£1,760",
                        "feeder memories", "Three consecutive days", "One to two weeks later",
                        "€1,330", "€1,102", "£800", "€1,900", "€1,558", "£1,120",
                        "€570", "€456", "£320", "€760", "€646", "£480", 'id="weekly"', 'id="fees"',
                        'href="https://booking.pathfindertherapy.com/book/enquiry"']) {
     if (!intensive.includes(text)) errors.push("Missing intensive programme detail " + text);
+  }
+  for (const time of ['09:30–10:45', '10:45–11:00', '11:00–12:15', '13:15–14:30', '14:30–14:45', '14:45–16:00',
+                       '10:00–11:00', '11:00–11:15', '11:15–12:15', '13:15–14:15', '14:15–14:30', '14:30–15:30', '12:15–13:15']) {
+    const expected = time === '12:15–13:15' ? 10 : 5;
+    if (intensive.split(time).length - 1 !== expected) errors.push("Missing or repeated timetable slot " + time);
   }
   if (intensive.includes('href="' + NATIVE_BOOKING_URL + '"') || intensive.includes('"@type":"Offer"')) {
     errors.push("Pre-launch intensive should accept enquiries only");

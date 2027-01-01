@@ -25,6 +25,90 @@ export function intensiveFeeRows() {
   ).join('\n');
 }
 
+// Pathfinder example times. The four therapy periods include check-ins and closure.
+export const timetableSlots = [
+  ['09:30–10:45', '10:00–11:00', 0],
+  ['10:45–11:00', '11:00–11:15', 'Morning break · 15 minutes'],
+  ['11:00–12:15', '11:15–12:15', 1],
+  ['12:15–13:15', '12:15–13:15', 'Lunch · 1 hour'],
+  ['13:15–14:30', '13:15–14:15', 2],
+  ['14:30–14:45', '14:15–14:30', 'Afternoon break · 15 minutes'],
+  ['14:45–16:00', '14:30–15:30', 3]
+];
+
+export const veteranTimetable = [
+  {
+    weekday: 'Monday', title: 'Agree where to start',
+    activities: [
+      'Check how the veteran is feeling. Talk through the café incident and what staying for breakfast would mean.',
+      'Map the convoy crash, the alarm on base and the sound of the tray. Practise a signal to pause and ways to settle.',
+      'If the veteran feels ready, begin EMDR with the convoy memory in short stages. Check in between them.',
+      'Review what came up, return attention to the room and agree what would help this evening.'
+    ]
+  },
+  {
+    weekday: 'Tuesday', title: 'Revisit the convoy memory',
+    activities: [
+      'Check sleep and how the crash feels today. An earlier memory of listening for trouble at home comes to mind.',
+      'Explore how this possible feeder memory connects to feeling on guard. Choose together what to work on next.',
+      'Continue with the agreed memory if manageable. Check how the veteran feels now and what can wait.',
+      'Draw together the first two days. Settle, note where to resume and write down who to contact during the break.'
+    ]
+  },
+  {
+    weekday: 'Friday', title: 'Pick up after the rest days',
+    activities: [
+      'Review sleep, energy and any reactions to sudden sounds over the break. Decide whether to restart today.',
+      'Practise what helped the veteran feel present. Revisit the plan for the convoy, the alarm and the earlier memory.',
+      'Return to an unfinished memory if agreed. If more preparation would help, use this time for that instead.',
+      'Check what feels different and what still feels close. Leave time to settle and plan a quiet evening.'
+    ]
+  },
+  {
+    weekday: 'Saturday', title: 'Work on the alarm and the café noise',
+    activities: [
+      'Review the night. Check whether the alarm on base still brings up a need to scan the room for danger.',
+      'If the veteran chooses, work on the alarm memory in short stages. Slow down and settle before lunch.',
+      'Notice what happens when the veteran thinks of the tray clattering. Decide whether to work on that sound today.',
+      'Review which memories still need attention. Agree what to leave for tomorrow and finish with time to settle.'
+    ]
+  },
+  {
+    weekday: 'Sunday', title: 'Picture the next breakfast',
+    activities: [
+      'Check how the veteran feels. Revisit the original goal and choose any remaining work that feels manageable.',
+      'Return to an agreed target if there is time to finish comfortably. Otherwise, review what has changed so far.',
+      'If ready, imagine the next café visit, hearing a sudden noise and returning to the conversation with their daughter.',
+      'Settle, note unfinished work and agree the aftercare plan, support contacts and follow-up in one to two weeks.'
+    ]
+  }
+];
+
+function buildVeteranTimetable() {
+  const days = veteranTimetable.map(({ weekday, title, activities }, i) => {
+    const rows = timetableSlots.map(([lisbon, online, slot]) => {
+      const pause = typeof slot === 'string';
+      return `<div class="pfSlot${pause ? ' pfPause' : ''}">
+        <dt><span><small>Lisbon</small>${lisbon}</span><span><small>Online</small>${online}</span></dt>
+        <dd>${pause ? slot : activities[slot]}</dd>
+      </div>`;
+    }).join('');
+    const rest = i === 1 ? `<div class="pfTimetableRest"><strong>Wednesday and Thursday · Two rest days</strong>
+      <p>No appointments. The veteran has a written support plan and can make a note of anything they want to bring back on Friday.</p></div>` : '';
+    return `<details class="pfTimeDay"${i === 0 ? ' open' : ''}>
+      <summary><span>Day ${i + 1} · ${weekday}</span> ${title}</summary>
+      <div class="pfSlotHead" aria-hidden="true"><span>Lisbon · In person</span><span>Online · UK or Portugal</span><span>Focus of the session</span></div>
+      <dl>${rows}</dl>
+    </details>${rest}`;
+  }).join('');
+  return `<div id="timetable" class="pfTimetable">
+    <h3>Five-day EMDR timetable</h3>
+    <p class="fiveLead">Open each day to see the morning and afternoon plan. These are example local times. In Lisbon we allow five clinical hours from <strong>09:30–16:00</strong>. Online we allow four from <strong>10:00–15:30</strong> for an existing client where that pace is suitable.</p>
+    <p class="fiveLead">We leave time to settle before lunch and at the end of each day. You can take extra breaks, slow down or stop. We review the plan together each morning.</p>
+    <div class="pfTimeList">${days}</div>
+  </div>`;
+}
+
 const styles = `<style id="pf-intensive-style">
 .pfDay{background:var(--studio-bg);color:var(--studio-copy);font:400 16px/1.65 var(--pf-font-sans)}
 .pfDay *{box-sizing:border-box}
@@ -77,14 +161,45 @@ const styles = `<style id="pf-intensive-style">
 .pfDay details p{margin:0 0 20px}
 .pfDay .dayEnd{max-width:740px;text-align:center}
 .pfDay .dayEnd .dayActions{justify-content:center}
-.pfDay #five-day,.pfDay #fees{scroll-margin-top:88px}
+.pfDay #five-day,.pfDay #fees,.pfDay #five-price{scroll-margin-top:88px}
 .pfDay .fiveLead{max-width:54em;margin-top:16px}
 .pfDay .fiveWeek{display:grid;grid-template-columns:2fr 2fr 3fr;gap:8px;margin:25px 0 35px}
 .pfDay .fiveWeek div{border-top:3px solid var(--studio-accent);padding:12px 13px;background:var(--studio-panel)}
 .pfDay .fiveWeek b{display:block;color:var(--studio-white);font-weight:600;line-height:1.35}
 .pfDay .fiveWeek span{display:block;font-size:14px;margin-top:3px}
 .pfDay .fiveWeek .fiveRest{background:transparent;border-color:#52677d}
-.pfDay .fivePrice{margin-top:30px}
+.pfDay .fivePrice{margin-top:0}
+.pfDay .pfTimetable{scroll-margin-top:110px;margin:0 0 clamp(35px,4vw,60px)}
+.pfDay .pfTimetable h3{font-size:clamp(25px,2.5vw,34px)}
+.pfDay .pfTimeList{margin-top:25px;border-top:1px solid #36516b;--slot-width:clamp(148px,16vw,190px)}
+.pfDay .pfTimeDay summary{padding:19px 6px;font-size:clamp(17px,1.5vw,20px)}
+.pfDay .pfTimeDay summary span{display:inline-block;min-width:clamp(175px,20vw,235px);font-weight:600;color:var(--studio-accent)}
+.pfDay .pfTimeDay summary:hover,.pfDay .pfTimeDay[open] summary{background:var(--studio-panel)}
+.pfDay .pfTimeDay summary:focus-visible{outline:2px solid var(--studio-accent);outline-offset:3px}
+.pfDay .pfTimeDay dl,.pfDay .pfTimeDay dd{margin:0}
+.pfDay .pfTimeDay dl{padding-bottom:14px}
+.pfDay .pfSlotHead,.pfDay .pfSlot,.pfDay .pfSlot dt{display:grid;align-items:baseline}
+.pfDay .pfSlotHead,.pfDay .pfSlot{padding:13px 14px;gap:12px;grid-template-columns:var(--slot-width) var(--slot-width) minmax(0,1fr);border-top:1px solid var(--studio-line)}
+.pfDay .pfSlotHead{color:var(--studio-muted);font-size:13px;font-weight:550}
+.pfDay .pfSlot dt{grid-column:span 2;grid-template-columns:1fr 1fr;gap:12px;color:var(--studio-white);font-weight:550;font-variant-numeric:tabular-nums}
+.pfDay .pfSlot dt small{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+.pfDay .pfSlot dd{line-height:1.5}
+.pfDay .pfPause{background:var(--studio-panel);padding-block:9px}
+.pfDay .pfPause dd{color:var(--studio-accent);font-weight:550}
+.pfDay .pfTimetableRest{margin:22px 0;border-left:3px solid var(--studio-accent);padding:0 18px}
+.pfDay .pfTimetableRest strong{color:var(--studio-white)}
+.pfDay .pfTimetableRest p{margin-top:5px}
+@media(max-width:750px){
+ .pfDay .pfTimeDay summary{padding:14px 8px 14px 25px;text-indent:-19px}
+ .pfDay .pfTimeDay summary span{display:inline;text-indent:0}
+ .pfDay .pfTimeDay summary span::after{content:"";display:block;height:3px}
+ .pfDay .pfSlotHead{display:none}
+ .pfDay .pfSlot{grid-template-columns:1fr;align-items:start;padding:13px 7px;gap:6px}
+ .pfDay .pfSlot dt{grid-column:auto;gap:6px;font-size:clamp(14px,4.1vw,16px)}
+ .pfDay .pfSlot dt small{display:block;position:static;clip-path:none;height:auto;width:auto;color:var(--studio-muted);font-size:12px;font-weight:450}
+ .pfDay .pfSlot dd{font-size:15px}
+}
+
 .pfDay .fivePrice table{margin-top:17px}
 .pfDay .fivePrice tr>:nth-child(3){color:inherit;font-weight:400}
 .pfDay .fivePrice tr>:last-child{color:var(--studio-accent);font-weight:650}
@@ -119,7 +234,7 @@ const styles = `<style id="pf-intensive-style">
 
 export function buildIntensivePage(shell, buildInterior) {
   const title = 'EMDR Intensive Therapy in Lisbon and Online | Pathfinder';
-  const description = 'EMDR intensive therapy in Lisbon and online for veterans and other adults. See a five-day example, compare weekly EMDR and check fees. Launching soon.';
+  const description = 'EMDR intensive therapy in Lisbon and online for veterans and other adults. See a five-day timetable, compare weekly EMDR and check fees. Launching soon.';
   const service = {
     '@context': 'https://schema.org', '@type': 'Service', '@id': intensiveUrl + '#service',
     name: 'EMDR intensive therapy in Lisbon and online', serviceType: 'EMDR intensive therapy',
@@ -179,18 +294,22 @@ export function buildIntensivePage(shell, buildInterior) {
       <p class="dayLabel">A veteran’s example · Lisbon · Launching soon</p>
       <h2 id="five-day-title">What could a five-day EMDR intensive look like?</h2>
       <p class="fiveLead">Imagine a veteran who wants to enjoy breakfast with their daughter. A tray clatters in the café and they find themselves watching the door. They remember a crash during a convoy and, separately, an alarm on base. Both bring up the same feeling of having to be on guard.</p>
-      <p class="fiveLead">Here’s one possible week after assessment and a separate preparation appointment. The five treatment days fall into two blocks with two rest days between them. The days shown are illustrative. We agree dates together.</p>
+      <p class="fiveLead">Here’s one possible week after assessment and a separate preparation appointment. The five treatment days fall into two blocks with two rest days between them. We agree dates together. <a href="#timetable">See the daily timetable</a> or <a href="#five-price">check the five-day cost</a>.</p>
       <div class="fiveWeek">
         <div><b>Mon–Tue</b><span>2 treatment days</span></div>
         <div class="fiveRest"><b>Wed–Thu</b><span>2 rest days</span></div>
         <div><b>Fri–Sun</b><span>3 treatment days</span></div>
       </div>
+      ${buildVeteranTimetable()}
       <div class="dayPair">
         <div class="fiveStory">
           <h3>When another memory comes up</h3>
           <p>While working on the crash, the veteran remembers lying awake as a child, listening for signs of trouble at home. That earlier experience may still contribute to the need to stay alert. In EMDR we sometimes call this a <strong>feeder memory</strong>.</p>
           <p>We ask what feels connected and decide together whether to stay with the crash, explore the earlier memory or return to it another time. There’s no need to find an earlier memory or finish every target in five days.</p>
-          <div class="fivePrice">
+          <h3 style="margin-top:26px">One to two weeks later · Follow-up</h3>
+          <p>What has the veteran noticed in daily life? We return to the breakfast goal, review any unfinished work and decide together whether more support would help.</p>
+        </div>
+        <div class="fivePrice">
             <h3 id="five-price">What would five days cost?</h3>
             <p>In Lisbon, five clinical hours a day give us <strong>25 hours</strong> across the two blocks. Five days at ${intensiveDays[0].fee} come to ${intensiveDays[0].blockFee}. A preparation appointment and a follow-up at €95 each bring the example to <strong>${intensiveDays[0].blockTotal}</strong>.</p>
             <table class="dayRates" aria-labelledby="five-price">
@@ -199,17 +318,7 @@ export function buildIntensivePage(shell, buildInterior) {
             </table>
             <p class="dayNote">The online figures illustrate four clinical hours a day for an existing client, only if this pace is suitable. That gives 20 hours across five days. Both formats include two additional appointments in the total.</p>
             <p class="dayNote">Breaks, an hour for lunch and rest days are free. We confirm the full cost, including any separate assessment, before booking. <a href="https://pathfindertherapy.org.uk/emdr-intensives#five-day">UK veterans can also explore the CIC example</a>. Funding needs separate agreement.</p>
-          </div>
         </div>
-        <ol class="daySteps" aria-label="Five treatment days and follow-up">
-          <li><h3>Day 1 · Agree where to begin</h3><p>In the morning we map the two service memories, the noise in the café and the veteran’s goal. We practise how to pause. If the veteran feels ready, we start with the convoy memory in the afternoon.</p></li>
-          <li><h3>Day 2 · Revisit the first target</h3><p>We check sleep and what came up overnight. The veteran may want to continue with the crash or explore the earlier memory. We leave time to settle and agree who can help during the break.</p></li>
-          <li class="restPoint"><h3>Two rest days</h3><p>No sessions are scheduled. The veteran has a written plan for support and can make a note of anything they want to bring back.</p></li>
-          <li><h3>Day 3 · Review before restarting</h3><p>How did the break go? We check what still feels difficult, revisit the plan and decide whether to continue, slow down or postpone the next piece of work.</p></li>
-          <li><h3>Day 4 · Work on linked memories</h3><p>If the alarm on base still brings up a strong reaction, we can work on it in shorter periods with breaks. We check what happens now when the veteran thinks about the sound of the tray.</p></li>
-          <li><h3>Day 5 · Picture the next breakfast</h3><p>We revisit anything that still needs attention. If it feels manageable, the veteran imagines hearing a noise, recognising where they are and returning to the conversation. We agree what can wait and plan aftercare.</p></li>
-          <li><h3>One to two weeks later · Follow-up</h3><p>What has the veteran noticed in daily life? We return to the breakfast goal, review any unfinished work and decide together whether more support would help.</p></li>
-        </ol>
       </div>
     </div></section>
     <section class="dayTint" id="fees" aria-labelledby="day-cost"><div class="dayWrap dayPair">
