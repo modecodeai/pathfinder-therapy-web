@@ -1,0 +1,149 @@
+name: Clarify EMDR intensive planning and the veteran example on the Lisbon and online practice site
+
+on:
+  push:
+    branches: [codex/lisbon-emdr-alignment-publish-20270101]
+    paths: [".github/workflows/lisbon-emdr-alignment-20270101.yml"]
+
+concurrency:
+  group: pathfinder-lisbon-production-release
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.repository == 'modecodeai/pathfinder-therapy-web' && github.ref == 'refs/heads/codex/lisbon-emdr-alignment-publish-20270101' && github.event.deleted == false
+    timeout-minutes: 20
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      deployments: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 78d516826dc68acc918c515657efd3154c057657
+          fetch-depth: 2
+          persist-credentials: false
+
+      - name: Confirm the exact reviewed source
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "78d516826dc68acc918c515657efd3154c057657"
+          test "$(git rev-parse HEAD^{tree})" = "a1b2a529d0a183c6595167ef8a1d52d8cddac266"
+          git diff --exit-code HEAD
+          test "$(git rev-parse HEAD^)" = "48015be569bbeb02d6ad4354b24e341070f56bd5"
+          git diff --exit-code HEAD^ HEAD -- .github/ functions/ wrangler.toml package.json pnpm-lock.yaml
+          git diff --exit-code HEAD^ HEAD -- public/_headers
+          while IFS= read -r path; do
+            case "$path" in
+              public/downloads/five-day-veteran-emdr-intensive-programme.pdf|scripts/site-emdr-intensives.mjs|scripts/site-emdr-practitioner.mjs|scripts/site-service-pages.mjs|scripts/site-uk-emdr.mjs|scripts/site-ux-layer.mjs) ;;
+              *) echo "Unexpected change in $path"; exit 1 ;;
+            esac
+          done < <(git diff --name-only HEAD^ HEAD)
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: pnpm install --no-frozen-lockfile
+
+      - name: Build production mirror with lead funnel
+        env:
+          PATHFINDER_PREVIEW_ORIGIN: https://9aa49f15.pathfinder-therapy-web.pages.dev
+          PATHFINDER_BUILD_SHA: 78d516826dc68acc918c515657efd3154c057657
+          PATHFINDER_BOOKING_URL: ${{ secrets.PATHFINDER_BOOKING_URL || vars.PATHFINDER_BOOKING_URL }}
+          PATHFINDER_GA_ID: ${{ secrets.PATHFINDER_GA_ID || vars.PATHFINDER_GA_ID }}
+          PATHFINDER_GOOGLE_ADS_ID: ${{ secrets.PATHFINDER_GOOGLE_ADS_ID || vars.PATHFINDER_GOOGLE_ADS_ID }}
+          PATHFINDER_GOOGLE_ADS_LEAD_LABEL: ${{ secrets.PATHFINDER_GOOGLE_ADS_LEAD_LABEL || vars.PATHFINDER_GOOGLE_ADS_LEAD_LABEL }}
+          PATHFINDER_GOOGLE_ADS_BOOKING_LABEL: ${{ secrets.PATHFINDER_GOOGLE_ADS_BOOKING_LABEL || vars.PATHFINDER_GOOGLE_ADS_BOOKING_LABEL }}
+        run: |
+          if [ -z "$PATHFINDER_BOOKING_URL" ]; then
+            echo "PATHFINDER_BOOKING_URL is empty — /book/ will use the Pathfinder booking fallback."
+          else
+            echo "PATHFINDER_BOOKING_URL is set."
+          fi
+          if [ -z "$PATHFINDER_GOOGLE_ADS_LEAD_LABEL" ]; then
+            echo "::warning::PATHFINDER_GOOGLE_ADS_LEAD_LABEL is empty — /thank-you/ form conversions will not fire in Google Ads."
+          fi
+          if [ -z "$PATHFINDER_GOOGLE_ADS_BOOKING_LABEL" ]; then
+            echo "Booking conversion tracking is handled by booking.pathfindertherapy.com /book/confirmed."
+          fi
+          echo "Building commit 78d516826dc68acc918c515657efd3154c057657"
+          pnpm run build
+
+      - name: Verify EMDR launch notice, fees and navigation
+        run: |
+          set -euo pipefail
+          python3 scripts/verify-lisbon-seo.py out
+          pnpm run verify:built
+          for marker in 'id="time-away"' 'id="complex-trauma"' 'id="online"' 'id="trauma"' 'EMDR intensive therapy' 'www.nice.org.uk/guidance/ng116' 'emdrassociation.org.uk/discover-emdr/the-basics/'; do
+            grep -Fq "$marker" out/emdr-intensives/index.html
+          done
+          grep -Fq 'id="block-review"' out/emdr-intensives/practitioner-guide/index.html
+          grep -Fq '#time-away' out/ai-summary.json
+          echo '3135cdd809486fa25183a81e86e2eb43df2f71da84666569ed3755e923e1c5ba  out/downloads/veteran-emdr-intensive-practitioner-worksheet.pdf' | sha256sum --check -
+          grep -Fxq '/downloads/veteran-emdr-intensive-practitioner-worksheet.pdf' out/_headers
+          grep -Fq 'Content-Disposition: attachment; filename="Pathfinder-veteran-EMDR-intensive-practitioner-worksheet.pdf"' out/_headers
+          grep -Fq 'Link: <https://www.pathfindertherapy.com/downloads/veteran-emdr-intensive-practitioner-worksheet.pdf>; rel="canonical"' out/_headers
+          grep -Fq 'href="/downloads/veteran-emdr-intensive-practitioner-worksheet.pdf" download type="application/pdf"' out/emdr-intensives/index.html
+          grep -Fq 'href="/downloads/veteran-emdr-intensive-practitioner-worksheet.pdf" download type="application/pdf"' out/emdr-intensives/practitioner-guide/index.html
+          grep -Fq '/downloads/veteran-emdr-intensive-practitioner-worksheet.pdf' out/ai-summary.json
+          grep -Fq '/downloads/veteran-emdr-intensive-practitioner-worksheet.pdf' out/llms.txt
+          grep -Fq "does not guarantee faster progress" out/emdr-intensives/index.html
+          grep -Fq "everyday life" out/emdr-intensives/index.html
+          grep -Fq "looking-beyond-session-length-understanding-emdr-intensives" out/emdr-intensives/practitioner-guide/index.html
+          grep -Fq "Renee Eddy" out/emdr-intensives/practitioner-guide/index.html
+          grep -Fq "free initial clinical assessment" out/emdr-intensives/index.html
+          grep -Fq "agreed everyday goal" out/ai-summary.json
+          grep -Fq "10.3389/fpsyg.2018.01458" out/emdr-intensives/practitioner-guide/index.html
+          echo '3c06a400bf9b93e2fbd3391975d30e5bfd834bc09a6afc7cf284360ce2db7732  out/downloads/five-day-veteran-emdr-intensive-programme.pdf' | sha256sum --check -
+          grep -Fxq '/downloads/five-day-veteran-emdr-intensive-programme.pdf' out/_headers
+          grep -Fq 'Content-Disposition: attachment; filename="Pathfinder-five-day-veteran-EMDR-intensive-programme.pdf"' out/_headers
+          grep -Fq 'Link: <https://www.pathfindertherapy.com/downloads/five-day-veteran-emdr-intensive-programme.pdf>; rel="canonical"' out/_headers
+          grep -Fq '<loc>https://www.pathfindertherapy.com/emdr-intensives/practitioner-guide/</loc>' out/sitemap.xml
+          test "$(find out -name index.html | wc -l)" -eq 42
+          test "$(grep -o '<loc>' out/sitemap.xml | wc -l)" -eq 38
+          grep -Fq 'Brent Kelly — Member of EMDRIA</a>' out/about/index.html
+
+      - name: Confirm unchanged production baseline
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          test -n "$CLOUDFLARE_API_TOKEN"
+          test "$CLOUDFLARE_ACCOUNT_ID" = "eb167ea93fff636899a04c81643de77c"
+          project="$(curl --fail --silent --show-error -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/pathfinder-therapy-web")"
+          jq -e '.success == true and .result.name == "pathfinder-therapy-web" and (.result.domains | index("www.pathfindertherapy.com") != null) and .result.canonical_deployment.id == "7f39e912-0b7c-4419-8d2f-2a342c376715" and .result.canonical_deployment.deployment_trigger.metadata.commit_hash == "48015be569bbeb02d6ad4354b24e341070f56bd5"' <<< "$project" >/dev/null
+
+      - name: Deploy to Cloudflare Pages
+        id: deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          OUTPUT="$(npx --yes wrangler@4.148.0 pages deploy out --project-name=pathfinder-therapy-web --branch=main --commit-hash="78d516826dc68acc918c515657efd3154c057657")"
+          printf '%s\n' "$OUTPUT"
+          DEPLOY_URL="$(printf '%s\n' "$OUTPUT" | grep -Eo 'https://[a-z0-9]+\.pathfinder-therapy-web\.pages\.dev' | head -1)"
+          test -n "$DEPLOY_URL"
+          echo "deployment-url=${DEPLOY_URL}" >> "$GITHUB_OUTPUT"
+
+      - name: Promote deployment and purge production cache
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          DEPLOYMENT_URL: ${{ steps.deploy.outputs.deployment-url }}
+          PATHFINDER_BUILD_SHA: 78d516826dc68acc918c515657efd3154c057657
+        run: |
+          echo "Deployed production URL: ${DEPLOYMENT_URL}"
+          node scripts/promote-and-purge-cloudflare.mjs
+
+      - name: Verify production HTML markers
+        env:
+          PATHFINDER_BUILD_SHA: 78d516826dc68acc918c515657efd3154c057657
+        run: node scripts/verify-production-html.mjs
