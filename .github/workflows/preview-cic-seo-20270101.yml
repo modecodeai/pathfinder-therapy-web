@@ -1,0 +1,44 @@
+name: Preview CIC SEO candidate (non-production only)
+on:
+  push:
+    branches: [dot/cic-seo-preview-20270101]
+    paths: [".github/workflows/preview-cic-seo-20270101.yml"]
+permissions:
+  contents: read
+  deployments: write
+jobs:
+  preview:
+    if: github.repository == 'modecodeai/pathfinder-therapy-web' && github.ref == 'refs/heads/dot/cic-seo-preview-20270101' && github.event.deleted == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: adfa4375af9742f1b46494ee672640ef916e01ac
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build and validate exact candidate
+        env:
+          PATHFINDER_BUILD_SHA: adfa4375af9742f1b46494ee672640ef916e01ac
+        run: |
+          test "$(git rev-parse HEAD)" = "${PATHFINDER_BUILD_SHA}"
+          test "$(git rev-parse HEAD^{tree})" = 9a88e6730fa69725a8796292fc2e87f76d4c1f93
+          pnpm install --frozen-lockfile
+          pnpm run build:cic
+          python3 tests/validate-cic.py cic-out
+          pnpm run verify:cic-login
+          diff -r cic-site/functions cic-out/functions
+          grep -F "X-Pathfinder-Build: ${PATHFINDER_BUILD_SHA}" cic-out/_headers
+          printf '\n/*\n  X-Robots-Tag: noindex, nofollow\n' >> cic-out/_headers
+      - name: Deploy only non-production SEO preview
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          cp -R cic-out "${RUNNER_TEMP}/pathfinder-cic-seo-qa"
+          npx --yes wrangler@4 --cwd "${RUNNER_TEMP}/pathfinder-cic-seo-qa" pages deploy . --project-name=pathfinder-therapy-cic-v10 --branch=seo-qa-20270101 --commit-hash=adfa4375af9742f1b46494ee672640ef916e01ac
