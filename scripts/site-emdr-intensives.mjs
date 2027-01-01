@@ -15,7 +15,8 @@ export const intensiveDays = [
   const symbol = day.currency === 'EUR' ? '€' : '£';
   const price = value => symbol + value.toLocaleString('en-GB');
   const examples = [1, 2, 3].map(count => price(count * amount + 2 * appointment));
-  return { ...day, fee: price(amount), examples };
+  return { ...day, fee: price(amount), examples, blockFee: price(5 * amount),
+    appointments: price(2 * appointment), blockTotal: price(5 * amount + 2 * appointment) };
 });
 
 export function intensiveFeeRows() {
@@ -76,6 +77,26 @@ const styles = `<style id="pf-intensive-style">
 .pfDay details p{margin:0 0 20px}
 .pfDay .dayEnd{max-width:740px;text-align:center}
 .pfDay .dayEnd .dayActions{justify-content:center}
+.pfDay #five-day,.pfDay #fees{scroll-margin-top:88px}
+.pfDay .fiveLead{max-width:54em;margin-top:16px}
+.pfDay .fiveWeek{display:grid;grid-template-columns:2fr 2fr 3fr;gap:8px;margin:25px 0 35px}
+.pfDay .fiveWeek div{border-top:3px solid var(--studio-accent);padding:12px 13px;background:var(--studio-panel)}
+.pfDay .fiveWeek b{display:block;color:var(--studio-white);font-weight:600;line-height:1.35}
+.pfDay .fiveWeek span{display:block;font-size:14px;margin-top:3px}
+.pfDay .fiveWeek .fiveRest{background:transparent;border-color:#52677d}
+.pfDay .fivePrice{margin-top:30px}
+.pfDay .fivePrice table{margin-top:17px}
+.pfDay .fivePrice tr>:nth-child(3){color:inherit;font-weight:400}
+.pfDay .fivePrice tr>:last-child{color:var(--studio-accent);font-weight:650}
+.pfDay .daySteps .restPoint::before{background:var(--studio-bg);border:2px solid #87a4c0;box-sizing:border-box}
+.pfDay .fiveStory h3+p{margin-top:9px}
+@media(max-width:660px){
+ .pfDay .fiveWeek{grid-template-columns:1fr 1fr 1fr;gap:4px;margin:20px 0 30px}
+ .pfDay .fiveWeek div{padding:10px 4px;text-align:center}
+ .pfDay .fiveWeek b{font-size:14px}
+ .pfDay .fiveWeek span{font-size:12px}
+ .pfDay .fivePrice .dayRates td{font-size:clamp(13px,3.7vw,17px)}
+}
 @media(max-width:850px){
  .pfDay .dayLead{max-width:34em}
  .pfDay .dayPair{grid-template-columns:1fr;gap:28px}
@@ -98,7 +119,7 @@ const styles = `<style id="pf-intensive-style">
 
 export function buildIntensivePage(shell, buildInterior) {
   const title = 'EMDR Intensive Therapy in Lisbon and Online | Pathfinder';
-  const description = 'EMDR intensive therapy in Lisbon and online for veterans and other adults. Compare weekly EMDR with two or three treatment days and see fees. Launching soon.';
+  const description = 'EMDR intensive therapy in Lisbon and online for veterans and other adults. See a five-day example, compare weekly EMDR and check fees. Launching soon.';
   const service = {
     '@context': 'https://schema.org', '@type': 'Service', '@id': intensiveUrl + '#service',
     name: 'EMDR intensive therapy in Lisbon and online', serviceType: 'EMDR intensive therapy',
@@ -109,12 +130,15 @@ export function buildIntensivePage(shell, buildInterior) {
   const rows = intensiveDays.map(day =>
     `<tr><th scope="row">${day.label}<small>${day.delivery}</small><small>${day.fee} / ${day.hours} hrs</small></th>${day.examples.map(total => '<td>' + total + '</td>').join('')}</tr>`
   ).join('');
+  const fiveRows = intensiveDays.map(day =>
+    `<tr><th scope="row">${day.label}<small>${day.delivery}</small></th><td>${day.blockFee}</td><td>${day.appointments}</td><td>${day.blockTotal}</td></tr>`
+  ).join('');
   const mainInner = `<article class="pfDay">
     <header class="dayHero"><div class="dayWrap">
       <p class="dayLabel">Launching soon · Lisbon and online</p>
       <h1>EMDR intensive therapy</h1>
-      <p class="dayLead">Work on connected memories and the situations that bring them back over two or three consecutive treatment days. For veterans and other adults, the whole programme spans at least seven calendar days, including preparation, rest and follow-up.</p>
-      <div class="dayActions"><a class="dayEnquire" href="#weekly">Compare with weekly EMDR <span aria-hidden="true">↓</span></a><a href="#week-plan">A veteran’s example</a><a href="#fees">See planned fees <span aria-hidden="true">↓</span></a></div>
+      <p class="dayLead">Work on connected memories and present triggers in blocks of two or three consecutive treatment days. For veterans and other adults, the whole programme spans at least seven calendar days, including preparation, rest and follow-up.</p>
+      <div class="dayActions"><a class="dayEnquire" href="#weekly">Compare with weekly EMDR <span aria-hidden="true">↓</span></a><a href="#five-day">Five-day veteran example</a><a href="#fees">See planned fees <span aria-hidden="true">↓</span></a></div>
       <p class="dayNote">You can ask questions now. Intensive bookings haven’t opened yet.</p>
     </div></header>
     <section class="dayTint" aria-labelledby="weekly"><div class="dayWrap dayPair">
@@ -148,12 +172,50 @@ export function buildIntensivePage(shell, buildInterior) {
       <p>We plan around what you want to change, how you feel between sessions and the support available afterwards. There’s no fixed number of memories to get through.</p></div>
       <div class="dayAgenda">
         <h3>Three consecutive days</h3><p>Day 1 gives us more time for your history, preparation and the order of the memories we’ll work on. On day 2 we work through agreed targets in shorter periods with breaks. On day 3 we revisit what remains, practise how you’d like to respond in future and plan aftercare.</p>
-        <h3>Longer programmes</h3><p>If more time is appropriate, we can discuss five or six treatment days split into blocks of two or three. We allow time to rest and review before deciding whether to continue. A shorter, single day may be enough for a narrower piece of work.</p>
+        <h3>Longer programmes</h3><p>If more time is appropriate, we can discuss five or six treatment days split into blocks of two or three. See how this could work in a <a href="#five-day">five-day EMDR intensive for a veteran</a>. We allow time to rest and review before deciding whether to continue. A shorter, single day may be enough for a narrower piece of work.</p>
       </div>
     </div></section>
-    <section id="fees" aria-labelledby="day-cost"><div class="dayWrap dayPair">
+    <section id="five-day" aria-labelledby="five-day-title"><div class="dayWrap">
+      <p class="dayLabel">A veteran’s example · Lisbon · Launching soon</p>
+      <h2 id="five-day-title">What could a five-day EMDR intensive look like?</h2>
+      <p class="fiveLead">Imagine a veteran who wants to enjoy breakfast with their daughter. A tray clatters in the café and they find themselves watching the door. They remember a crash during a convoy and, separately, an alarm on base. Both bring up the same feeling of having to be on guard.</p>
+      <p class="fiveLead">Here’s one possible week after assessment and a separate preparation appointment. The five treatment days fall into two blocks with two rest days between them. The days shown are illustrative. We agree dates together.</p>
+      <div class="fiveWeek">
+        <div><b>Mon–Tue</b><span>2 treatment days</span></div>
+        <div class="fiveRest"><b>Wed–Thu</b><span>2 rest days</span></div>
+        <div><b>Fri–Sun</b><span>3 treatment days</span></div>
+      </div>
+      <div class="dayPair">
+        <div class="fiveStory">
+          <h3>When another memory comes up</h3>
+          <p>While working on the crash, the veteran remembers lying awake as a child, listening for signs of trouble at home. That earlier experience may still contribute to the need to stay alert. In EMDR we sometimes call this a <strong>feeder memory</strong>.</p>
+          <p>We ask what feels connected and decide together whether to stay with the crash, explore the earlier memory or return to it another time. There’s no need to find an earlier memory or finish every target in five days.</p>
+          <div class="fivePrice">
+            <h3 id="five-price">What would five days cost?</h3>
+            <p>In Lisbon, five clinical hours a day give us <strong>25 hours</strong> across the two blocks. Five days at ${intensiveDays[0].fee} come to ${intensiveDays[0].blockFee}. A preparation appointment and a follow-up at €95 each bring the example to <strong>${intensiveDays[0].blockTotal}</strong>.</p>
+            <table class="dayRates" aria-labelledby="five-price">
+              <thead><tr><th scope="col">Setting</th><th scope="col">5 days</th><th scope="col">Prep +<br>review</th><th scope="col">Total</th></tr></thead>
+              <tbody>${fiveRows}</tbody>
+            </table>
+            <p class="dayNote">The online figures illustrate four clinical hours a day for an existing client, only if this pace is suitable. That gives 20 hours across five days. Both formats include two additional appointments in the total.</p>
+            <p class="dayNote">Breaks, an hour for lunch and rest days are free. We confirm the full cost, including any separate assessment, before booking. <a href="https://pathfindertherapy.org.uk/emdr-intensives#five-day">UK veterans can also explore the CIC example</a>. Funding needs separate agreement.</p>
+          </div>
+        </div>
+        <ol class="daySteps" aria-label="Five treatment days and follow-up">
+          <li><h3>Day 1 · Agree where to begin</h3><p>In the morning we map the two service memories, the noise in the café and the veteran’s goal. We practise how to pause. If the veteran feels ready, we start with the convoy memory in the afternoon.</p></li>
+          <li><h3>Day 2 · Revisit the first target</h3><p>We check sleep and what came up overnight. The veteran may want to continue with the crash or explore the earlier memory. We leave time to settle and agree who can help during the break.</p></li>
+          <li class="restPoint"><h3>Two rest days</h3><p>No sessions are scheduled. The veteran has a written plan for support and can make a note of anything they want to bring back.</p></li>
+          <li><h3>Day 3 · Review before restarting</h3><p>How did the break go? We check what still feels difficult, revisit the plan and decide whether to continue, slow down or postpone the next piece of work.</p></li>
+          <li><h3>Day 4 · Work on linked memories</h3><p>If the alarm on base still brings up a strong reaction, we can work on it in shorter periods with breaks. We check what happens now when the veteran thinks about the sound of the tray.</p></li>
+          <li><h3>Day 5 · Picture the next breakfast</h3><p>We revisit anything that still needs attention. If it feels manageable, the veteran imagines hearing a noise, recognising where they are and returning to the conversation. We agree what can wait and plan aftercare.</p></li>
+          <li><h3>One to two weeks later · Follow-up</h3><p>What has the veteran noticed in daily life? We return to the breakfast goal, review any unfinished work and decide together whether more support would help.</p></li>
+        </ol>
+      </div>
+    </div></section>
+    <section class="dayTint" id="fees" aria-labelledby="day-cost"><div class="dayWrap dayPair">
       <div><p class="dayLabel">Planned fees · Launching soon</p><h2 id="day-cost">What does an EMDR intensive cost?</h2>
       <p>We reserve full treatment days. Each example includes the number of days shown, one separate preparation appointment and one follow-up. Breaks, an hour for lunch each day and rest days carry no charge.</p>
+      <p>For a longer programme, see the <a href="#five-day">five-day plan and costs</a>.</p>
       <p class="dayExample">For two days in Lisbon, the treatment fee is €570 × 2, or €1,140. With preparation and follow-up at €95 each, the example total is €1,330.</p>
       <p>We’ll confirm the total in writing before booking, including any separately agreed assessment, payment and cancellation terms, and what happens if you finish early.</p></div>
       <div><table class="dayRates" aria-label="Example programme totals by number of treatment days, including preparation and follow-up"><thead><tr><th scope="col">Day rate</th><th scope="col">1 day</th><th scope="col">2 days</th><th scope="col">3 days</th></tr></thead><tbody>${rows}</tbody></table>
@@ -161,7 +223,7 @@ export function buildIntensivePage(shell, buildInterior) {
       <p class="dayNote">Online examples assume four clinical hours per day. We assess whether that length and consecutive online days would suit you before we suggest a plan.</p>
       <p class="dayNote">UK veterans can also <a href="https://pathfindertherapy.org.uk/emdr-intensives#fees">ask Pathfinder Therapy CIC about funding</a>. Any contribution needs separate agreement.</p></div>
     </div></section>
-    <section class="dayTint" aria-labelledby="day-fit"><div class="dayWrap dayPair">
+    <section aria-labelledby="day-fit"><div class="dayWrap dayPair">
       <div><p class="dayLabel">Practical questions</p><h2 id="day-fit">How the day unfolds</h2>
       <p>We start by checking how you’re feeling and revisiting your goal. There are frequent breaks, an hour for lunch and time to decide together what feels manageable in the afternoon. We reserve time to settle before each long break and at the end of the day.</p>
       <p>If a full day seems too much, we can talk about <a href="/fees/#fees-emdr">shorter appointments</a> or another approach.</p></div>
@@ -171,7 +233,7 @@ export function buildIntensivePage(shell, buildInterior) {
         <details><summary>Can I involve someone I trust?</summary><p>You choose who you’d like to have around afterwards and what you want them to know. If you already see a therapist, we can agree how this work fits with your ongoing care. We’ll ask your permission before contacting them.</p></details>
       </div>
     </div></section>
-    <section aria-labelledby="day-contact"><div class="dayWrap dayEnd" id="enquire">
+    <section class="dayTint" aria-labelledby="day-contact"><div class="dayWrap dayEnd" id="enquire">
       <p class="dayLabel">Launching soon</p><h2 id="day-contact">Questions about the programme</h2>
       <p>In the brief message box, you can simply write “I have a question about an EMDR intensive”. Please leave out details of your service or what happened.</p>
       <div class="dayActions"><a class="dayEnquire" href="${enquiry}">Ask a question <span aria-hidden="true">↗</span></a><a href="/therapy/">Current therapy options</a></div>

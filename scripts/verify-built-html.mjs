@@ -427,6 +427,8 @@ function main() {
 
   const intensive = readRouteHtml("/emdr-intensives/");
   for (const text of ["EMDR intensive therapy", "Launching soon", "seven calendar days", "Day 1 ·", "Day 2 ·",
+                       'id="five-day"', 'href="#five-day"', "Day 3 ·", "Day 4 ·", "Day 5 ·", "Two rest days",
+                       "€2,850", "€3,040", "€2,280", "€2,470", "£1,600", "£1,760",
                        "feeder memories", "Three consecutive days", "One to two weeks later",
                        "€1,330", "€1,102", "£800", "€1,900", "€1,558", "£1,120",
                        "€570", "€456", "£320", "€760", "€646", "£480", 'id="weekly"', 'id="fees"',

@@ -184,7 +184,7 @@ function paragraphsToHtml(paragraphs) {
     // Keep HTML escaped and only recognise emphasis and local, slash-terminated page links.
     const inline = escapeHtml(paragraph)
       .replace(/\*([^*]+)\*/g, "<em>$1</em>")
-      .replace(/\[([^\]]+)\]\((\/(?:[a-z0-9-]+\/)+)\)/g, '<a href="$2">$1</a>');
+      .replace(/\[([^\]]+)\]\((\/(?:[a-z0-9-]+\/)+(?:#[a-z0-9-]+)?)\)/g, '<a href="$2">$1</a>');
     return `<p>${inline}</p>`;
   }).join("");
 }

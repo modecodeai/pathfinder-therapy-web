@@ -1080,8 +1080,8 @@ function buildFeesPage(shellHtml) {
   <div class="approachEssayInner">
     <h2 class="approachSectionTitle" id="fees-intensives">EMDR intensives · Launching soon</h2>
     <div class="approachBody">
-      <p>Allow at least seven calendar days for preparation, two or three consecutive treatment days, rest and follow-up. Each intensive day includes five clinical hours in Lisbon or four online. Breaks, the hour for lunch and rest days carry no charge.</p>
-      <p>We confirm the total cost in writing, including any separate appointments, before you decide. <a href="${intensiveRoute}">Compare day rates and example programme totals</a>.</p>
+      <p>Allow at least seven calendar days for preparation, blocks of two or three treatment days, rest and follow-up. Each intensive day includes five clinical hours in Lisbon or four online. Breaks, the hour for lunch and rest days carry no charge.</p>
+      <p>We confirm the total cost in writing, including any separate appointments, before you decide. <a href="${intensiveRoute}">Compare day rates and example programme totals</a>, including a <a href="${intensiveRoute}#five-day">five-day intensive for a veteran</a>.</p>
     </div>
   </div>
 </section>
