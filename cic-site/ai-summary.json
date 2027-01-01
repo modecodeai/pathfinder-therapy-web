@@ -3,6 +3,13 @@
   "url": "https://pathfindertherapy.org.uk/",
   "type": "Community Interest Company",
   "companyNumber": "17248842",
+  "emdrIntensiveResource": {
+    "name": "A five-day EMDR intensive for a veteran",
+    "description": "Free three-page PDF with a fictional example, weekday timetables, weekend rest, illustrative fees and follow-up. Trained practitioners can use it to discuss individual planning in supervision.",
+    "pdf": "https://pathfindertherapy.org.uk/downloads/five-day-veteran-emdr-intensive-programme.pdf",
+    "ukPlanningNotes": "https://pathfindertherapy.org.uk/emdr-intensives#practitioners",
+    "practitionerGuide": "https://www.pathfindertherapy.com/emdr-intensives/practitioner-guide/"
+  },
   "practitionerSoftware": {
     "name": "Pathfinder EMDR Studio",
     "url": "https://studio.pathfindertherapy.org.uk/emdr-software",
@@ -42,7 +49,7 @@
     "men's mental health support",
     "community therapy",
     "online trauma therapy and EMDR for veterans, subject to assessment",
-    "EMDR intensive therapy for UK veterans is launching soon. Enquiries only. Bookings and referrals for intensives are not yet open. Other adults can also enquire. The programme spans at least seven calendar days and may take longer. The plan can cover several linked memories, current triggers and future situations. Subject to assessment, the £800 example includes one £80 preparation appointment, two consecutive £320 online therapy days and one £80 follow-up one to two weeks later. Each treatment day includes four clinical hours at £80 each. Breaks, the hour for lunch and rest days are free. With the same preparation and follow-up, three therapy days give an example total of £1,120 and one gives £480. For an existing client assessed as suitable for several days online, the five-day example covers several targets and possible feeder memories. Two therapy days, two rest days and three more therapy days provide 20 clinical hours (£1,600). The illustrative timetable runs from 10:00 to 15:30 UK time on Monday, Tuesday, Friday, Saturday and Sunday. It includes two 15-minute breaks and an hour for lunch each day. Times are flexible and bookings are closed. With £80 preparation and £80 follow-up the illustrative total is £1,760. Any assessment fees or funding are agreed separately. The initial clinical assessment is free for charity-funded referrals. We confirm the total in writing before booking.",
+    "EMDR intensive therapy for UK veterans is launching soon. Enquiries only. Bookings and referrals for intensives are not yet open. Other adults can also enquire. The programme spans at least seven calendar days and may take longer. The plan can cover several linked memories, current triggers and future situations. Subject to assessment, the £800 example includes one £80 preparation appointment, two consecutive £320 online therapy days and one £80 follow-up one to two weeks later. Each treatment day includes four clinical hours at £80 each. Breaks, the hour for lunch and rest days are free. With the same preparation and follow-up, three therapy days give an example total of £1,120 and one gives £480. For an existing client assessed as suitable for several days online, the five-day example covers several targets and possible feeder memories. Two therapy days, two rest days and three more therapy days provide 20 clinical hours (£1,600). The illustrative timetable runs from 10:00 to 15:30 UK time on Thursday and Friday, then Monday, Tuesday and Wednesday. Saturday and Sunday are rest days with no appointments or scheduled calls. It includes two 15-minute breaks and an hour for lunch each day. Times are flexible and bookings are closed. With £80 preparation and £80 follow-up the illustrative total is £1,760. Any assessment fees or funding are agreed separately. The initial clinical assessment is free for charity-funded referrals. We confirm the total in writing before booking.",
     "charity referrals and matched funding, subject to agreement and availability",
     "wellbeing resources"
   ],
