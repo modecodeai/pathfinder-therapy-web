@@ -1,4 +1,4 @@
-import { guideRoute, guideUrl, download, downloadStyles, programmePdf, programmeResource, emdrUk, nice } from './site-emdr-practitioner.mjs';
+import { guideRoute, guideUrl, download, downloadStyles, programmePdf, programmeResource, worksheetPdf, worksheetResource, emdrUk, nice } from './site-emdr-practitioner.mjs';
 
 const origin = 'https://www.pathfindertherapy.com';
 export const intensiveRoute = '/emdr-intensives/';
@@ -277,7 +277,7 @@ export function buildIntensivePage(shell, buildInterior) {
   const page = {
     '@context': 'https://schema.org', '@type': 'WebPage', '@id': intensiveUrl + '#page',
     name: title, url: intensiveUrl, inLanguage: 'en-GB', description, mainEntity: { '@id': service['@id'] },
-    citation: [nice, emdrUk], relatedLink: [guideUrl, origin + programmePdf],
+    citation: [nice, emdrUk], relatedLink: [guideUrl, programmeResource.url, worksheetResource.url],
     hasPart: [
       ['weekly', 'Weekly EMDR or an intensive?'], ['trauma', 'PTSD and complex trauma'],
       ['fees', 'Day rates and worked examples'], ['time-away', 'Time to set aside for treatment and follow-up'],
@@ -356,8 +356,8 @@ export function buildIntensivePage(shell, buildInterior) {
       <h2 id="five-day-title">What could a five-day EMDR intensive for a veteran look like?</h2>
       <p class="fiveLead">In our café example, the veteran remembers a crash during a convoy and, separately, an alarm on base. Both bring up the same feeling of having to be on guard. The goal is to stay at the table and hear their daughter’s news.</p>
       <p class="fiveLead">Here’s one possible week after assessment and a separate preparation appointment. We work on weekdays only. The five treatment days fall into two blocks with the weekend free for rest. We agree dates together. <a href="#timetable">See the daily timetable</a> or <a href="#five-price">check the five-day cost</a>.</p>
-      <div class="pfDownloadRow">${download}<small>3 pages · About 400 KB · No sign-up</small></div>
-      <p>Planning an intensive with a client? <a href="${guideRoute}">Use our practitioner guide and planning questions</a>.</p>
+      <div class="pfDownloadRow">${download}<small>3 pages · Timetable and example fees · No sign-up</small></div>
+      <p>Trained EMDR practitioners can <a href="${guideRoute}">read the planning guide</a> or <a href="${worksheetPdf}" download type="application/pdf">download the blank practitioner worksheet (PDF)</a>. The worksheet is one fillable or printable A4 page with no prices or sign-up. Leave out identifying details.</p>
       <div class="fiveWeek">
         <div><b>Thu–Fri</b><span>2 treatment days</span></div>
         <div class="fiveRest"><b>Sat–Sun</b><span>2 rest days</span></div>
@@ -428,7 +428,7 @@ export function buildIntensivePage(shell, buildInterior) {
   </article>`;
   return buildInterior(shell, {
     title, description, canonical: intensiveUrl, mainInner,
-    schema: styles + [service, page, { '@context': 'https://schema.org', ...programmeResource }]
-      .map(item => '<script type="application/ld+json">' + JSON.stringify(item) + '</script>').join('')
+    schema: styles + [service, page, programmeResource, worksheetResource]
+      .map(item => '<script type="application/ld+json">' + JSON.stringify({ '@context': 'https://schema.org', ...item }) + '</script>').join('')
   }).replace(/<link\b(?=[^>]*rel="preload")(?=[^>]*as="image")[^>]*>/g, '');
 }

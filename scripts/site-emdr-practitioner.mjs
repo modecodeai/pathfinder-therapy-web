@@ -2,7 +2,10 @@ const origin = 'https://www.pathfindertherapy.com';
 export const guideRoute = '/emdr-intensives/practitioner-guide/';
 export const guideUrl = origin + guideRoute;
 export const programmePdf = '/downloads/five-day-veteran-emdr-intensive-programme.pdf';
-export const download = `<a class="pfProgrammeDownload" href="${programmePdf}" download type="application/pdf"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Download the five-day programme (PDF)</a>`;
+export const worksheetPdf = '/downloads/veteran-emdr-intensive-practitioner-worksheet.pdf';
+const pdfButton = (path, label) => `<a class="pfProgrammeDownload" href="${path}" download type="application/pdf"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>${label} (PDF)</a>`;
+export const download = pdfButton(programmePdf, 'Download the five-day programme');
+const worksheetDownload = pdfButton(worksheetPdf, 'Download the practitioner worksheet');
 const programmeName = 'Five-day veteran EMDR intensive programme';
 const provider = { '@type': 'Organization', name: 'Pathfinder Therapy', url: origin + '/' };
 const emdria = 'https://www.emdria.org/blog/the-eight-phases-of-emdr-therapy/';
@@ -13,6 +16,13 @@ export const programmeResource = {
   url: origin + programmePdf, inLanguage: 'en-GB', isAccessibleForFree: true, publisher: provider,
   description: 'A fictional veteran case, five weekday treatment days in two blocks, daily timetables for Lisbon and online, preparation, follow-up and example fees.',
   encoding: { '@type': 'MediaObject', encodingFormat: 'application/pdf', contentUrl: origin + programmePdf }
+};
+export const worksheetResource = {
+  '@type': 'DigitalDocument', '@id': origin + worksheetPdf + '#worksheet', name: 'Veteran EMDR intensive practitioner worksheet',
+  url: origin + worksheetPdf, inLanguage: 'en-GB', isAccessibleForFree: true, publisher: provider,
+  audience: { '@type': 'Audience', audienceType: 'Trained EMDR practitioners' },
+  description: 'One fillable or printable A4 page for goals, linked targets and feeder memories, five weekday morning and afternoon plans, weekend support, Monday review and follow-up. No prices or sign-up.',
+  encoding: { '@type': 'MediaObject', encodingFormat: 'application/pdf', contentUrl: origin + worksheetPdf }
 };
 
 export const downloadStyles = `
@@ -64,7 +74,7 @@ ${downloadStyles}
 
 export function buildPractitionerGuide(shell, buildInterior) {
   const title = 'EMDR Intensive Planning Guide for Practitioners | Pathfinder';
-  const description = 'Plan a five-day EMDR intensive for a veteran. Download the example PDF, compare clinical and diary hours, and use questions for the break and follow-up.';
+  const description = 'Plan a five-day EMDR intensive for a veteran. Download a fillable practitioner worksheet or see an example programme with timings and fees.';
   const name = 'Planning an EMDR intensive for a veteran';
   const data = { '@context': 'https://schema.org', '@graph': [
     { '@type': 'LearningResource', '@id': guideUrl + '#guide', url: guideUrl, name, description,
@@ -72,8 +82,8 @@ export function buildPractitionerGuide(shell, buildInterior) {
       audience: { '@type': 'Audience', audienceType: 'EMDR-trained practitioners' },
       learningResourceType: 'Practitioner planning guide', datePublished: '2027-01-01',
       teaches: 'Comparing clinical time with time reserved, planning a weekend break and reviewing an everyday goal after an intensive.',
-      hasPart: { '@id': programmeResource['@id'] }, citation: [emdria, nice, emdrUk] },
-    programmeResource,
+      hasPart: [programmeResource, worksheetResource].map(resource => ({ '@id': resource['@id'] })), citation: [emdria, nice, emdrUk] },
+    programmeResource, worksheetResource,
     { '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: origin + '/' },
       { '@type': 'ListItem', position: 2, name: 'EMDR intensive therapy', item: origin + '/emdr-intensives/' },
@@ -86,8 +96,8 @@ export function buildPractitionerGuide(shell, buildInterior) {
         <p class="pgLabel">Pathfinder Therapy · Practitioner guide</p>
         <h1>${name}</h1>
         <p class="pgLead">This five-day EMDR intensive example starts with a veteran who wants to enjoy breakfast with their daughter again. If you’re trained in EMDR, you can adapt the timetable and planning questions to your own practice.</p>
-        <div class="pfDownloadRow">${download}<small>3 pages · About 400 KB · No sign-up</small></div>
-        <p><a href="#planning-prompts">Use the planning questions</a> &nbsp;·&nbsp; <a href="/emdr-intensives/#timetable">Read the timetable online</a> &nbsp;·&nbsp; <a href="#block-review">Review the weekend break</a></p>
+        <div class="pfDownloadRow">${download}<small>3 pages · Timetable and example fees · No sign-up</small></div>
+        <p><a href="#planning-prompts">Get the worksheet and planning questions</a> &nbsp;·&nbsp; <a href="/emdr-intensives/#timetable">Read the timetable online</a> &nbsp;·&nbsp; <a href="#block-review">Review the weekend break</a></p>
       </div>
       <aside class="pgWeek" aria-labelledby="pg-week">
         <h2 id="pg-week">Five treatment days in two blocks</h2>
@@ -114,7 +124,9 @@ export function buildPractitionerGuide(shell, buildInterior) {
     </div></section>
     <section class="pgWrap" id="planning-prompts" aria-labelledby="pg-plan">
       <p class="pgLabel">Reusable planning questions</p><h2 id="pg-plan">What would you change for your client?</h2>
-      <p>You can copy these prompts into your own planning or supervision notes. Agree the pace with the client and keep any identifying details in your usual secure clinical record.</p>
+      <p>Use the worksheet to map the client’s goals, linked targets and feeder memories. Sketch each morning and afternoon across five weekdays, then agree weekend support, the Monday review and follow-up.</p>
+      <div class="pfDownloadRow">${worksheetDownload}<small>1 A4 page · Fillable or printable · No prices or sign-up</small></div>
+      <p>For trained EMDR practitioners. Leave identifying details off the worksheet and keep them in your secure clinical record. You can also use these questions in supervision.</p>
       <ol class="pgList">
         <li><strong>1. Suitability and consent</strong>Why consider an intensive now? What would make weekly sessions, further preparation or a different approach more appropriate?</li>
         <li><strong>2. Goals and targets</strong>Which everyday activity matters to the client? What past events and present triggers may be linked? Which target would they choose first?</li>

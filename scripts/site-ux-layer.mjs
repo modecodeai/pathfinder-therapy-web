@@ -1,3 +1,5 @@
+import { worksheetResource } from "./site-emdr-practitioner.mjs";
+
 export const CONSULTATION_PATH = "https://booking.pathfindertherapy.com/book";
 export const ENQUIRY_PATH = "/start/#enquiry";
 /** Primary CTA — native Pathfinder booking. */
@@ -173,6 +175,7 @@ export function buildLlmsTxt() {
 - The [five-day veteran example](https://www.pathfindertherapy.com/emdr-intensives/#five-day) illustrates Pathfinder’s own format. Treatment on Thursday and Friday, no appointments or scheduled calls at the weekend, then Monday to Wednesday. The [sample timetable](https://www.pathfindertherapy.com/emdr-intensives/#timetable) shows both daily breaks and lunch. The five-day online illustration is for an existing client when suitable. [Example totals](https://www.pathfindertherapy.com/emdr-intensives/#five-price) with preparation and review are €3,040 in Lisbon, €2,470 online in Portugal or £1,760 online in the UK, before any separate assessment.
 - [Time to set aside for two, three or five days](https://www.pathfindertherapy.com/emdr-intensives/#time-away) includes breaks, lunch, preparation and review. The UK five-day example reserves 29 hours 30 minutes, including 20 treatment hours and two separate one-hour appointments.
 - [EMDR intensive planning guide for practitioners](https://www.pathfindertherapy.com/emdr-intensives/practitioner-guide/) and [five-day veteran EMDR programme PDF](https://www.pathfindertherapy.com/downloads/five-day-veteran-emdr-intensive-programme.pdf). A fictional case with a [worked example of planning and reviewing the weekend break](https://www.pathfindertherapy.com/emdr-intensives/practitioner-guide/#block-review).
+- [Veteran EMDR intensive worksheet for trained EMDR practitioners (PDF)](${worksheetResource.url}). ${worksheetResource.description} Leave out identifying details.
 - [Online therapy](https://www.pathfindertherapy.com/therapy/online/)
 - [Online EMDR for UK clients](https://www.pathfindertherapy.com/online-emdr-therapy-uk/)
 
@@ -265,6 +268,8 @@ export function buildAiSummaryJson() {
         example_two_day_totals: { lisbon: "€1,330", online_portugal: "€1,102", online_uk: "£800", includes: "Two full treatment days plus one preparation appointment and one follow-up. Any separate assessment is extra. Total agreed before booking." },
         practitioner_guide: "https://www.pathfindertherapy.com/emdr-intensives/practitioner-guide/",
         programme_pdf: "https://www.pathfindertherapy.com/downloads/five-day-veteran-emdr-intensive-programme.pdf",
+        practitioner_worksheet_pdf: worksheetResource.url,
+        practitioner_worksheet: worksheetResource.description,
         planning_example: "https://www.pathfindertherapy.com/emdr-intensives/practitioner-guide/#block-review",
         time_to_reserve: { source: "https://www.pathfindertherapy.com/emdr-intensives/#time-away", five_day_example: { lisbon: "34h 10m", online_portugal: "29h 10m", online_uk: "29h 30m" }, includes: "Treatment days, lunch, breaks, separate preparation and follow-up. Allow extra time for any separate assessment, travel and rest." },
         example_timetable: { days: "Thursday and Friday, weekend rest with no appointments or scheduled calls, then Monday to Wednesday", lisbon: "09:30–16:00", online: "10:00–15:30", lunch: "12:15–13:15", breaks: "Two 15-minute breaks each day. Illustrative local times only, agreed individually.", source: "https://www.pathfindertherapy.com/emdr-intensives/#timetable" },

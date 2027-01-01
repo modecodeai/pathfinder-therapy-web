@@ -60,7 +60,7 @@ import { applyLisbonBrand } from "./site-lisbon-brand.mjs";
 import { applyLisbonRefinement } from "./site-lisbon-refinement.mjs";
 import { applyLisbonImagery } from "./site-lisbon-imagery.mjs";
 import { applyAlcobacaPractice, ALCOBACA_ROUTE } from "./site-alcobaca.mjs";
-import { buildPractitionerGuide, guideRoute, guideUrl, programmePdf } from "./site-emdr-practitioner.mjs";
+import { buildPractitionerGuide, guideRoute, guideUrl, programmePdf, worksheetPdf } from "./site-emdr-practitioner.mjs";
 import { buildIntensivePage, intensiveRoute, intensiveUrl, intensiveFeeRows } from "./site-emdr-intensives.mjs";
 import { buildJournalPage } from "./site-journal.mjs";
 
@@ -1258,6 +1258,7 @@ async function main() {
   const staticAssets = [
     ["public/_headers", "_headers"],
     ["public" + programmePdf, programmePdf.slice(1)],
+    ["public" + worksheetPdf, worksheetPdf.slice(1)],
     ["public/assets/images/about-brent-pathfinder-logo.webp", "assets/images/about-brent-pathfinder-logo.webp"],
     ["public/assets/images/pathfinder-path-icon.png", "assets/images/pathfinder-path-icon.png"],
     ["public/assets/images/pathfinder-path-icon-hq.png", "assets/images/pathfinder-path-icon-hq.png"],
