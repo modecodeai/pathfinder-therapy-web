@@ -1,0 +1,125 @@
+name: Publish CIC veteran EMDR pre-launch pages
+on:
+  push:
+    branches: [codex/cic-emdr-intensives-publish-20270101]
+    paths: [".github/workflows/cic-emdr-intensives-20270101.yml"]
+permissions:
+  contents: read
+  deployments: write
+concurrency:
+  group: pathfinder-cic-production-recruitment
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'modecodeai/pathfinder-therapy-web' && github.ref == 'refs/heads/codex/cic-emdr-intensives-publish-20270101' && github.event.deleted == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      BASE_SHA: adfa4375af9742f1b46494ee672640ef916e01ac
+      BASE_DEPLOYMENT: d73e020e-b3c8-4e41-9208-74a8ed8e8750
+      RELEASE_SHA: 8172a2909b1e8d784b97443e125939db626da314
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 8172a2909b1e8d784b97443e125939db626da314
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify candidate and rebuild the validated artifact
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "${RELEASE_SHA}"
+          test "$(git rev-parse HEAD^)" = "${BASE_SHA}"
+          test "$(git rev-parse HEAD^{tree})" = 219a12f7e347c0f57d5064061930fb492643c73f
+          git diff --exit-code "$BASE_SHA" "$RELEASE_SHA" -- cic-site/functions cic-site/_headers scripts/ .github/ package.json pnpm-lock.yaml
+          while IFS= read -r path; do
+            case "$path" in
+              cic-site/assets/emdr-intensives.css|cic-site/styles.css|cic-site/ai-summary.json|cic-site/llms.txt|cic-site/sitemap.xml|cic-site/charity-referrals.html|cic-site/emdr-intensives.html|cic-site/get-support.html|cic-site/index.html|cic-site/online-emdr-for-veterans.html|cic-site/services.html|cic-site/veterans.html) ;;
+              *) echo "Unexpected change in $path"; exit 1 ;;
+            esac
+          done < <(git diff --name-only "$BASE_SHA" "$RELEASE_SHA")
+          pnpm install --frozen-lockfile
+          PATHFINDER_BUILD_SHA="$RELEASE_SHA" pnpm run build:cic
+          python3 tests/validate-cic.py cic-out
+          for marker in 'Launching soon' '£320' '£480' '£800' '£1,120' 'feeder memories' 'two or three consecutive treatment days' 'seven calendar days' 'Bookings and referrals for intensives are not yet open.'; do
+            grep -Fq "$marker" cic-out/emdr-intensives.html
+          done
+          grep -Fq '<loc>https://pathfindertherapy.org.uk/emdr-intensives</loc>' cic-out/sitemap.xml
+          pnpm run verify:cic-login
+          diff -r cic-site/functions cic-out/functions
+          grep -Fxq "  X-Pathfinder-Build: $RELEASE_SHA" cic-out/_headers
+          ! grep -Eiq 'X-Robots-Tag:.*noindex' cic-out/_headers
+          test "$(find cic-out/functions -type f | wc -l)" -eq 3
+          test "$(find cic-out -type f | wc -l)" -eq 147
+          test -z "$(find cic-out -type l -print -quit)"
+          while IFS= read -r -d '' page; do
+            grep -Fq 'Brent Kelly — <a href="https://www.emdria.org/">Member of EMDRIA</a>' "$page"
+            grep -Fq 'https://my.pathfindertherapy.org.uk/my/login' "$page"
+          done < <(find cic-out -type f -name '*.html' -print0)
+          grep -Fq 'https://studio.pathfindertherapy.org.uk/self-refer' cic-out/online-emdr-for-veterans.html
+          grep -Fq 'https://studio.pathfindertherapy.org.uk/partner-request' cic-out/charity-referrals.html
+          grep -Fq 'form-action '\''none'\''' cic-out/_headers
+          release="$(mktemp -d "$RUNNER_TEMP/cic-public.XXXXXXXX")"
+          cp -R cic-out/. "$release/"
+          for forbidden in wrangler.toml wrangler.jsonc wrangler.json _worker.js .env .dev.vars .git node_modules; do
+            test ! -e "$release/$forbidden"
+          done
+          echo "CIC_RELEASE=$release" >> "$GITHUB_ENV"
+          npm install --prefix "$RUNNER_TEMP/cic-cli" --no-fund --no-audit --no-save wrangler@4.123.0
+      - name: Guard unchanged production, publish verified artifact and verify
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_SEND_METRICS: "false"
+        run: |
+          set -euo pipefail
+          test -n "$CLOUDFLARE_ACCOUNT_ID"
+          test -n "$CLOUDFLARE_API_TOKEN"
+          project='pathfinder-therapy-cic-v10'
+          api="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/$project"
+          check_release() {
+            curl -fsS --retry 2 --max-time 25 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$api" |
+              jq -e --arg project "$project" --arg id "$1" --arg sha "$2" '
+                .success == true and (.result |
+                  .name == $project and .production_branch == "main" and
+                  (.domains | sort) == (["pathfindertherapy.org.uk", "www.pathfindertherapy.org.uk", ($project + ".pages.dev")] | sort) and
+                  (.deployment_configs.production.env_vars | keys | sort) == ["CONTACT_TO_EMAIL", "TRAINING_TURNSTILE_SECRET_KEY"] and
+                  (.deployment_configs.production.services | keys) == ["PATHFINDER_TRAINING_MAILER"] and
+                  (.deployment_configs.production.services.PATHFINDER_TRAINING_MAILER |
+                    .service == "pathfinder-training-enquiry-mailer" and .environment == "production") and
+                  .deployment_configs.production.compatibility_date == "2024-09-23" and
+                  .deployment_configs.production.fail_open == true and
+                  (.canonical_deployment |
+                    .id == $id and .environment == "production" and
+                    .uses_functions == true and
+                    .deployment_trigger.metadata.commit_hash == $sha and
+                    .latest_stage.name == "deploy" and .latest_stage.status == "success" and
+                    (.aliases | index("https://pathfindertherapy.org.uk") != null and index("https://www.pathfindertherapy.org.uk") != null)
+                  )
+                )' > /dev/null
+          }
+          cd "$CIC_RELEASE"
+          export WRANGLER_OUTPUT_FILE_PATH="$RUNNER_TEMP/cic-pages.jsonl"
+          check_release "$BASE_DEPLOYMENT" "$BASE_SHA" || {
+            echo "CIC production changed or could not be confirmed. No upload attempted."
+            exit 1
+          }
+          "$RUNNER_TEMP/cic-cli/node_modules/.bin/wrangler" pages deploy . \
+            --project-name="$project" --branch=main --commit-hash="$RELEASE_SHA" \
+            --commit-message="Publish CIC veteran EMDR pre-launch $RELEASE_SHA"
+          id="$(jq -er 'select(.type == "pages-deploy") | .deployment_id' "$WRANGLER_OUTPUT_FILE_PATH")"
+          [[ "$id" =~ ^[a-f0-9-]{36}$ && "$id" != "$BASE_DEPLOYMENT" ]]
+          for attempt in {1..12}; do
+            if check_release "$id" "$RELEASE_SHA"; then
+              echo "Confirmed CIC production deployment $id at $RELEASE_SHA on apex and www."
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "Upload completed but expected canonical deployment unconfirmed. Inspect before retrying."
+          exit 1
