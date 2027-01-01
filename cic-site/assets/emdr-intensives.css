@@ -18,6 +18,33 @@
 .intensives main :is(h2,h3){margin:0}
 .intensives main h2{font-size:clamp(1.7rem,2.7vw,2.5rem);text-wrap:balance}
 .intensives main h3{font-size:clamp(1.16rem,1.55vw,1.35rem);font-weight:600}
+.intensive-answers{padding-block:clamp(2rem,3.6vw,3.5rem)}
+.intensive-answers ul{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:1.1rem clamp(1.5rem,3.5vw,3.5rem);
+  list-style:none;
+  margin:1.25rem 0 0;
+  padding:0
+}
+.intensive-answers li{border-top:1px solid #31506d;line-height:1.55;color:var(--copy);padding-top:.45rem}
+.intensive-answers a{
+  display:flex;
+  align-items:center;
+  min-height:44px;
+  padding-block:.4rem;
+  color:var(--accent);
+  line-height:1.4;
+  font-size:1.05rem;
+  font-weight:600;
+  text-underline-offset:.22em
+}
+.intensives main :is(#compare,#ptsd){border-top:1px solid var(--stroke)}
+.intensives main .intensive-plan p+h3{margin-top:1.7rem}
+.intensive-questions{margin:1rem 0 0;padding-left:1.3rem;color:var(--copy);line-height:1.6;font-size:1.04rem}
+.intensive-questions li{padding-left:.3rem}
+.intensive-questions li+li{margin-top:.85rem}
+.intensive-questions li::marker{font-weight:650;color:var(--accent)}
 .intensives main :is(.intensive-plan,.intensive-fees,.intensive-contact){
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
@@ -79,15 +106,17 @@
 .intensive-week .intensive-rest{padding-bottom:1rem;border-bottom:1px solid #31506d}
 .intensive-week p strong{display:block}
 @media(max-width:850px){
+  .intensive-answers ul{grid-template-columns:repeat(2,minmax(0,1fr))}
   .intensive-week{margin-top:1rem}
   .intensives main :is(.intensive-plan,.intensive-fees,.intensive-contact){grid-template-columns:minmax(0,1fr)}
   .intensive-actions{justify-self:start}
 }
 @media(max-width:520px){
+  .intensive-answers ul{grid-template-columns:1fr;gap:.75rem}
   .intensive-actions{width:100%}
   .intensive-week summary span{display:block}
   .intensive-week summary{list-style-position:outside;margin-left:1rem}
   .intensive-steps div,.intensive-day dl div,.intensive-week dl div{grid-template-columns:1fr;gap:.2rem}
   .intensive-week dl div.intensive-break{grid-template-columns:6.7rem minmax(0,1fr);gap:.9rem}
-  .intensives .page-hero h1{font-size:clamp(1.95rem,9.7vw,3.1rem)}
+  .intensives .page-hero h1{font-size:clamp(1.9rem,8.7vw,3rem);text-wrap:balance}
 }
