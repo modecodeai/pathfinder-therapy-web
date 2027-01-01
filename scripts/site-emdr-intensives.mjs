@@ -294,7 +294,7 @@ export function buildIntensivePage(shell, buildInterior) {
     <header class="dayHero"><div class="dayWrap">
       <p class="dayLabel">Launching soon · Lisbon and online</p>
       <h1>EMDR intensive therapy</h1>
-      <p class="dayLead">In an EMDR intensive, you meet your therapist for several hours a day, usually for two or three days at a time. We’re planning five clinical hours a day in Lisbon or four online in the UK and Portugal, with breaks and an hour for lunch.</p>
+      <p class="dayLead">An EMDR intensive is a block of therapy planned around a change you want to make in everyday life. You and your therapist agree where to start, how to pace the work and what support you’ll need afterwards.</p>
       <nav class="dayActions" aria-label="EMDR intensive overview"><a class="dayEnquire" href="#weekly">Compare with weekly EMDR <span aria-hidden="true">↓</span></a><a href="#five-day">Five-day veteran example</a><a href="#fees">See planned fees <span aria-hidden="true">↓</span></a></nav>
       <p class="dayNote">You can ask questions now. Intensive bookings haven’t opened yet.<br><a href="${programmePdf}" download type="application/pdf">Download the five-day veteran programme (PDF)</a><br><a href="${guideRoute}">Guide for EMDR practitioners</a></p>
     </div></header>
@@ -308,8 +308,8 @@ export function buildIntensivePage(shell, buildInterior) {
       </nav></div>
       <div class="dayAgenda">
         <h3>Weekly appointments</h3><p>Our <a href="/therapy/emdr/">standard EMDR sessions</a> last 50 minutes in Portugal or 60 minutes online in the UK. A week between sessions gives you time to notice changes in everyday life and talk them through next time.</p>
-        <h3>Consecutive treatment days</h3><p>You can pick up the work the next morning. We plan time for breaks, quieter evenings and a later review. Allow at least seven calendar days for the whole programme, including preparation, rest and follow-up.</p>
-        <p>We assess suitability together. You can pause or stop at any point. A longer appointment carries no promise of a quicker result.</p>
+        <h3>Consecutive treatment days</h3><p>We usually plan two or three days at a time. Each day includes five clinical hours in Lisbon or four online in the UK and Portugal, plus breaks and an hour for lunch. Allow at least seven calendar days for preparation, treatment, rest and follow-up.</p>
+        <p>We assess suitability together. You can pause or stop at any point. Working on consecutive days does not guarantee faster progress.</p>
       </div>
     </div></section>
     <section class="dayWrap dayPair" aria-labelledby="trauma">
@@ -347,7 +347,7 @@ export function buildIntensivePage(shell, buildInterior) {
       <p>In Lisbon, two days give us ten clinical hours and three days give us fifteen. These hours include preparation, check-ins and time to settle before finishing each day. We review the pace every morning.</p>
       <p>We plan around what you want to change, how you feel between sessions and the support available afterwards. There’s no fixed number of memories to get through.</p></div>
       <div class="dayAgenda">
-        <h3>Three consecutive days</h3><p>Day 1 gives us more time for your history, preparation and the order of the memories we’ll work on. On day 2 we work through agreed targets in shorter periods with breaks. On day 3 we revisit what remains, practise how you’d like to respond in future and plan aftercare.</p>
+        <h3>Three consecutive days</h3><p>Day 1 gives us more time for your history, preparation and the order of the memories we’ll work on. On day 2 we check how you feel and decide together whether to work on the agreed memories or spend more time preparing. On day 3 we revisit what remains, practise how you’d like to respond in future and plan aftercare.</p>
         <h3>Longer programmes</h3><p>If more time is appropriate, we can discuss five or six treatment days split into blocks of two or three. See how this could work in a <a href="#five-day">five-day EMDR intensive for a veteran</a>. We allow time to rest and review before deciding whether to continue. A shorter, single day may be enough for a narrower piece of work.</p>
       </div>
     </div></section>
@@ -355,7 +355,7 @@ export function buildIntensivePage(shell, buildInterior) {
       <p class="dayLabel">Fictional example · Lisbon and online · Launching soon</p>
       <h2 id="five-day-title">What could a five-day EMDR intensive for a veteran look like?</h2>
       <p class="fiveLead">In our café example, the veteran remembers a crash during a convoy and, separately, an alarm on base. Both bring up the same feeling of having to be on guard. The goal is to stay at the table and hear their daughter’s news.</p>
-      <p class="fiveLead">Here’s one possible week after assessment and a separate preparation appointment. We work on weekdays only. The five treatment days fall into two blocks with the weekend free for rest. We agree dates together. <a href="#timetable">See the daily timetable</a> or <a href="#five-price">check the five-day cost</a>.</p>
+      <p class="fiveLead">The five treatment days run from Thursday to Wednesday, with the weekend free for rest. Assessment and preparation happen beforehand. We meet again one to two weeks later to review what has changed in daily life. <a href="#timetable">See the daily timetable</a> or <a href="#five-price">check the five-day cost</a>.</p>
       <div class="pfDownloadRow">${download}<small>3 pages · Timetable and example fees · No sign-up</small></div>
       <p>Trained EMDR practitioners can <a href="${guideRoute}">read the planning guide</a> or <a href="${worksheetPdf}" download type="application/pdf">download the blank practitioner worksheet (PDF)</a>. The worksheet is one fillable or printable A4 page with no prices or sign-up. Leave out identifying details.</p>
       <div class="fiveWeek">
@@ -380,7 +380,7 @@ export function buildIntensivePage(shell, buildInterior) {
               <tbody>${fiveRows}</tbody>
             </table>
             <p class="dayNote">The online figures illustrate four clinical hours a day for an existing client, only if this pace is suitable. That gives 20 hours across five days. Both formats include two additional appointments in the total.</p>
-            <p class="dayNote">Breaks, an hour for lunch and rest days are free. We confirm the full cost, including any separate assessment, before booking. <a href="https://pathfindertherapy.org.uk/emdr-intensives#five-day">UK veterans can also explore the CIC example</a>. Funding needs separate agreement.</p>
+            <p class="dayNote">Breaks, an hour for lunch and rest days are free. We confirm the full cost, including any separate assessment, before booking. <a href="https://pathfindertherapy.org.uk/emdr-intensives#five-day">UK veterans can also explore the CIC example</a>. The CIC offers a free initial clinical assessment for charity-funded referrals. Funding needs separate agreement.</p>
         </div>
       </div>
     </div></section>

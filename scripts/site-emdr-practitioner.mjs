@@ -8,6 +8,8 @@ export const download = pdfButton(programmePdf, 'Download the five-day programme
 const worksheetDownload = pdfButton(worksheetPdf, 'Download the practitioner worksheet');
 const programmeName = 'Five-day veteran EMDR intensive programme';
 const provider = { '@type': 'Organization', name: 'Pathfinder Therapy', url: origin + '/' };
+const intensivePerspective = 'https://www.emdria.org/blog/looking-beyond-session-length-understanding-emdr-intensives/';
+const veteranComparison = 'https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2018.01458/full';
 const emdria = 'https://www.emdria.org/blog/the-eight-phases-of-emdr-therapy/';
 export const nice = 'https://www.nice.org.uk/guidance/ng116/chapter/Recommendations';
 export const emdrUk = 'https://emdrassociation.org.uk/discover-emdr/the-basics/';
@@ -82,7 +84,7 @@ export function buildPractitionerGuide(shell, buildInterior) {
       audience: { '@type': 'Audience', audienceType: 'EMDR-trained practitioners' },
       learningResourceType: 'Practitioner planning guide', datePublished: '2027-01-01',
       teaches: 'Comparing clinical time with time reserved, planning a weekend break and reviewing an everyday goal after an intensive.',
-      hasPart: [programmeResource, worksheetResource].map(resource => ({ '@id': resource['@id'] })), citation: [emdria, nice, emdrUk] },
+      hasPart: [programmeResource, worksheetResource].map(resource => ({ '@id': resource['@id'] })), citation: [emdria, nice, emdrUk, intensivePerspective, veteranComparison] },
     programmeResource, worksheetResource,
     { '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: origin + '/' },
@@ -114,12 +116,12 @@ export function buildPractitionerGuide(shell, buildInterior) {
     <section class="pgTint"><div class="pgWrap pgGrid">
       <div><p class="pgLabel">The clinical decisions</p><h2>One everyday goal can involve several memories</h2>
         <p>A tray falls in a café. The veteran watches the door and loses the thread of the conversation. A convoy crash and an alarm on base come to mind. A useful first question is “What would you like to be able to do when the café gets noisy?”</p>
-        <p>Use the answer to agree a goal you can revisit. In this example, it’s staying at the table and hearing their daughter’s news.</p>
+        <p>Before choosing targets, ask how the veteran will recognise a change. Right now, they lose track of the conversation. Next time, they want to stay at the table and hear their daughter’s news. That gives you both something concrete to review.</p>
       </div>
       <ol class="pgSteps">
         <li><h3>Thursday and Friday</h3><p>Map the present trigger, past experiences and preferred future response. If an earlier memory of listening for trouble at home surfaces, explore whether it feels connected. This possible feeder memory can wait. Agree priorities with the client and leave time for closure.</p></li>
         <li><h3>Before the weekend</h3><p>Write down what helps the client settle, who is available while the practice is closed and how to access local urgent support. If the plan depends on weekend contact that you cannot provide, reconsider the dates or format.</p></li>
-        <li><h3>Monday to Wednesday</h3><p>Review sleep, current safety, distress and the ability to stay present before deciding what to resume. A change of pace, more preparation or a pause are all options. Revisit the café trigger and the next breakfast when appropriate.</p></li>
+        <li><h3>Monday to Wednesday</h3><p>Review sleep, current safety, distress and the ability to stay present before deciding what to resume. A change of pace, more preparation or a pause are all options. If the veteran feels ready, invite them to imagine the tray falling at their next breakfast. What would help them turn back to the conversation?</p></li>
       </ol>
     </div></section>
     <section class="pgWrap" id="planning-prompts" aria-labelledby="pg-plan">
@@ -129,11 +131,11 @@ export function buildPractitionerGuide(shell, buildInterior) {
       <p>For trained EMDR practitioners. Leave identifying details off the worksheet and keep them in your secure clinical record. You can also use these questions in supervision.</p>
       <ol class="pgList">
         <li><strong>1. Suitability and consent</strong>Why consider an intensive now? What would make weekly sessions, further preparation or a different approach more appropriate?</li>
-        <li><strong>2. Goals and targets</strong>Which everyday activity matters to the client? What past events and present triggers may be linked? Which target would they choose first?</li>
+        <li><strong>2. Goals and targets</strong>Which everyday activity matters to the client? Which past events and present triggers might be linked? How would the client like to respond next time? Agree which target comes first and what can wait.</li>
         <li><strong>3. Time and fees</strong>How much clinical time is realistic each day? Have you allowed for check-ins, breaks, closure, separate appointments and an agreed total fee?</li>
         <li><strong>4. Changing course</strong>What signals mean slow down or stop? If another memory emerges, how will you decide together whether to follow it, stay with the current target or defer it?</li>
         <li><strong>5. Between blocks</strong>What remains unfinished? What support is available over the weekend? What would lead you to postpone the second block on Monday?</li>
-        <li><strong>6. Follow-up</strong>What happened during the next ordinary activity, such as breakfast? What support is still needed? With consent, who should be involved in ongoing care?</li>
+        <li><strong>6. Follow-up</strong>How did the next breakfast compare with the starting point? If the veteran hasn’t tried it yet, how does it feel to imagine it? Agree next steps and ask permission before involving others in ongoing care.</li>
       </ol>
     </section>
     <section class="pgTint" id="block-review" aria-labelledby="block-review-title"><div class="pgWrap pgGrid">
@@ -156,6 +158,8 @@ export function buildPractitionerGuide(shell, buildInterior) {
       <div><h2>Using the model responsibly</h2>
         <p>Pathfinder Therapy developed this illustration drawing on Larisa A. Traga’s EMDR intensives training. The timings and prices are Pathfinder’s choices. Use your training, supervision and local guidance when considering the format. The five-day timetable is a planning example and has not been validated as a treatment protocol.</p>
         <p><a href="${emdria}">EMDRIA describes the eight phases of EMDR</a>, including preparation, closure and re-evaluation. In the UK, the recommendations on when to offer or consider EMDR for adults in <a href="${nice}">NICE NG116, sections 1.6.18–1.6.19</a> cover non-combat-related trauma. A veteran’s service history alone does not determine the nature of their trauma.</p>
+        <p>In <a href="${intensivePerspective}">her guest article for EMDRIA on planning intensives</a>, Renee Eddy discusses how the client’s goal can guide the choice of memories, preparation for future situations and support afterwards.</p>
+        <p><a href="${veteranComparison}">E. C. Hurley’s 2018 study</a> compared records from 30 veterans who received weekly EMDR or twice-daily EMDR over ten days. It did not test this five-day plan or establish which format is better.</p>
         <p>For a client-facing explanation, see <a href="${emdrUk}">EMDR Association UK’s guide to the basics</a> and <a href="/emdr-intensives/#weekly">Pathfinder’s comparison with weekly EMDR</a>.</p>
       </div>
     </div></section>
