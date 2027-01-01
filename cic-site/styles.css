@@ -5128,7 +5128,7 @@ main .cic-enquiry .enquiry-routes a:not(.button):is(:hover,:focus-visible){
 #home .hero-copy h1 span{display:block}
 #home .home-services-link{display:inline-flex;align-items:center;gap:.55rem;min-height:44px;color:var(--accent);margin-top:.7rem;font-weight:600;text-underline-offset:.25em}
 #services .service-copy a,.service-more a,.service-detail p a,.support-page-hero p a{color:var(--accent);text-underline-offset:.25em}
-.service-directory{margin-top:2rem;text-align:center}
+.service-directory{display:flex;justify-content:center;flex-wrap:wrap;gap:1rem;margin-top:2rem;text-align:center}
 #service-list .services-overview-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
 #service-list .service-jump{display:grid;grid-template-columns:5.5rem 1fr auto;align-items:center;min-height:5.5rem;gap:1rem;border-radius:.85rem}
 #service-list .service-jump img{height:100%;width:100%;max-height:8rem;border:0}

@@ -1,0 +1,69 @@
+.intensives .page-hero h1{
+  max-width:100%;
+  font-size:clamp(2.1rem,5.6vw,5.6rem);
+  letter-spacing:-.045em;
+  word-spacing:.06em;
+  line-height:1.09
+}
+.intensives .page-hero .page-hero-content>p:not(.eyebrow):not([class]){max-width:48ch}
+.intensives .page-hero h1 span{display:block}
+.intensives .hero-actions{margin-top:1.5rem}
+.intensives .page-hero p.intensive-note{margin-top:1.1rem;max-width:53ch;font-size:.97rem;line-height:1.55}
+.intensives main .button{gap:.65rem;min-height:48px}
+.intensives main .button span{font-size:1.1em;flex:none}
+.intensives main p a{color:var(--accent);text-underline-offset:.22em}
+.intensives main .container{max-width:1180px}
+.intensives main :is(h2,h3){margin:0}
+.intensives main h2{font-size:clamp(1.7rem,2.7vw,2.5rem);text-wrap:balance}
+.intensives main h3{font-size:clamp(1.16rem,1.55vw,1.35rem);font-weight:600}
+.intensives main :is(.intensive-plan,.intensive-fees,.intensive-contact){
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(2rem,6vw,6rem);
+  padding-block:clamp(2.25rem,4.5vw,4.5rem)
+}
+.intensives main :is(.intensive-plan,.intensive-fees,.intensive-contact) p:not(.eyebrow){
+  margin:1rem 0 0;
+  font-size:1.04rem;
+  line-height:1.65;
+  color:var(--copy)
+}
+.intensive-steps{margin:1.3rem 0 0}
+.intensive-steps div{display:grid;grid-template-columns:5.25rem minmax(0,1fr);gap:1rem;line-height:1.6}
+.intensive-steps div+div{margin-top:1rem}
+.intensive-steps dt{font-weight:650;color:var(--accent)}
+.intensive-steps dd{margin:0;color:var(--copy)}
+.intensives .intensive-plan strong{color:var(--white);font-weight:600}
+.intensives #fees{
+  background:radial-gradient(ellipse at 0 30%,#103a5a73,transparent 65%),var(--dark);
+  border-block:1px solid var(--stroke)
+}
+.intensives main :is(.intensive-fees,.intensive-contact){align-items:center}
+.intensives main .intensive-fees p+h3{margin-top:1.8rem}
+.intensive-costs{width:100%;border-collapse:collapse;margin-block:1.4rem 0;line-height:1.45;color:var(--copy)}
+.intensive-costs caption{color:var(--white);text-align:left;font-weight:600;padding-bottom:.65rem}
+.intensive-costs tr{border-top:1px solid #31506d}
+.intensive-costs th{text-align:left;font-weight:400;padding:.48rem 1rem .48rem 0}
+.intensive-costs td{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.intensive-costs tfoot :is(th,td){color:var(--accent);font-weight:650;font-size:1.1rem}
+.intensive-day{background:var(--panel-fill);border:1px solid #335875;border-radius:1rem;padding:clamp(1.1rem,2.25vw,2rem)}
+.intensive-day dl{margin:1.2rem 0 0}
+.intensive-day dl div{display:grid;grid-template-columns:minmax(5.8rem,1fr) 3.6fr;align-items:baseline;gap:.85rem;padding-block:.85rem;line-height:1.45;border-top:1px solid #31506d}
+.intensive-day dl div:last-child{padding-bottom:0}
+.intensive-day dt{font-weight:600;color:var(--white)}
+.intensive-day dd{margin:0;color:var(--copy);line-height:1.55}
+.intensive-day .intensive-break :is(dt,dd){color:var(--accent)}
+.intensives main .intensive-day dl+h3{margin-top:1.5rem;border-top:1px solid #31506d;padding-top:1.5rem}
+.intensive-actions{display:grid;gap:.9rem;width:min(100%,24rem);justify-self:center;text-align:center}
+.intensives main .intensive-actions p:not(.eyebrow){margin:0}
+.intensive-current{border-top:1px solid var(--stroke);padding-top:1.5rem}
+.intensive-help{padding-block:1.5rem;border-top:1px solid var(--stroke);color:var(--muted);line-height:1.55;margin-block:0}
+@media(max-width:850px){
+  .intensives main :is(.intensive-plan,.intensive-fees,.intensive-contact){grid-template-columns:minmax(0,1fr)}
+  .intensive-actions{justify-self:start}
+}
+@media(max-width:520px){
+  .intensive-actions{width:100%}
+  .intensive-steps div,.intensive-day dl div{grid-template-columns:1fr;gap:.2rem}
+  .intensives .page-hero h1{font-size:clamp(1.95rem,9.7vw,3.1rem)}
+}
