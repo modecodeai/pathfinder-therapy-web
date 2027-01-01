@@ -168,6 +168,7 @@ export function buildLlmsTxt() {
 - [Individual therapy in Lisbon](https://www.pathfindertherapy.com/therapy/individual/)
 - [Online couples therapy with Sophie Gidley](https://www.pathfindertherapy.com/therapy/couples/)
 - [EMDR in Lisbon](https://www.pathfindertherapy.com/therapy/emdr/)
+- [EMDR intensive therapy in Lisbon and online · Launching soon](https://www.pathfindertherapy.com/emdr-intensives/) — allow at least seven calendar days for preparation, two or three treatment days, rest and follow-up. Enquiries only. Planned day fees are €570 in Lisbon, €456 online in Portugal and £320 online in the UK.
 - [Online therapy](https://www.pathfindertherapy.com/therapy/online/)
 - [Online EMDR for UK clients](https://www.pathfindertherapy.com/online-emdr-therapy-uk/)
 
@@ -248,6 +249,14 @@ export function buildAiSummaryJson() {
       ],
       services: ["Trauma-informed psychotherapy", "Individual therapy", "Online couples therapy", "EMDR", "Online therapy", "Nature-based therapy incorporating Eco-TA"],
       languages: ["English"],
+      planned_services: [{
+        name: "EMDR intensive therapy", status: "Launching soon. Enquiries only.",
+        minimum_calendar_days: 7,
+        description: "For veterans and other adults. Work on connected memories and current triggers over two or three consecutive treatment days, with preparation, rest and a review one to two weeks later. Online days require individual assessment. Breaks, lunch and rest days carry no charge.",
+        day_fees: { lisbon: "€570 for five clinical hours", online_portugal: "€456 for four clinical hours", online_uk: "£320 for four clinical hours" },
+        example_two_day_totals: { lisbon: "€1,330", online_portugal: "€1,102", online_uk: "£800", includes: "Two full treatment days plus one preparation appointment and one follow-up. Any separate assessment is extra. Total agreed before booking." },
+        source: "https://www.pathfindertherapy.com/emdr-intensives/"
+      }],
       fees: {
         existing_clients: "Existing clients retain their agreed fees and session durations.",
         couples: { currency: "EUR", amount: 170, duration_minutes: 90, source: "https://www.pathfindertherapy.com/fees/" },
@@ -255,7 +264,7 @@ export function buildAiSummaryJson() {
         portugal_emdr: { currency: "EUR", amount: 95, duration_minutes: 50, practitioners: ["Brent Kelly"], delivery: "In person in Lisbon or online across Portugal", subject_to_assessment: true, source: "https://www.pathfindertherapy.com/emdr-therapy-lisbon/" },
         uk_online_emdr: { currency: "GBP", amount: 80, duration_minutes: 60, practitioners: ["Brent Kelly", "Tim Felton"], delivery: "Online only", subject_to_assessment: true, source: "https://www.pathfindertherapy.com/online-emdr-therapy-uk/" }
       },
-      service_pages: ["https://www.pathfindertherapy.com/therapy/individual/", "https://www.pathfindertherapy.com/therapy/couples/", "https://www.pathfindertherapy.com/therapy/emdr/", "https://www.pathfindertherapy.com/therapy/online/", "https://www.pathfindertherapy.com/online-emdr-therapy-uk/", "https://www.pathfindertherapy.com/nature-based-therapy-alcobaca/"],
+      service_pages: ["https://www.pathfindertherapy.com/emdr-intensives/", "https://www.pathfindertherapy.com/therapy/individual/", "https://www.pathfindertherapy.com/therapy/couples/", "https://www.pathfindertherapy.com/therapy/emdr/", "https://www.pathfindertherapy.com/therapy/online/", "https://www.pathfindertherapy.com/online-emdr-therapy-uk/", "https://www.pathfindertherapy.com/nature-based-therapy-alcobaca/"],
       booking: {
         consultation_url: "https://booking.pathfindertherapy.com/book",
         consultation_description: "Free 30-minute initial consultation by Zoom, with no obligation to continue",

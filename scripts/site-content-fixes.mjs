@@ -79,6 +79,7 @@ const THERAPY_INTRO = `<h1 class="approachHeroTitle" id="therapy-title">Therapy 
   <nav class="pfTherapyChoices" aria-label="Therapy options">
     <a href="/therapy/individual/">Individual therapy with Brent</a>
     <a href="/therapy/emdr/">EMDR assessment and sessions</a>
+    <a href="/emdr-intensives/">EMDR intensive therapy · Launching soon</a>
     <a href="/therapy/online/">Online therapy across Portugal</a>
     <a href="/therapy/couples/">Online couples therapy with Sophie</a>
   </nav>

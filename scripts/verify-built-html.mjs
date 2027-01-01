@@ -11,6 +11,7 @@ const ROUTES = [
   "/therapy/individual/",
   "/therapy/couples/",
   "/therapy/emdr/",
+  "/emdr-intensives/",
   "/therapy/online/",
   "/start/",
   "/book/",
@@ -424,6 +425,26 @@ function main() {
     }
   }
 
+  const intensive = readRouteHtml("/emdr-intensives/");
+  for (const text of ["EMDR intensive therapy", "Launching soon", "seven calendar days", "Day 1 ·", "Day 2 ·",
+                       "feeder memories", "Three consecutive days", "One to two weeks later",
+                       "€1,330", "€1,102", "£800", "€1,900", "€1,558", "£1,120",
+                       "€570", "€456", "£320", "€760", "€646", "£480", 'id="weekly"', 'id="fees"',
+                       'href="https://booking.pathfindertherapy.com/book/enquiry"']) {
+    if (!intensive.includes(text)) errors.push("Missing intensive programme detail " + text);
+  }
+  if (intensive.includes('href="' + NATIVE_BOOKING_URL + '"') || intensive.includes('"@type":"Offer"')) {
+    errors.push("Pre-launch intensive should accept enquiries only");
+  }
+  for (const source of ["/", "/therapy/", "/therapy/emdr/", "/emdr-therapy-lisbon/", "/fees/",
+      "/trauma-therapy-lisbon/", "/online-emdr-therapy-uk/", "/knowledge-library/how-does-emdr-work/",
+      "/knowledge-library/what-is-trauma-therapy/", "/knowledge-library/can-therapy-help-anxiety/",
+      "/knowledge-library/veterans-and-trauma/"]) {
+    const main = readRouteHtml(source).match(/<main\b[\s\S]*?<\/main>/)?.[0] || "";
+    if (!main.includes('href="/emdr-intensives/') || !/launching soon/i.test(main)) {
+      errors.push(source + " needs an in-page link and launch notice");
+    }
+  }
   errors.push(...auditCtas());
   errors.push(...auditLegacyMarkers());
   errors.push(...auditPriorityRoutes());

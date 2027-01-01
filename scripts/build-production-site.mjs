@@ -60,6 +60,7 @@ import { applyLisbonBrand } from "./site-lisbon-brand.mjs";
 import { applyLisbonRefinement } from "./site-lisbon-refinement.mjs";
 import { applyLisbonImagery } from "./site-lisbon-imagery.mjs";
 import { applyAlcobacaPractice, ALCOBACA_ROUTE } from "./site-alcobaca.mjs";
+import { buildIntensivePage, intensiveRoute, intensiveUrl, intensiveFeeRows } from "./site-emdr-intensives.mjs";
 import { buildJournalPage } from "./site-journal.mjs";
 
 const PREVIEW_ORIGIN =
@@ -1045,12 +1046,14 @@ function buildFeesPage(shellHtml) {
   <div class="approachHeroCopy">
     <p class="sectionKicker">Fees</p>
     <h1 class="approachHeroTitle" id="fees-title">Session fees</h1>
-    <p class="approachHeroText">New-client fees for private psychotherapy in Lisbon and online, from 11 November 2026. Existing clients retain their agreed fees and session durations. Fees are discussed clearly before work begins.</p>
+    <p class="approachHeroText">Current fees for private psychotherapy in Lisbon and online. Existing clients retain their agreed fees and session durations.</p>
     <table class="pfFeeSummary"><caption>Fees at a glance</caption><thead><tr><th scope="col">Session</th><th scope="col">Length</th><th scope="col">Fee</th></tr></thead><tbody>
       <tr><th scope="row"><a href="#fees-individual">Individual therapy</a></th><td>50 min</td><td>€95</td></tr>
       <tr><th scope="row"><a href="#fees-emdr">EMDR · Lisbon / Portugal</a></th><td>50 min</td><td>€95</td></tr>
       <tr><th scope="row"><a href="#fees-couples">Couples therapy</a></th><td>90 min</td><td>€170</td></tr>
       <tr><th scope="row"><a href="/online-emdr-therapy-uk/">EMDR · UK, online only</a></th><td>60 min</td><td>£80</td></tr>
+      <tr><th colspan="3" scope="colgroup">EMDR intensive therapy · Launching soon</th></tr>
+      ${intensiveFeeRows()}
     </tbody></table>
     <p>A <a href="#fees-consultation">15-minute Discovery Call</a> is separate from a paid therapy session. There is no obligation to continue.</p>
   </div>
@@ -1070,6 +1073,15 @@ function buildFeesPage(shellHtml) {
     <div class="approachBody">
       <p><strong>€95</strong> for a 50-minute session.</p>
       <p>Brent offers <a href="/emdr-therapy-lisbon/">EMDR in Lisbon and online in Portugal</a> where clinically appropriate. Read about <a href="/therapy/emdr/">assessment and preparation for EMDR</a>.</p>
+    </div>
+  </div>
+</section>
+<section class="approachEssay" aria-labelledby="fees-intensives">
+  <div class="approachEssayInner">
+    <h2 class="approachSectionTitle" id="fees-intensives">EMDR intensives · Launching soon</h2>
+    <div class="approachBody">
+      <p>Allow at least seven calendar days for preparation, two or three consecutive treatment days, rest and follow-up. Each intensive day includes five clinical hours in Lisbon or four online. Breaks, the hour for lunch and rest days carry no charge.</p>
+      <p>We confirm the total cost in writing, including any separate appointments, before you decide. <a href="${intensiveRoute}">Compare day rates and example programme totals</a>.</p>
     </div>
   </div>
 </section>
@@ -1114,7 +1126,7 @@ function buildFeesPage(shellHtml) {
   return buildInteriorPageWithBookingPanel(shellHtml, {
     title: "Fees | Therapist Lisbon | Pathfinder Therapy",
     description:
-      "Session fees: individual therapy €95 (50 min), EMDR €95 (50 min), couples therapy from €170 (90 min). Lisbon with Brent Kelly and online through Pathfinder.",
+      "Compare fees for individual therapy, couples therapy, regular EMDR sessions and planned EMDR intensive therapy in Lisbon and online.",
     canonical: "https://www.pathfindertherapy.com/fees/",
     mainInner,
     schema,
@@ -1133,6 +1145,7 @@ function patchSitemap(sitemapXml) {
     { loc: "https://www.pathfindertherapy.com/therapy/individual/", priority: "0.9" },
     { loc: "https://www.pathfindertherapy.com/therapy/couples/", priority: "0.9" },
     { loc: "https://www.pathfindertherapy.com/therapy/emdr/", priority: "0.9" },
+    { loc: intensiveUrl, priority: "0.9" },
     { loc: "https://www.pathfindertherapy.com/therapy/online/", priority: "0.9" },
     { loc: "https://www.pathfindertherapy.com/psychotherapy-lisbon/", priority: "0.88" },
     { loc: "https://www.pathfindertherapy.com/trauma-therapy-lisbon/", priority: "0.88" },
@@ -1169,7 +1182,7 @@ function patchSitemap(sitemapXml) {
     const location = entry.match(/<loc>([^<]+)<\/loc>/)?.[1];
     if (!location) return entry;
     const route = new URL(location).pathname;
-    const releaseDate = ["/journal/", "/knowledge-library/", "/trauma-therapy-lisbon/", "/english-speaking-therapist-lisbon/"].includes(route) ? "2027-01-01"
+    const releaseDate = [intensiveRoute, "/", "/knowledge-library/veterans-and-trauma/", "/knowledge-library/how-does-emdr-work/", "/knowledge-library/what-is-trauma-therapy/", "/knowledge-library/can-therapy-help-anxiety/", "/therapy/", "/fees/", "/therapy/emdr/", "/emdr-therapy-lisbon/", UK_EMDR_ROUTE, "/journal/", "/knowledge-library/", "/trauma-therapy-lisbon/", "/english-speaking-therapist-lisbon/"].includes(route) ? "2027-01-01"
       : route === "/knowledge-library/autonomy-attachment-and-the-search-for-security/" ? "2026-02-14"
       : decemberReview.has(route) ? "2026-12-14"
       : seoMetadataUpdates.has(route) ? "2026-12-03"
@@ -1290,6 +1303,7 @@ async function main() {
     "/about/",
     "/",
     ...getServicePageRoutes(),
+    intensiveRoute,
     UK_EMDR_ROUTE,
     ALCOBACA_ROUTE,
     ...getLocalLandingRoutes(),
@@ -1415,6 +1429,10 @@ async function main() {
     await writeRoute(PREVIEW_ORIGIN, page.route, serviceHtml);
     console.log(`Added ${page.route} (service page)`);
   }
+
+  const intensiveHtml = stripHydrationScripts(buildIntensivePage(shellHtml, buildInteriorPageV2));
+  await writeRoute(PREVIEW_ORIGIN, intensiveRoute, intensiveHtml);
+  console.log(`Added ${intensiveRoute} (EMDR intensives)`);
 
   const crisisHtml = stripHydrationScripts(buildCrisisPage(shellHtml, buildInteriorPageV2));
   await writeRoute(PREVIEW_ORIGIN, "/crisis-support/", crisisHtml);

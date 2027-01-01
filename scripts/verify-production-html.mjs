@@ -4,7 +4,7 @@ import process from "node:process";
 const sha = process.env.PATHFINDER_BUILD_SHA || "";
 const baseUrl = process.env.PATHFINDER_VERIFY_BASE_URL || "https://www.pathfindertherapy.com";
 const nativeBookingUrl = "https://booking.pathfindertherapy.com/book";
-const routes = ["/", "/start/", "/book/", "/fees/", "/about/", "/approach/", "/therapy/", "/contact/", "/faq/"];
+const routes = ["/", "/emdr-intensives/", "/start/", "/book/", "/fees/", "/about/", "/approach/", "/therapy/", "/contact/", "/faq/"];
 
 const LEGACY_LABELS = [
   "Book Zoom call",
@@ -23,6 +23,11 @@ if (!sha) {
 }
 
 const contentChecks = [
+  {
+    route: "/emdr-intensives/",
+    test: (html) => ["Launching soon", "seven calendar days", "€760", "€646", "£480", "€1,330", "€1,102", "£800", "feeder memories"].every(text => html.includes(text)) &&
+      html.includes('href="https://booking.pathfindertherapy.com/book/enquiry"')
+  },
   {
     route: "/",
     test: (html) =>

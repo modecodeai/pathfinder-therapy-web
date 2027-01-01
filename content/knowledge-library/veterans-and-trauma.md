@@ -72,4 +72,6 @@ One more thing, because it stops many veterans at the door: coming to therapy do
 
 If you’re finding it hard to adjust to civilian life, you can bring that to [individual therapy](/therapy/individual/). If memories of your service keep intruding on everyday life, you can also ask about [trauma therapy in Lisbon or online across Portugal](/trauma-therapy-lisbon/) and what it would involve for you.
 
+For a veteran who finds it hard to sit through breakfast in a busy café, that ordinary routine could be the starting point. Our guide to [EMDR intensive therapy for veterans](/emdr-intensives/) follows that example through two consecutive days of therapy. It explains how several service memories might come up and what happens at follow-up. The programme is launching soon.
+
 You found your way through service. There is a way through this too, and you do not have to find it alone.

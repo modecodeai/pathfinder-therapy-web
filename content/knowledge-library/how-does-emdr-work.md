@@ -80,6 +80,12 @@ What if I cannot handle what comes up? Preparation includes practising ways to s
 
 What if I do not remember things clearly? You do not need to force a complete story. The therapist works with what you can report and respects uncertainty. Images, sensations or thoughts that arise during therapy are not, by themselves, proof that a particular event happened.
 
+## What is EMDR intensive therapy?
+
+In an intensive you can work on several linked memories over two or three consecutive days, with breaks and time to settle. Each morning you and your therapist review what came up overnight and decide where to pick up. Weekly EMDR leaves more space between sessions to see how you are getting on. Both involve assessment, preparation and a plan for follow-up.
+
+If you’re weighing up the time involved, [compare weekly EMDR and an intensive](/emdr-intensives/). The intensive programme is launching soon in Lisbon and online.
+
 ## How to know if it might help.
 
 If there are specific experiences that still feel active — memories you avoid, images that intrude, situations your body reacts to out of all proportion to the present — EMDR may be worth exploring. If what you carry is more diffuse, the answer may still be yes, but the route in will be slower and more relational.

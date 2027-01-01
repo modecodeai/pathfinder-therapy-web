@@ -6,6 +6,7 @@ import {
   ENQUIRY_LABEL,
   ENQUIRY_PATH
 } from "./site-ux-layer.mjs";
+import { intensiveRoute, enquiry } from "./site-emdr-intensives.mjs";
 import { applyContentFixes, applyContentFixesToPage, stripLegacyMarkup } from "./site-content-fixes.mjs";
 import {
   DESIGN_TOKENS_CSS,
@@ -337,7 +338,14 @@ function buildResourcesDropdown(route) {
   </div>`;
 }
 
+function primaryInvitation(route) {
+  return route === intensiveRoute
+    ? { url: enquiry, label: "Ask a question" }
+    : { url: BOOKING_PATH, label: BOOKING_LABEL };
+}
+
 export function buildHeader(route) {
+  const invitation = primaryInvitation(route);
   const contactItem = NAV_ITEMS.find((item) => item.href === "/contact/");
   const mainItems = NAV_ITEMS.filter((item) => item.href !== "/contact/");
   const primary =
@@ -353,7 +361,7 @@ export function buildHeader(route) {
     <div class="lpHeaderActions">
       <a class="lpHeaderPhone" href="tel:+351914775365" aria-label="Call Pathfinder Therapy">+351 914 775 365</a>
       <a class="lpHeaderLogin" href="${CLIENT_LOGIN_URL}">${CLIENT_LOGIN_LABEL}</a>
-      <a class="lpHeaderCta" href="${BOOKING_PATH}">${BOOKING_LABEL}</a>
+      <a class="lpHeaderCta" href="${invitation.url}">${invitation.label}</a>
       <button class="lpMenuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="lpMobileNav">
         <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none"><path d="M5 7h14M5 12h14M5 17h14" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"/></svg>
       </button>
@@ -369,18 +377,20 @@ export function buildHeader(route) {
     <a class="lpMobileNavPhone" href="tel:+351914775365">Call +351 914 775 365</a>
     <a class="lpMobileNavLogin" href="${CLIENT_LOGIN_URL}">${CLIENT_LOGIN_LABEL}</a>
     <div class="lpMobileNavCta">
-      <a href="${BOOKING_PATH}">${BOOKING_LABEL}</a>
+      <a href="${invitation.url}">${invitation.label}</a>
     </div>
   </nav>
 </header>`;
 }
 
-export function buildSiteFooter() {
+export function buildSiteFooter(route) {
+  const invitation = primaryInvitation(route);
   const quickLinks = [
     { href: "/therapy/", label: "Therapy" },
     { href: "/therapy/individual/", label: "Individual therapy" },
     { href: "/therapy/couples/", label: "Couples therapy" },
     { href: "/emdr-therapy-lisbon/", label: "EMDR in Lisbon" },
+    { href: intensiveRoute, label: "EMDR intensives · Launching soon" },
     { href: "/english-speaking-therapist-lisbon/", label: "English-speaking therapy" },
     { href: "/online-emdr-therapy-uk/", label: "Online EMDR · UK" },
     { href: "/therapy/online/", label: "Online therapy" },
@@ -430,7 +440,7 @@ export function buildSiteFooter() {
     </div>
     <div class="pfFooterBottom">
       <p>© ${new Date().getFullYear()} Pathfinder Therapy · ${TRADING_NAME_STATEMENT} · Brent Kelly, Lisboa · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/crisis-support/">Crisis support</a> · <a href="#" data-cookie-manage>Manage cookies</a> · Non-urgent enquiries only</p>
-      <a class="pfFooterCta" href="${BOOKING_PATH}" aria-label="${BOOKING_LABEL} — opens booking page">${BOOKING_LABEL}</a>
+      <a class="pfFooterCta" href="${invitation.url}" aria-label="${invitation.label}${route === intensiveRoute ? "" : " — opens booking page"}">${invitation.label}</a>
     </div>
   </div>
 </footer>`;
@@ -450,8 +460,8 @@ export function wrapInShellV2({ head, route, mainInner, tail, bodySchemas = [], 
     route !== "/thank-you/" &&
     route !== "/book/" &&
     route !== "/book-confirmed/";
-  const floatMarkup = showFloat ? buildFloatingCta(BOOKING_PATH, BOOKING_LABEL) : "";
-  const floatScript = showFloat ? FLOATING_CTA_SCRIPT : "";
+  const floatMarkup = showFloat && route !== intensiveRoute ? buildFloatingCta(BOOKING_PATH, BOOKING_LABEL) : "";
+  const floatScript = showFloat && route !== intensiveRoute ? FLOATING_CTA_SCRIPT : "";
   const stickyMarkup = showFloat ? "" : buildStickyBar();
 
   return `${head.replace(/<\/head>\s*$/i, "")}${SHELL_V2_CSS}
@@ -464,7 +474,7 @@ ${buildHeader(route)}
 ${mainInner}
 </div>
 </main>
-${buildSiteFooter()}
+${buildSiteFooter(route)}
 ${stickyMarkup}
 ${floatMarkup}
 ${tail}

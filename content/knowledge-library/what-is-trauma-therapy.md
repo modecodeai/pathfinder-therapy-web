@@ -72,6 +72,8 @@ Some people want to focus on a particular event. Others want time to understand 
 
 You can ask how we’ll review progress, raise concerns about the pace and discuss whether you’d like to continue.
 
+If regular appointments are difficult to fit around shifts or travel, you might prefer to set aside two or three consecutive days to work on connected experiences. An intensive still needs preparation and time afterwards. You can [compare weekly EMDR with intensive therapy](/emdr-intensives/). The intensive programme is launching soon.
+
 ## You do not need to be ready.
 
 People often wait to begin therapy until they feel ready to "deal with it all". You do not need that. You need only enough curiosity to have a first conversation, and a therapist who will pace the work around you rather than around a protocol.

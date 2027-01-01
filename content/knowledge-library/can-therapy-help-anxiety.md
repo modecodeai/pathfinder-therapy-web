@@ -58,6 +58,12 @@ Deeper change follows a slower curve. Anxiety that has been rehearsed daily for 
 
 One caution, offered kindly: beware of treating avoidance as progress. Avoidance works brilliantly in the short term — the dread drops the moment you cancel, decline or delay. But each avoidance teaches the alarm that the danger was real, and the territory of life shrinks a little more. Therapy often involves gently reversing that arithmetic: approaching, in small and supported doses, what the anxiety has fenced off — and letting the system discover, in its own currency of experience, that it survives.
 
+## What if the anxiety started after something happened?
+
+You might feel calm most of the day, then find yourself on edge every time you drive past a particular junction. That pattern is worth bringing to a therapist. You can describe what happens on the journey without telling the whole story at once.
+
+If distressing memories seem to be part of the difficulty, you can read about [trauma therapy](/knowledge-library/what-is-trauma-therapy/) and [how EMDR works](/knowledge-library/how-does-emdr-work/). If you’re already considering EMDR, our guide compares [weekly sessions with two or three treatment days together](/emdr-intensives/). Intensives are launching soon.
+
 ## Beginning.
 
 You do not need a diagnosis, a crisis or a clear explanation to start. Arriving with "I'm tired of feeling like this" is enough. In [individual therapy](/therapy/individual/), we can start with one part of your day that anxiety makes harder and explore what you’d like to be able to do differently.

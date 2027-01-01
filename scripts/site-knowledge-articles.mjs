@@ -27,7 +27,7 @@ export const KNOWLEDGE_ARTICLE_META = [
   {
     slug: "what-is-trauma-therapy",
     sourceFile: "what-is-trauma-therapy.md",
-    modifiedAt: "2026-12-14",
+    modifiedAt: "2027-01-01",
     sources: [
       { href: "https://www.nhs.uk/mental-health/conditions/ptsd-post-traumatic-stress-disorder/", label: "NHS guide to PTSD symptoms and treatment options" },
       { href: "https://www.nice.org.uk/guidance/ng116/chapter/Recommendations", label: "NICE recommendations on assessment and treatment for PTSD" }
@@ -46,7 +46,7 @@ export const KNOWLEDGE_ARTICLE_META = [
   {
     slug: "how-does-emdr-work",
     sourceFile: "how-does-emdr-work.md",
-    modifiedAt: "2026-11-02",
+    modifiedAt: "2027-01-01",
     sources: [
       { href: "https://www.nice.org.uk/guidance/ng116/chapter/recommendations", label: "NICE: PTSD treatment recommendations, including EMDR" },
       { href: "https://www.ptsd.va.gov/understand_tx/emdr.asp", label: "National Center for PTSD: what to expect from EMDR" }
@@ -62,6 +62,7 @@ export const KNOWLEDGE_ARTICLE_META = [
   {
     slug: "can-therapy-help-anxiety",
     sourceFile: "can-therapy-help-anxiety.md",
+    modifiedAt: "2027-01-01",
     faqs: [
       "Can therapy help anxiety?",
       "Why do I feel anxious when nothing is wrong?",
@@ -146,6 +147,7 @@ export const KNOWLEDGE_ARTICLE_META = [
   {
     slug: "veterans-and-trauma",
     sourceFile: "veterans-and-trauma.md",
+    modifiedAt: "2027-01-01",
     faqs: [
       "Can therapy help veterans?",
       "Why can transition from military life feel difficult?",

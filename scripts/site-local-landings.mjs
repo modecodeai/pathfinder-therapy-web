@@ -115,6 +115,8 @@ export const LOCAL_LANDING_PAGES = [
         "EMDR and relational psychotherapy",
         "trauma-methods",
         `<p>Pathfinder offers trauma-informed psychotherapy and <strong>EMDR</strong> where clinically appropriate, alongside Transactional Analysis and relational work. Brent is EATA registered, a member of ITAA, and receives clinical supervision.</p>
+        <h3>What if weekly therapy is difficult to arrange?</h3>
+        <p>When memories keep interrupting daily life, you can ask about <a href="/therapy/emdr/">regular EMDR sessions</a>. If work or travel makes weekly visits difficult, you can also <a href="/emdr-intensives/#weekly">compare weekly EMDR with two or three consecutive treatment days</a>. EMDR intensive therapy is launching soon.</p>
         <p><a href="/knowledge-library/what-is-trauma-therapy/">What is trauma therapy?</a> · <a href="/knowledge-library/the-body-remembers/">The body remembers</a></p>`
       ),
       section(
