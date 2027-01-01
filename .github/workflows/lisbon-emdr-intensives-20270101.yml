@@ -1,0 +1,117 @@
+name: Publish Lisbon EMDR pre-launch pages
+
+on:
+  push:
+    branches: [codex/lisbon-emdr-intensives-publish-20270101]
+    paths: [".github/workflows/lisbon-emdr-intensives-20270101.yml"]
+
+concurrency:
+  group: pathfinder-lisbon-production-release
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.repository == 'modecodeai/pathfinder-therapy-web' && github.ref == 'refs/heads/codex/lisbon-emdr-intensives-publish-20270101' && github.event.deleted == false
+    timeout-minutes: 20
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      deployments: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dc2679c59e167e111d10584673406fdee2d889b4
+          fetch-depth: 2
+          persist-credentials: false
+
+      - name: Confirm the exact reviewed source
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "dc2679c59e167e111d10584673406fdee2d889b4"
+          test "$(git rev-parse HEAD^{tree})" = "23d4e846aca4fb5c06ccde89b4b61fde7409a94d"
+          git diff --exit-code HEAD
+          test "$(git rev-parse HEAD^)" = "d0bbde62e2f388dc32d423c93f28b27d5b0af5bd"
+          git diff --exit-code HEAD^ HEAD -- .github/ functions/ wrangler.toml package.json pnpm-lock.yaml
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: pnpm install --no-frozen-lockfile
+
+      - name: Build production mirror with lead funnel
+        env:
+          PATHFINDER_PREVIEW_ORIGIN: https://9aa49f15.pathfinder-therapy-web.pages.dev
+          PATHFINDER_BUILD_SHA: dc2679c59e167e111d10584673406fdee2d889b4
+          PATHFINDER_BOOKING_URL: ${{ secrets.PATHFINDER_BOOKING_URL || vars.PATHFINDER_BOOKING_URL }}
+          PATHFINDER_GA_ID: ${{ secrets.PATHFINDER_GA_ID || vars.PATHFINDER_GA_ID }}
+          PATHFINDER_GOOGLE_ADS_ID: ${{ secrets.PATHFINDER_GOOGLE_ADS_ID || vars.PATHFINDER_GOOGLE_ADS_ID }}
+          PATHFINDER_GOOGLE_ADS_LEAD_LABEL: ${{ secrets.PATHFINDER_GOOGLE_ADS_LEAD_LABEL || vars.PATHFINDER_GOOGLE_ADS_LEAD_LABEL }}
+          PATHFINDER_GOOGLE_ADS_BOOKING_LABEL: ${{ secrets.PATHFINDER_GOOGLE_ADS_BOOKING_LABEL || vars.PATHFINDER_GOOGLE_ADS_BOOKING_LABEL }}
+        run: |
+          if [ -z "$PATHFINDER_BOOKING_URL" ]; then
+            echo "PATHFINDER_BOOKING_URL is empty — /book/ will use the Pathfinder booking fallback."
+          else
+            echo "PATHFINDER_BOOKING_URL is set."
+          fi
+          if [ -z "$PATHFINDER_GOOGLE_ADS_LEAD_LABEL" ]; then
+            echo "::warning::PATHFINDER_GOOGLE_ADS_LEAD_LABEL is empty — /thank-you/ form conversions will not fire in Google Ads."
+          fi
+          if [ -z "$PATHFINDER_GOOGLE_ADS_BOOKING_LABEL" ]; then
+            echo "Booking conversion tracking is handled by booking.pathfindertherapy.com /book/confirmed."
+          fi
+          echo "Building commit dc2679c59e167e111d10584673406fdee2d889b4"
+          pnpm run build
+
+      - name: Verify EMDR launch notice, fees and navigation
+        run: |
+          set -euo pipefail
+          python3 scripts/verify-lisbon-seo.py out
+          pnpm run verify:built
+          test "$(find out -name index.html | wc -l)" -eq 41
+          test "$(grep -o '<loc>' out/sitemap.xml | wc -l)" -eq 37
+          grep -Fq 'Brent Kelly — Member of EMDRIA</a>' out/about/index.html
+
+      - name: Confirm unchanged production baseline
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          test -n "$CLOUDFLARE_API_TOKEN"
+          test "$CLOUDFLARE_ACCOUNT_ID" = "eb167ea93fff636899a04c81643de77c"
+          project="$(curl --fail --silent --show-error -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/pathfinder-therapy-web")"
+          jq -e '.success == true and .result.name == "pathfinder-therapy-web" and (.result.domains | index("www.pathfindertherapy.com") != null) and .result.canonical_deployment.id == "d8ad0016-4406-4270-a4ae-c7f67b89a97b" and .result.canonical_deployment.deployment_trigger.metadata.commit_hash == "d0bbde62e2f388dc32d423c93f28b27d5b0af5bd"' <<< "$project" >/dev/null
+
+      - name: Deploy to Cloudflare Pages
+        id: deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          OUTPUT="$(npx --yes wrangler@4.148.0 pages deploy out --project-name=pathfinder-therapy-web --branch=main --commit-hash="dc2679c59e167e111d10584673406fdee2d889b4")"
+          printf '%s\n' "$OUTPUT"
+          DEPLOY_URL="$(printf '%s\n' "$OUTPUT" | grep -Eo 'https://[a-z0-9]+\.pathfinder-therapy-web\.pages\.dev' | head -1)"
+          test -n "$DEPLOY_URL"
+          echo "deployment-url=${DEPLOY_URL}" >> "$GITHUB_OUTPUT"
+
+      - name: Promote deployment and purge production cache
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          DEPLOYMENT_URL: ${{ steps.deploy.outputs.deployment-url }}
+          PATHFINDER_BUILD_SHA: dc2679c59e167e111d10584673406fdee2d889b4
+        run: |
+          echo "Deployed production URL: ${DEPLOYMENT_URL}"
+          node scripts/promote-and-purge-cloudflare.mjs
+
+      - name: Verify production HTML markers
+        env:
+          PATHFINDER_BUILD_SHA: dc2679c59e167e111d10584673406fdee2d889b4
+        run: node scripts/verify-production-html.mjs
