@@ -12,6 +12,19 @@ const RELATED_PAGES = `<aside class="relatedPages" aria-labelledby="related-page
 
 export const KNOWLEDGE_ARTICLE_META = [
   {
+    // Original article from the 31 December 2026 Squarespace archive.
+    // Its body is preserved verbatim; the migration does not change authorship.
+    slug: "autonomy-attachment-and-the-search-for-security",
+    sourceFile: "autonomy-attachment-and-the-search-for-security.md",
+    publishedAt: "2026-02-14",
+    faqs: [],
+    related: [
+      { href: "/therapy/individual/", label: "Individual therapy" },
+      { href: "/therapy/couples/", label: "Couples therapy online" },
+      { href: "/knowledge-library/feelings-are-intelligent/", label: "Feelings are intelligent." }
+    ]
+  },
+  {
     slug: "what-is-trauma-therapy",
     sourceFile: "what-is-trauma-therapy.md",
     modifiedAt: "2026-12-14",
@@ -255,6 +268,7 @@ export function buildKnowledgeArticleSchema(article) {
     mainEntityOfPage: canonical,
     image: ARTICLE_IMAGE
   };
+  if (article.publishedAt) articleSchema.datePublished = article.publishedAt;
   if (article.modifiedAt) articleSchema.dateModified = article.modifiedAt;
   // These are prompts addressed throughout the article, not visible FAQ answers.
   return `<script id="knowledge-article-schema" type="application/ld+json">${JSON.stringify([breadcrumb, articleSchema])}</script>`;
@@ -301,7 +315,7 @@ export function buildKnowledgeLibraryIndexPage(shellHtml, articles, buildInterio
 
 export function buildKnowledgeArticleBody(article) {
   const readTimeLabel = article.readTime ? `${article.readTime} read` : "";
-  const hero = `<section class="approachHero" aria-labelledby="article-title"><div class="approachHeroCopy"><nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/knowledge-library/">Knowledge Library</a></li><li><span aria-current="page">${escapeHtml(article.title)}</span></li></ol></nav><p class="sectionKicker">${escapeHtml(article.category)}</p><h1 class="approachHeroTitle" id="article-title">${escapeHtml(article.title)}</h1><div class="approachHeroText"><p>${escapeHtml(article.description)}</p><p>By <a href="/about/#brent-kelly">Brent Kelly</a> · Pathfinder Therapy</p>${readTimeLabel ? `<p>${escapeHtml(readTimeLabel)}</p>` : ""}</div></div></section>`;
+  const hero = `<section class="approachHero" aria-labelledby="article-title"><div class="approachHeroCopy"><nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/knowledge-library/">Knowledge Library</a></li><li><span aria-current="page">${escapeHtml(article.title)}</span></li></ol></nav><p class="sectionKicker">${escapeHtml(article.category)}</p><h1 class="approachHeroTitle" id="article-title">${escapeHtml(article.title)}</h1><div class="approachHeroText"><p>${escapeHtml(article.description)}</p><p>By <a href="/about/#brent-kelly">Brent Kelly</a> · Pathfinder Therapy${article.publishedAt ? ` · Originally published <time datetime="${article.publishedAt}">${new Date(article.publishedAt).toLocaleDateString("en-GB", { dateStyle: "long", timeZone: "UTC" })}</time>` : ""}</p>${readTimeLabel ? `<p>${escapeHtml(readTimeLabel)}</p>` : ""}</div></div></section>`;
   const contentSections = article.sections
     .map((section) => buildEssaySection(article.slug, section))
     .join("");
@@ -312,7 +326,7 @@ export function buildKnowledgeArticleBody(article) {
     ? `<section class="approachEssay" aria-labelledby="article-sources"><div class="approachEssayInner"><p class="sectionKicker">Further information</p><h2 class="approachSectionTitle" id="article-sources">Sources and guidance</h2><ul class="authorityList">${article.sources.map(source => `<li><a href="${escapeHtml(source.href)}">${escapeHtml(source.label)}</a></li>`).join("")}</ul><p>${updated}This information can help you prepare questions for your therapist. Your own assessment takes place with a practitioner.</p></div></section>`
     : "";
 
-  return `<article class="approachPage">${hero}${buildIntroSection(article.intro)}${contentSections}${sources}${buildFaqSection(article.faqs)}${buildRelatedSection(article.related)}${RELATED_PAGES}</article>`;
+  return `<article class="approachPage">${hero}${buildIntroSection(article.intro)}${contentSections}${sources}${article.faqs?.length ? buildFaqSection(article.faqs) : ""}${buildRelatedSection(article.related)}${RELATED_PAGES}</article>`;
 }
 
 export async function loadKnowledgeArticles() {

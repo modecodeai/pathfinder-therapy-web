@@ -1125,6 +1125,7 @@ function buildFeesPage(shellHtml) {
 function patchSitemap(sitemapXml) {
   let next = sitemapXml.replace(/<url>[\s\S]*?<\/url>/g, entry => (entry.includes("/availability/") || entry.includes("/book/</loc>")) ? "" : entry);
   const additions = [
+    { loc: "https://www.pathfindertherapy.com/knowledge-library/autonomy-attachment-and-the-search-for-security/", priority: "0.6" },
     { loc: "https://www.pathfindertherapy.com/about/", priority: "0.8" },
     { loc: "https://www.pathfindertherapy.com/faq/", priority: "0.75" },
     { loc: "https://www.pathfindertherapy.com/fees/", priority: "0.75" },
@@ -1168,7 +1169,9 @@ function patchSitemap(sitemapXml) {
     const location = entry.match(/<loc>([^<]+)<\/loc>/)?.[1];
     if (!location) return entry;
     const route = new URL(location).pathname;
-    const releaseDate = decemberReview.has(route) ? "2026-12-14"
+    const releaseDate = ["/journal/", "/knowledge-library/", "/trauma-therapy-lisbon/", "/english-speaking-therapist-lisbon/"].includes(route) ? "2027-01-01"
+      : route === "/knowledge-library/autonomy-attachment-and-the-search-for-security/" ? "2026-02-14"
+      : decemberReview.has(route) ? "2026-12-14"
       : seoMetadataUpdates.has(route) ? "2026-12-03"
       : discoveryCallUpdates.has(route) ? "2026-11-11"
       : organicDiscoveryUpdates.has(route) ? "2026-11-02"

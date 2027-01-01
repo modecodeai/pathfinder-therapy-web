@@ -93,7 +93,7 @@ export const LOCAL_LANDING_PAGES = [
     route: "/trauma-therapy-lisbon/",
     title: "English-Speaking Trauma Therapist Lisbon | Brent Kelly",
     description:
-      "Trauma-informed psychotherapy in Lisbon with Brent Kelly, EMDR Therapist. Support for PTSD, complex trauma, and anxiety — EMDR where appropriate. English-speaking sessions in Lisbon or online.",
+      "English-speaking trauma therapy with Brent Kelly in Lisbon and online. Support for PTSD, complex trauma and anxiety, with EMDR where appropriate.",
     serviceName: "Trauma therapy in Lisbon",
     faqs: TRAUMA_FAQS,
     serviceType: "Trauma therapy",
@@ -185,7 +185,7 @@ export const LOCAL_LANDING_PAGES = [
     route: "/english-speaking-therapist-lisbon/",
     title: "English-Speaking Therapist Lisbon | Brent Kelly, Pathfinder",
     description:
-      "English-speaking therapist in Lisbon — Brent Kelly offers trauma-informed psychotherapy for expats and international clients. In-person sessions in Lisbon or online across Portugal.",
+      "English-speaking therapist Brent Kelly offers trauma-informed psychotherapy for expats and international clients in Lisbon and online across Portugal.",
     serviceName: "English-speaking therapy in Lisbon",
     serviceType: "Psychotherapy",
     hero: {

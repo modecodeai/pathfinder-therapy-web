@@ -14,11 +14,20 @@ class Page(HTMLParser):
         self.ids, self.links, self.canonicals, self.metas, self.schemas = [], [], [], [], []
         self.h1, self.heads, self.ends = 0, 0, 0
         self.schema = None
+        self.titles, self.headings, self.images = [], [], []
+        self.in_title = False
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         self.h1 += tag == 'h1'
         self.heads += tag == 'head'
+        if tag == 'title':
+            self.titles.append('')
+            self.in_title = True
+        if tag in ('h1', 'h2', 'h3', 'h4', 'h5', 'h6'):
+            self.headings.append(int(tag[1]))
+        if tag == 'img':
+            self.images.append((attrs.get('src'), attrs.get('alt')))
         if 'id' in attrs:
             self.ids.append(attrs['id'])
         if tag in ('a', 'link', 'img', 'script'):
@@ -31,11 +40,15 @@ class Page(HTMLParser):
             self.schema = ''
 
     def handle_data(self, text):
+        if self.in_title:
+            self.titles[-1] += text
         if self.schema is not None:
             self.schema += text
 
     def handle_endtag(self, tag):
         self.ends += tag == 'head'
+        if tag == 'title':
+            self.in_title = False
         if tag == 'script' and self.schema is not None:
             self.schemas.append(json.loads(self.schema))
             self.schema = None
@@ -54,6 +67,9 @@ for file, page in pages.items():
         if not condition:
             errors.append(f'{route}: {message}')
     check(page.h1 == 1, 'must have one H1')
+    check(len(page.titles) == 1 and bool(page.titles[0].strip()), 'must have a meaningful title')
+    check(all(new <= previous + 1 for previous, new in zip(page.headings, page.headings[1:])), 'heading level jumps')
+    check(all(alt is not None for _, alt in page.images), 'images need descriptive or intentionally empty alt text')
     check(page.heads == page.ends == 1, 'must have one complete head')
     check(len(page.canonicals) == 1, 'must have one canonical')
     if page.canonicals:
@@ -61,9 +77,10 @@ for file, page in pages.items():
     check(len(set(page.ids)) == len(page.ids), 'duplicate element IDs')
     for key in ('description', 'og:title', 'og:description', 'og:url', 'og:image', 'twitter:title', 'twitter:card'):
         check(sum(k == key for k, _ in page.metas) == 1, f'must have one {key}')
+        check(any(k == key and v.strip() for k, v in page.metas), f'{key} must be non-empty')
     for link in page.links:
         url = urlsplit(link)
-        if url.scheme or url.netloc or not link or url.path.startswith('/api/'):
+        if (url.scheme or url.netloc) and url.netloc != 'www.pathfindertherapy.com' or not link or url.path.startswith('/api/'):
             continue
         target = root / url.path.lstrip('/') if url.path.startswith('/') else file.parent / url.path
         if target.is_dir():
@@ -120,6 +137,45 @@ for file, page in pages.items():
                 errors.append(f'{file}: article prompts must not claim generic FAQ answers')
             if node.get('@type') == 'Article' and node.get('mainEntityOfPage') != page.canonicals[0]:
                 errors.append(f'{file}: article schema must use the canonical URL')
+# Search snippets must not duplicate across indexable pages. Cloudflare-generated
+# email-obfuscation URLs are not part of the built navigation.
+for key in ('title', 'description'):
+    values = [page.titles[0].strip() if key == 'title' else dict(page.metas).get('description', '').strip()
+              for file, page in pages.items()
+              if 'https://www.pathfindertherapy.com/' + file.relative_to(root).as_posix().removesuffix('index.html') in indexable
+              and page.titles]
+    if len(values) != len(set(values)):
+        errors.append(f'Duplicate indexable {key}')
+# Use exact former links, not a catch-all that would republish template posts.
+legacy = {
+    '/home': '/',
+    '/lisbon-psychotherapy': '/psychotherapy-lisbon/',
+    '/privacy-policy': '/privacy/',
+    '/client-referrals': '/contact/#professional-referrals',
+    '/blog': '/journal/',
+    '/blog/autonomy-attachment-and-the-search-for-security': '/knowledge-library/autonomy-attachment-and-the-search-for-security/'
+}
+redirects = {}
+for line in (root / '_redirects').read_text().splitlines():
+    if line.strip() and not line.lstrip().startswith('#'):
+        source, target, status = line.split()
+        if source in redirects:
+            errors.append(f'Duplicate redirect: {source}')
+        redirects[source] = (target, status)
+for source, target in legacy.items():
+    for route in (source, source + '/'):
+        if redirects.get(route) != (target, '301'):
+            errors.append(f'Missing exact migrated 301: {route}')
+    url = urlsplit(target)
+    file = root / url.path.lstrip('/') / 'index.html'
+    if file not in pages or url.fragment and url.fragment not in pages[file].ids:
+        errors.append(f'Missing legacy target or anchor: {target}')
+if '/blog/*' in redirects or any(source.startswith('/blog/blog-post-') for source in redirects):
+    errors.append('Template posts must not be redirected or republished')
+restored = root / 'knowledge-library/autonomy-attachment-and-the-search-for-security/index.html'
+if restored not in pages or not any(node.get('@type') == 'Article' and node.get('datePublished') == '2026-02-14'
+       for schema in pages[restored].schemas for node in (schema if isinstance(schema, list) else [schema])):
+    errors.append('Restored article must retain its original publication date')
 if errors:
     print('\n'.join(errors))
     sys.exit(1)

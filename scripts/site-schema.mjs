@@ -81,6 +81,11 @@ export const GLOBAL_SCHEMA = [
         "@type": "Organization",
         name: "International Transactional Analysis Association (ITAA)",
         url: "https://itaaworld.com/"
+      },
+      {
+        "@type": "Organization",
+        name: "EMDR International Association (EMDRIA)",
+        url: "https://www.emdria.org/"
       }
     ]
   },

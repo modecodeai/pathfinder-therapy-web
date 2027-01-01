@@ -4,3 +4,17 @@ https://www.pathfindertherapy.org.uk/* https://pathfindertherapy.org.uk/:splat 3
 # Discovery Calls are open again; retain the former availability URL.
 /availability /book/ 302
 /availability/ /book/ 302
+
+# Preserve verified former Squarespace URLs. Do not redirect unpublished template posts.
+/home / 301
+/home/ / 301
+/lisbon-psychotherapy /psychotherapy-lisbon/ 301
+/lisbon-psychotherapy/ /psychotherapy-lisbon/ 301
+/privacy-policy /privacy/ 301
+/privacy-policy/ /privacy/ 301
+/client-referrals /contact/#professional-referrals 301
+/client-referrals/ /contact/#professional-referrals 301
+/blog /journal/ 301
+/blog/ /journal/ 301
+/blog/autonomy-attachment-and-the-search-for-security /knowledge-library/autonomy-attachment-and-the-search-for-security/ 301
+/blog/autonomy-attachment-and-the-search-for-security/ /knowledge-library/autonomy-attachment-and-the-search-for-security/ 301

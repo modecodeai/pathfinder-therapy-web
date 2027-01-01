@@ -29,7 +29,7 @@ const JOURNAL_STYLES = `<style id="pathfinder-organic-journal">
 export function buildJournalPage(shellHtml, articles, buildInteriorPage) {
   const bySlug = new Map(articles.map(article => [article.slug, article]));
   const featured = bySlug.get("how-does-emdr-work");
-  const selected = ["feelings-are-intelligent", "the-body-remembers", "what-is-trauma-therapy", "what-happens-in-a-first-therapy-session", "online-therapy", "transactional-analysis-and-physis"]
+  const selected = ["feelings-are-intelligent", "the-body-remembers", "what-is-trauma-therapy", "what-happens-in-a-first-therapy-session", "online-therapy", "transactional-analysis-and-physis", "autonomy-attachment-and-the-search-for-security"]
     .map(slug => bySlug.get(slug));
   if (!featured || selected.some(article => !article)) throw new Error("Journal links must resolve to published library articles.");
   const cards = selected.map(article => `<li class="knowledgeArticleItem"><p class="journalEssayCategory">${escapeHtml(article.category)}</p><h3><a href="${article.route}">${escapeHtml(article.title)}</a></h3><p>${escapeHtml(article.description)}</p><small>${escapeHtml(article.readTime)} read</small></li>`).join("");
