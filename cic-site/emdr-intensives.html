@@ -36,7 +36,10 @@
       "publisher": { "@id": "https://pathfindertherapy.org.uk/#organisation" },
       "breadcrumb": { "@id": "https://pathfindertherapy.org.uk/emdr-intensives#breadcrumb" },
       "mainEntity": { "@id": "https://pathfindertherapy.org.uk/emdr-intensives#service" },
-      "hasPart": { "@id": "https://pathfindertherapy.org.uk/emdr-intensives#five-day" }
+      "hasPart": [
+        { "@id": "https://pathfindertherapy.org.uk/emdr-intensives#five-day" },
+        { "@id": "https://pathfindertherapy.org.uk/emdr-intensives#worksheet" }
+      ]
     },
     {
       "@type": "BreadcrumbList",
@@ -74,6 +77,24 @@
         "encodingFormat": "application/pdf",
         "contentSize": "400 KB",
         "contentUrl": "https://pathfindertherapy.org.uk/downloads/five-day-veteran-emdr-intensive-programme.pdf"
+      }
+    },
+    {
+      "@type": "LearningResource",
+      "@id": "https://pathfindertherapy.org.uk/emdr-intensives#worksheet",
+      "name": "Veteran EMDR intensive practitioner worksheet",
+      "url": "https://pathfindertherapy.org.uk/emdr-intensives#worksheet",
+      "description": "One fillable or printable A4 page for trained EMDR practitioners. Plan goals, linked targets and feeder memories, five weekday mornings and afternoons, weekend support, a Monday review and follow-up. No prices or sign-up.",
+      "learningResourceType": "Worksheet",
+      "inLanguage": "en-GB",
+      "isAccessibleForFree": true,
+      "publisher": { "@id": "https://pathfindertherapy.org.uk/#organisation" },
+      "audience": { "@type": "Audience", "audienceType": "Trained EMDR practitioners" },
+      "encoding": {
+        "@type": "MediaObject",
+        "name": "Veteran EMDR intensive practitioner worksheet (PDF)",
+        "encodingFormat": "application/pdf",
+        "contentUrl": "https://pathfindertherapy.org.uk/downloads/veteran-emdr-intensive-practitioner-worksheet.pdf"
       }
     }
   ]
@@ -163,7 +184,7 @@
       <p class="intensive-links">
         <a href="#quick-answers">Quick answers</a>
         <a href="/downloads/five-day-veteran-emdr-intensive-programme.pdf" download type="application/pdf">Download the five-day programme (PDF)</a>
-        <a href="#practitioners">For EMDR practitioners</a>
+        <a href="#practitioners">Practitioner worksheet and guide</a>
       </p>
     </div>
   </section>
@@ -377,7 +398,12 @@
     <div>
       <p class="eyebrow">For trained EMDR practitioners</p>
       <h2 id="practitioners-title">Planning an EMDR intensive with a veteran</h2>
-      <p>Use this fictional case and the <a href="#timetable">weekday timetable</a> to discuss pacing in supervision. Larisa A. Traga’s EMDR intensives training informed the example. Pathfinder chose the timetable and fees.</p>
+      <div id="worksheet" class="intensive-file">
+        <a class="button button-secondary" href="/downloads/veteran-emdr-intensive-practitioner-worksheet.pdf" download type="application/pdf">Download the practitioner worksheet (PDF)</a>
+        <p>One A4 page to fill in or print. No prices or sign-up. Leave out names and identifying details.</p>
+      </div>
+      <p>Use the worksheet to map goals, linked targets and possible feeder memories. Plan each morning and afternoon across five weekdays, including weekend support, Monday’s review and follow-up.</p>
+      <p>The separate <a href="#five-day">five-day example with fees</a> and <a href="#timetable">weekday timetable</a> can help you discuss pacing in supervision. Larisa A. Traga’s EMDR intensives training informed this fictional case. Pathfinder chose the timetable and fees.</p>
       <h3>Questions for supervision</h3>
       <ol class="intensive-questions">
         <li><strong>Before Thursday</strong>, how would you check online suitability and agree a stop signal? What would you do if the connection dropped just after the veteran recalled the convoy?</li>
