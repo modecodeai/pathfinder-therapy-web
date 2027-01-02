@@ -4,9 +4,9 @@ export const guideUrl = origin + guideRoute;
 export const programmePdf = '/downloads/five-day-veteran-emdr-intensive-programme.pdf';
 export const worksheetPdf = '/downloads/veteran-emdr-intensive-practitioner-worksheet.pdf';
 const pdfButton = (path, label) => `<a class="pfProgrammeDownload" href="${path}" download type="application/pdf"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>${label} (PDF)</a>`;
-export const download = pdfButton(programmePdf, 'Download the five-day programme');
+export const download = pdfButton(programmePdf, 'Download the five-day example');
 const worksheetDownload = pdfButton(worksheetPdf, 'Download the practitioner worksheet');
-const programmeName = 'Five-day veteran EMDR intensive programme';
+const programmeName = 'Five-day veteran EMDR intensive programme example';
 const provider = { '@type': 'Organization', name: 'Pathfinder Therapy', url: origin + '/' };
 const intensivePerspective = 'https://www.emdria.org/blog/looking-beyond-session-length-understanding-emdr-intensives/';
 const veteranComparison = 'https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2018.01458/full';
@@ -23,14 +23,14 @@ export const emdrUk = 'https://emdrassociation.org.uk/discover-emdr/the-basics/'
 export const programmeResource = {
   '@type': 'DigitalDocument', '@id': origin + programmePdf + '#programme', name: programmeName,
   url: origin + programmePdf, inLanguage: 'en-GB', isAccessibleForFree: true, publisher: provider,
-  description: 'A fictional veteran case, five weekday treatment days in two blocks, daily timetables for Lisbon and online, Flash within the day, optional stabilisation appointments, preparation, follow-up and example fees.',
+  description: 'A fictional veteran case illustrating how to adapt the duration after assessment. Includes five example treatment days in two blocks, daily timetables for Lisbon and online, Flash within the day, optional stabilisation appointments, preparation, follow-up and example fees.',
   encoding: { '@type': 'MediaObject', encodingFormat: 'application/pdf', contentUrl: origin + programmePdf }
 };
 export const worksheetResource = {
   '@type': 'DigitalDocument', '@id': origin + worksheetPdf + '#worksheet', name: 'Veteran EMDR intensive practitioner worksheet',
   url: origin + worksheetPdf, inLanguage: 'en-GB', isAccessibleForFree: true, publisher: provider,
   audience: { '@type': 'Audience', audienceType: 'Trained EMDR practitioners' },
-  description: 'One fillable or printable A4 page for goals, linked targets and feeder memories, five weekday morning and afternoon plans, Flash, stabilisation, weekend support, Monday review and follow-up. No prices or sign-up.',
+  description: 'One reusable, fillable or printable A4 page for goals, linked targets and feeder memories, five example weekday plans, Flash, stabilisation, weekend support, Monday review and follow-up. No prices or sign-up.',
   encoding: { '@type': 'MediaObject', encodingFormat: 'application/pdf', contentUrl: origin + worksheetPdf }
 };
 
@@ -83,14 +83,14 @@ ${downloadStyles}
 
 export function buildPractitionerGuide(shell, buildInterior) {
   const title = 'EMDR Intensive Planning Guide for Practitioners | Pathfinder';
-  const description = 'Plan a five-day EMDR intensive for a veteran. Download a fillable practitioner worksheet or see an example programme with timings and fees.';
+  const description = 'Plan an EMDR intensive for a veteran. Adapt the number of days after assessment using a five-day example and a fillable practitioner worksheet.';
   const name = 'Planning an EMDR intensive for a veteran';
   const data = { '@context': 'https://schema.org', '@graph': [
     { '@type': 'LearningResource', '@id': guideUrl + '#guide', url: guideUrl, name, description,
       inLanguage: 'en-GB', isAccessibleForFree: true, publisher: provider,
       audience: { '@type': 'Audience', audienceType: 'EMDR-trained practitioners' },
       learningResourceType: 'Practitioner planning guide', datePublished: '2027-01-01',
-      teaches: 'Comparing clinical time with time reserved, planning a weekend break and reviewing an everyday goal after an intensive.',
+      teaches: 'Agreeing the number of treatment days at assessment, reviewing each block, planning a weekend break and checking an everyday goal.',
       hasPart: [programmeResource, worksheetResource].map(resource => ({ '@id': resource['@id'] })), citation: [emdria, nice, emdrUk, intensivePerspective, veteranComparison, psytrec, veteranCohort, phaseModel, intensiveModel, intensivePractice, flash, flashResearch] },
     programmeResource, worksheetResource,
     { '@type': 'BreadcrumbList', itemListElement: [
@@ -104,12 +104,12 @@ export function buildPractitionerGuide(shell, buildInterior) {
       <div>
         <p class="pgLabel">Pathfinder Therapy · Practitioner guide</p>
         <h1>${name}</h1>
-        <p class="pgLead">This five-day EMDR intensive example starts with a veteran who wants to enjoy breakfast with their daughter again. If you’re trained in EMDR, you can adapt the timetable and planning questions to your own practice.</p>
+        <p class="pgLead">A veteran wants to enjoy breakfast with their daughter again. At assessment, agree what would help and how much time to plan together. Your client may need fewer or more than five treatment days. Use this five-day example as a starting point.</p>
         <div class="pfDownloadRow">${download}<small>3 pages · Timetable and example fees · No sign-up</small></div>
         <p><a href="#planning-prompts">Get the worksheet and planning questions</a> &nbsp;·&nbsp; <a href="/emdr-intensives/#timetable">Read the timetable online</a> &nbsp;·&nbsp; <a href="#hybrid">Flash and stabilisation</a> &nbsp;·&nbsp; <a href="#block-review">Review the weekend break</a></p>
       </div>
       <aside class="pgWeek" aria-labelledby="pg-week">
-        <h2 id="pg-week">Five treatment days in two blocks</h2>
+        <h2 id="pg-week">One example · Five days in two blocks</h2>
         <dl>
           <div><dt>Before</dt><dd>Assess suitability and agree a separate preparation appointment.</dd></div>
           <div><dt>Thu–Fri</dt><dd>Map linked memories, begin if ready and plan the break.</dd></div>
@@ -147,15 +147,15 @@ export function buildPractitionerGuide(shell, buildInterior) {
     </div></section>
     <section class="pgWrap" id="planning-prompts" aria-labelledby="pg-plan">
       <p class="pgLabel">Reusable planning questions</p><h2 id="pg-plan">What would you change for your client?</h2>
-      <p>Use the worksheet to map the client’s goals, linked targets and feeder memories. Sketch each morning and afternoon across five weekdays, then agree weekend support, the Monday review and follow-up.</p>
+      <p>Map the client’s goals, linked targets and feeder memories. Fill in the mornings and afternoons you agree together. Leave unused days blank. For a longer programme, use a fresh worksheet for the next block and mark the agreed weekdays. Plan rest, weekend support and follow-up around the actual dates. Studio can schedule up to seven treatment days per intensive. <a href="/emdr-intensives/#programme-length">See an example of three blocks</a>.</p>
       <div class="pfDownloadRow">${worksheetDownload}<small>1 A4 page · Fillable or printable · No prices or sign-up</small></div>
       <p>For trained EMDR practitioners. Leave identifying details off the worksheet and keep them in your secure clinical record. You can also use these questions in supervision.</p>
       <ol class="pgList">
         <li><strong>1. Suitability and consent</strong>Why consider an intensive now? What would make weekly sessions, further preparation or a different approach more appropriate?</li>
         <li><strong>2. Goals and targets</strong>Which everyday activity matters to the client? Which past events and present triggers might be linked? How would the client like to respond next time? Agree which target comes first and what can wait.</li>
-        <li><strong>3. Time and fees</strong>How much clinical time is realistic each day? Where will you protect breaks and closure? Is Flash appropriate and agreed? Would separate stabilisation hours help? Confirm the total fee.</li>
+        <li><strong>3. Time and fees</strong>How many treatment days fit the assessment? How much time is realistic each day, including breaks and closure? Is Flash appropriate and agreed? Would separate stabilisation hours help?</li>
         <li><strong>4. Changing course</strong>What signals mean slow down or stop? If another memory emerges, how will you decide together whether to follow it, stay with the current target or defer it?</li>
-        <li><strong>5. Between blocks</strong>What remains unfinished? What support is available over the weekend? What would lead you to postpone the second block on Monday?</li>
+        <li><strong>5. Between blocks</strong>Review the goal and support available before each block. What would lead you to finish, pause or continue? A new target alone needn’t extend the programme. Agree additional weekday dates and the revised total in writing before extending it.</li>
         <li><strong>6. Follow-up</strong>How did the next breakfast compare with the starting point? If the veteran hasn’t tried it yet, how does it feel to imagine it? Agree next steps and ask permission before involving others in ongoing care.</li>
       </ol>
     </section>
