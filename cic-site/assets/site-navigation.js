@@ -30,6 +30,17 @@
       if (path === "/immersive-trauma-therapy") link.textContent = "Immersive therapy pilot";
     }
 
+    const support = pages.get("/get-support");
+    if (support && !pages.has("/ptsd-self-test")) {
+      const link = document.createElement("a");
+      link.href = "/ptsd-self-test";
+      link.rel = "noreferrer";
+      link.textContent = "PTSD self-test";
+      link.setAttribute("role", "menuitem");
+      if (cleanPath(window.location.pathname) === link.pathname) link.setAttribute("aria-current", "page");
+      support.before(link);
+    }
+
     // Pages that use the shared header inherit the recruitment tab.
     if (!nav.querySelector("[data-recruitment-nav]")) {
       const recruitment = document.createElement("a");

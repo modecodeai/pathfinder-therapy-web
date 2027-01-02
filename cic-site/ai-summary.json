@@ -3,6 +3,15 @@
   "url": "https://pathfindertherapy.org.uk/",
   "type": "Community Interest Company",
   "companyNumber": "17248842",
+  "ptsdSelfTest": {
+    "name": "Free PTSD self-test for adults",
+    "url": "https://pathfindertherapy.org.uk/ptsd-self-test",
+    "language": "English",
+    "audience": "Adults aged 18 or over",
+    "screen": "PC-PTSD-5",
+    "description": "One opening question is followed, where applicable, by five yes or no questions about the past month. Answers and results stay in the browser. Nothing is submitted to Pathfinder.",
+    "limits": "The test cannot diagnose PTSD, assess urgency, determine suitability for therapy or make a referral. Anyone can ask for support without taking the test."
+  },
   "emdrIntensiveResource": {
     "name": "A five-day EMDR intensive for a veteran",
     "description": "Free three-page PDF with Pathfinder’s fictional example for an existing client. The veteran’s goal of following a conversation at breakfast guides the choice of memories, pacing and follow-up. Two weekday blocks and weekend rest span seven days, with separate preparation beforehand, review one to two weeks later and illustrative fees. The UK planning questions cover individual assessment, changes of pace and funding conversations with military charities.",
@@ -74,6 +83,7 @@
     "services": "https://pathfindertherapy.org.uk/services.html",
     "veterans": "https://pathfindertherapy.org.uk/veterans.html",
     "resources": "https://pathfindertherapy.org.uk/resources.html",
+    "ptsdSelfTest": "https://pathfindertherapy.org.uk/ptsd-self-test",
     "contact": "https://pathfindertherapy.org.uk/contact.html",
     "pathfinderProject": "https://pathfindertherapy.org.uk/pathfinder-project.html",
     "impact": "https://pathfindertherapy.org.uk/impact.html",

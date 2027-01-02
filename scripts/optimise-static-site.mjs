@@ -133,7 +133,10 @@ export async function optimiseStaticSite(root, { cic = false } = {}) {
       const hero = images.get(path.join(root, "assets/hero-mountain-path.jpg"));
       if (hero) heroPreload = `<link rel="preload" as="image" href="${hero.small.url}" media="(max-width: 700px)" fetchpriority="high"><link rel="preload" as="image" href="${hero.largest.url}" media="(min-width: 701px)" fetchpriority="high">`;
     }
-    html = html.replace(/<\/head>/i, `${connections}${fontHints}${heroPreload}${variables}</head>`);
+    // The CIC self-test uses only local styles and permits no inline CSS or external requests.
+    if (!(cic && file === path.join(root, "ptsd-self-test.html"))) {
+      html = html.replace(/<\/head>/i, `${connections}${fontHints}${heroPreload}${variables}</head>`);
+    }
     // A same-origin preconnect cannot establish anything earlier than the document.
     html = html.replace(/<link\b(?=[^>]*rel="preconnect")(?=[^>]*href="\/")[^>]*>/gi, "");
     await writeFile(file, html);
