@@ -159,6 +159,7 @@ export const SERVICE_PAGES = [
     ],
     paragraphs: [
       "You can start with what’s happening now. Perhaps a memory keeps interrupting your sleep, or an everyday sound leaves you feeling on edge. You can describe that to Brent without going into the details of what happened.",
+      'If you’re wondering about PTSD, you can use the <a href="/ptsd-self-test/">free PTSD self-test for adults</a>. It cannot diagnose PTSD or tell you whether EMDR would suit you.',
       "A 15-minute Discovery Call on Zoom gives you time to ask questions and check availability. It is separate from a paid therapy session and carries no obligation to continue.",
       "If you decide to work together, you and Brent agree what you’d like to change, how to signal a pause and what support you have between sessions. You review progress together. Some people choose focused work on one difficulty, while others explore EMDR as part of longer psychotherapy.",
       'Launching soon · <a href="/emdr-intensives/">EMDR intensive therapy</a>. You can <a href="/emdr-intensives/#weekly">compare weekly EMDR with consecutive treatment days</a> and read what we discuss when <a href="/emdr-intensives/#trauma">PTSD or complex trauma</a> is part of the picture. Allow at least seven calendar days for preparation, treatment, rest and follow-up.',

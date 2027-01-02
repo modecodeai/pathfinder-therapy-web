@@ -36,6 +36,7 @@ export const NAV_ITEMS = [
 
 export const RESOURCES_LINKS = [
   { href: "/knowledge-library/", label: "Knowledge Library" },
+  { href: "/ptsd-self-test/", label: "PTSD self-test" },
   { href: "/journal/", label: "Journal" },
   { href: "/research/", label: "Research" },
   { href: "/faq/", label: "FAQ" },

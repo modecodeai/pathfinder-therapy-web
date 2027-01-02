@@ -39,6 +39,7 @@ export const KNOWLEDGE_ARTICLE_META = [
     ],
     related: [
       { href: "/trauma-therapy-lisbon/", label: "Trauma therapy in Lisbon and online" },
+      { href: "/ptsd-self-test/", label: "Free PTSD self-test for adults" },
       { href: "/knowledge-library/can-therapy-help-anxiety/", label: "Can therapy help anxiety?" },
       { href: "/knowledge-library/the-body-remembers/", label: "The body remembers." }
     ]
@@ -55,6 +56,7 @@ export const KNOWLEDGE_ARTICLE_META = [
     related: [
       { href: "/emdr-therapy-lisbon/", label: "EMDR in Lisbon: sessions, fees and the first conversation" },
       { href: "/therapy/emdr/", label: "EMDR assessment, preparation and treatment" },
+      { href: "/ptsd-self-test/", label: "PTSD self-test for adults" },
       { href: "/online-emdr-therapy-uk/", label: "Online EMDR for people in the UK" },
       { href: "/knowledge-library/what-is-trauma-therapy/", label: "What is trauma therapy?" }
     ]
@@ -153,7 +155,10 @@ export const KNOWLEDGE_ARTICLE_META = [
       "Why can transition from military life feel difficult?",
       "Does trauma always look dramatic?"
     ],
-    related: [{ href: "/knowledge-library/what-is-trauma-therapy/", label: "What is trauma therapy?" }]
+    related: [
+      { href: "/knowledge-library/what-is-trauma-therapy/", label: "What is trauma therapy?" },
+      { href: "/ptsd-self-test/", label: "Free PTSD self-test for adults" }
+    ]
   },
   {
     slug: "transactional-analysis-and-physis",

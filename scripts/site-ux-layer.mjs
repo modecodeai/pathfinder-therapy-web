@@ -158,6 +158,7 @@ export function buildLlmsTxt() {
 - https://www.pathfindertherapy.com/contact/
 - https://www.pathfindertherapy.com/crisis-support/
 - https://www.pathfindertherapy.com/knowledge-library/
+- [Free PTSD self-test in English for adults aged 18 and over](https://www.pathfindertherapy.com/ptsd-self-test/). The PC-PTSD-5 starts with one opening question and, where applicable, five yes/no questions about the past month. The result is calculated in the browser. The page does not save or submit answers or results. It cannot diagnose PTSD, select a treatment, triage someone or make a referral.
 
 ## Local service pages (Lisbon)
 - https://www.pathfindertherapy.com/psychotherapy-lisbon/
@@ -314,6 +315,16 @@ export function buildAiSummaryJson() {
         "https://www.pathfindertherapy.com/emdr-therapy-lisbon/",
         "https://www.pathfindertherapy.com/english-speaking-therapist-lisbon/"
       ],
+      ptsd_self_test: {
+        url: "https://www.pathfindertherapy.com/ptsd-self-test/",
+        instrument: "PC-PTSD-5",
+        audience: "Adults aged 18 and over",
+        language: "English",
+        is_free: true,
+        questions: "One opening question followed, where applicable, by five yes/no questions about the past month.",
+        privacy: "The result is calculated in the browser. The page does not save or transmit answers or results.",
+        limits: "This screen cannot diagnose PTSD, select a treatment, triage someone or make a referral."
+      },
       crisis_support: "https://www.pathfindertherapy.com/crisis-support/"
     },
     null,

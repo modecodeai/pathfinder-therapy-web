@@ -83,6 +83,7 @@ function body() {
     <p>EMDR stands for Eye Movement Desensitisation and Reprocessing. It is a structured psychotherapy approach that can help people work through distress associated with traumatic experiences. Processing may involve guided eye movements or other forms of alternating stimulation while attending to parts of an experience.</p>
     <p>At Pathfinder, the work starts with understanding your circumstances and whether EMDR is appropriate. Preparation, the therapeutic relationship and your ability to pause are part of the process. You do not need to know in advance whether EMDR is the right approach for you.</p>
     <p>EMDR is included in <a href="https://www.nice.org.uk/guidance/ng116/chapter/recommendations">NICE guidance for PTSD</a> in specified circumstances. Suitability is assessed individually; the guidance does not mean it is the right treatment for everyone.</p>
+    <p>If you’re 18 or over, you can <a href="/ptsd-self-test/">take the free PTSD self-test</a>. You’ll see the result in your browser. The test cannot diagnose PTSD.</p>
     <p><a href="/knowledge-library/how-does-emdr-work/">Read more about how EMDR works</a></p>
     <p>Would several days focused on one goal suit you? Our <a href="/emdr-intensives/#online">online EMDR intensives for UK adults</a> are launching soon. The two-day example costs £800 including preparation and follow-up, before any separate assessment. See <a href="/emdr-intensives/#time-away">how much time to set aside</a> for the appointments and breaks.</p>
   </div></section>

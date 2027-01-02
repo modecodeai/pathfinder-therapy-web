@@ -320,6 +320,7 @@ export function buildIntensivePage(shell, buildInterior) {
       </div>
       <div class="dayAgenda">
         <h3>What if I have PTSD?</h3>
+        <p>The <a href="/ptsd-self-test/">PTSD self-test for adults</a> can help you put words to what you’ve noticed in the past month. It cannot diagnose PTSD or decide whether an intensive would suit you.</p>
         <p><a href="${nice}">NICE guidance on post-traumatic stress disorder (PTSD)</a> covers non-combat-related trauma in its recommendations on when to offer or consider EMDR for adults (NG116, 1.6.18–1.6.19). A veteran may be asking for help with something that happened during service or in civilian life. We start by asking which experience is affecting you now.</p>
         <p>The five-day timetable below is Pathfinder’s illustration. NICE does not prescribe this schedule.</p>
         <h3 id="complex-trauma">What changes with complex trauma?</h3>

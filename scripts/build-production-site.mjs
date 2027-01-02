@@ -70,6 +70,7 @@ const LIVE_SITEMAP =
   process.env.PATHFINDER_SITEMAP_URL ?? "https://www.pathfindertherapy.com/sitemap.xml";
 const FALLBACK_SITEMAP = `${PREVIEW_ORIGIN}/sitemap.xml`;
 const OUT_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "out");
+const selfTestRoute = "/ptsd-self-test/";
 
 const ATTRIBUTION_SCRIPT = `<script id="pathfinder-lead-attribution">
 (function () {
@@ -340,6 +341,25 @@ async function walkHtmlFiles(dir) {
     }
   }
   return files;
+}
+
+// Protect only links to the standalone screen. The browser still performs
+// normal navigation, including keyboard activation and opening a new tab.
+function protectSelfTestLinks(html) {
+  if (!html.includes(`href="${selfTestRoute}"`)) return html;
+  const guard = `<script id="pathfinder-private-navigation">
+(function () {
+  function privateLink(event) {
+    if (event.target.closest?.("a[data-private-screen]")) event.stopImmediatePropagation();
+  }
+  ["click", "auxclick"].forEach(function (name) {
+    window.addEventListener(name, privateLink, true);
+  });
+})();
+</script>`;
+  return html
+    .replace(/<a\b([^>]*?)href="\/ptsd-self-test\/"/g, '<a$1href="/ptsd-self-test/" rel="noreferrer" data-private-screen')
+    .replace(/<script\b/i, marker => guard + marker);
 }
 
 async function embedBuildProvenance() {
@@ -1148,6 +1168,7 @@ function patchSitemap(sitemapXml) {
     { loc: "https://www.pathfindertherapy.com/therapy/emdr/", priority: "0.9" },
     { loc: intensiveUrl, priority: "0.9" },
     { loc: guideUrl, priority: "0.8" },
+    { loc: "https://www.pathfindertherapy.com" + selfTestRoute, priority: "0.8" },
     { loc: "https://www.pathfindertherapy.com/therapy/online/", priority: "0.9" },
     { loc: "https://www.pathfindertherapy.com/psychotherapy-lisbon/", priority: "0.88" },
     { loc: "https://www.pathfindertherapy.com/trauma-therapy-lisbon/", priority: "0.88" },
@@ -1184,7 +1205,8 @@ function patchSitemap(sitemapXml) {
     const location = entry.match(/<loc>([^<]+)<\/loc>/)?.[1];
     if (!location) return entry;
     const route = new URL(location).pathname;
-    const releaseDate = [guideRoute, intensiveRoute, "/", "/knowledge-library/veterans-and-trauma/", "/knowledge-library/how-does-emdr-work/", "/knowledge-library/what-is-trauma-therapy/", "/knowledge-library/can-therapy-help-anxiety/", "/therapy/", "/fees/", "/therapy/emdr/", "/therapy/online/", "/emdr-therapy-lisbon/", UK_EMDR_ROUTE, "/journal/", "/knowledge-library/", "/trauma-therapy-lisbon/", "/english-speaking-therapist-lisbon/"].includes(route) ? "2027-01-01"
+    const releaseDate = route === selfTestRoute ? "2027-01-02"
+      : [guideRoute, intensiveRoute, "/", "/knowledge-library/veterans-and-trauma/", "/knowledge-library/how-does-emdr-work/", "/knowledge-library/what-is-trauma-therapy/", "/knowledge-library/can-therapy-help-anxiety/", "/therapy/", "/fees/", "/therapy/emdr/", "/therapy/online/", "/emdr-therapy-lisbon/", UK_EMDR_ROUTE, "/journal/", "/knowledge-library/", "/trauma-therapy-lisbon/", "/english-speaking-therapist-lisbon/"].includes(route) ? "2027-01-01"
       : route === "/knowledge-library/autonomy-attachment-and-the-search-for-security/" ? "2026-02-14"
       : decemberReview.has(route) ? "2026-12-14"
       : seoMetadataUpdates.has(route) ? "2026-12-03"
@@ -1310,6 +1332,7 @@ async function main() {
     ...getServicePageRoutes(),
     intensiveRoute,
     guideRoute,
+    selfTestRoute,
     UK_EMDR_ROUTE,
     ALCOBACA_ROUTE,
     ...getLocalLandingRoutes(),
@@ -1512,7 +1535,6 @@ async function main() {
     // Optional redirects file.
   }
 
-  await embedBuildProvenance();
   await cp(path.join(repoRoot, "public", "robots.txt"), path.join(OUT_DIR, "robots.txt"));
   await applyLisbonRedesign(OUT_DIR);
   await applyAlcobacaPractice(OUT_DIR);
@@ -1555,6 +1577,16 @@ async function main() {
   await applyLisbonRefinement(OUT_DIR);
   await applyLisbonImagery(OUT_DIR);
   await optimiseStaticSite(OUT_DIR);
+  // Install the click guard before the first tag script on referring pages.
+  for (const file of await walkHtmlFiles(OUT_DIR)) {
+    const html = await readFile(file, "utf8");
+    const guarded = protectSelfTestLinks(html);
+    if (guarded !== html) await writeFile(file, guarded, "utf8");
+  }
+  // Copy the independent page last, outside the site shell, tracking, booking,
+  // branding and asset rewrites. Only the build provenance meta is added.
+  await cp(path.join(repoRoot, "public", selfTestRoute), path.join(OUT_DIR, selfTestRoute), { recursive: true });
+  await embedBuildProvenance();
   // Cloudflare Pages uses this file for unmatched paths instead of serving the homepage.
   await cp(path.join(repoRoot, "public", "404.html"), path.join(OUT_DIR, "404.html"));
 

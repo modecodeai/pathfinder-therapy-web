@@ -118,6 +118,7 @@ export const LOCAL_LANDING_PAGES = [
         <h3>What if weekly therapy is difficult to arrange?</h3>
         <p>When memories keep interrupting daily life, you can ask about <a href="/therapy/emdr/">regular EMDR sessions</a>. If work or travel makes weekly visits difficult, you can also <a href="/emdr-intensives/#weekly">compare weekly EMDR with two or three consecutive treatment days</a>. EMDR intensive therapy is launching soon.</p>
         <p>For <a href="/emdr-intensives/#trauma">PTSD and complex trauma</a>, we discuss what you want to change in daily life, how you feel between appointments and whether a longer gap would help.</p>
+        <p>Want to reflect on the past month before talking to someone? The <a href="/ptsd-self-test/">free PTSD self-test for adults</a> is in English. Your answers stay in your browser.</p>
         <p><a href="/knowledge-library/what-is-trauma-therapy/">What is trauma therapy?</a> · <a href="/knowledge-library/the-body-remembers/">The body remembers</a></p>`
       ),
       section(
@@ -159,6 +160,7 @@ export const LOCAL_LANDING_PAGES = [
         "Trauma, anxiety, and persistent distress",
         "emdr-who",
         `<p>EMDR is often considered for trauma-related symptoms, persistent anxiety linked to past events, and patterns that feel stuck despite talking therapy. Suitability is discussed in an initial consultation.</p>
+        <p>You can use the <a href="/ptsd-self-test/">PTSD self-test for adults</a> to think about symptoms you might want to discuss. It cannot diagnose PTSD or recommend a therapy.</p>
         <p><a href="/trauma-therapy-lisbon/">Trauma therapy Lisbon</a></p>`
       ),
       section(
