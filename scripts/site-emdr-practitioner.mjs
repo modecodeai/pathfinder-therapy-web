@@ -10,20 +10,27 @@ const programmeName = 'Five-day veteran EMDR intensive programme';
 const provider = { '@type': 'Organization', name: 'Pathfinder Therapy', url: origin + '/' };
 const intensivePerspective = 'https://www.emdria.org/blog/looking-beyond-session-length-understanding-emdr-intensives/';
 const veteranComparison = 'https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2018.01458/full';
+const psytrec = 'https://www.psytrec.nl/clienten/onze-aanpak';
+const veteranCohort = 'https://pubmed.ncbi.nlm.nih.gov/40536014/';
+const phaseModel = 'https://www.ticti.org/treatment/phase-model-therapy/';
+const intensiveModel = 'https://www.ticti.org/intensive-trauma-therapy/';
+const intensivePractice = 'https://www.ticti.org/intensive-trauma-therapy/what-expect/';
+const flash = 'https://www.ticti.org/treatment/flash-technique-therapy/';
+const flashResearch = 'https://www.frontiersin.org/journals/psychiatry/articles/10.3389/fpsyt.2023.1273704/full';
 const emdria = 'https://www.emdria.org/blog/the-eight-phases-of-emdr-therapy/';
 export const nice = 'https://www.nice.org.uk/guidance/ng116/chapter/Recommendations';
 export const emdrUk = 'https://emdrassociation.org.uk/discover-emdr/the-basics/';
 export const programmeResource = {
   '@type': 'DigitalDocument', '@id': origin + programmePdf + '#programme', name: programmeName,
   url: origin + programmePdf, inLanguage: 'en-GB', isAccessibleForFree: true, publisher: provider,
-  description: 'A fictional veteran case, five weekday treatment days in two blocks, daily timetables for Lisbon and online, preparation, follow-up and example fees.',
+  description: 'A fictional veteran case, five weekday treatment days in two blocks, daily timetables for Lisbon and online, Flash within the day, optional stabilisation appointments, preparation, follow-up and example fees.',
   encoding: { '@type': 'MediaObject', encodingFormat: 'application/pdf', contentUrl: origin + programmePdf }
 };
 export const worksheetResource = {
   '@type': 'DigitalDocument', '@id': origin + worksheetPdf + '#worksheet', name: 'Veteran EMDR intensive practitioner worksheet',
   url: origin + worksheetPdf, inLanguage: 'en-GB', isAccessibleForFree: true, publisher: provider,
   audience: { '@type': 'Audience', audienceType: 'Trained EMDR practitioners' },
-  description: 'One fillable or printable A4 page for goals, linked targets and feeder memories, five weekday morning and afternoon plans, weekend support, Monday review and follow-up. No prices or sign-up.',
+  description: 'One fillable or printable A4 page for goals, linked targets and feeder memories, five weekday morning and afternoon plans, Flash, stabilisation, weekend support, Monday review and follow-up. No prices or sign-up.',
   encoding: { '@type': 'MediaObject', encodingFormat: 'application/pdf', contentUrl: origin + worksheetPdf }
 };
 
@@ -65,7 +72,7 @@ const guideStyle = `<style id="pf-emdr-guide">
 .pfGuide .pgSteps li:last-child{padding-bottom:0;border:0}
 .pfGuide .pgSteps h3{font-size:18px}
 .pfGuide .pgSource p{font-size:15px}
-.pfGuide :is(#planning-prompts,#block-review){scroll-margin-top:110px}
+.pfGuide :is(#planning-prompts,#hybrid,#block-review){scroll-margin-top:110px}
 .pfGuide .pgList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:50px;list-style:none;margin-top:25px}
 .pfGuide .pgList li{display:block;border-top:1px solid #36516b;padding:18px 0;break-inside:avoid}
 .pfGuide .pgList strong{color:var(--studio-white);display:block;margin-bottom:5px;font-weight:600}
@@ -84,7 +91,7 @@ export function buildPractitionerGuide(shell, buildInterior) {
       audience: { '@type': 'Audience', audienceType: 'EMDR-trained practitioners' },
       learningResourceType: 'Practitioner planning guide', datePublished: '2027-01-01',
       teaches: 'Comparing clinical time with time reserved, planning a weekend break and reviewing an everyday goal after an intensive.',
-      hasPart: [programmeResource, worksheetResource].map(resource => ({ '@id': resource['@id'] })), citation: [emdria, nice, emdrUk, intensivePerspective, veteranComparison] },
+      hasPart: [programmeResource, worksheetResource].map(resource => ({ '@id': resource['@id'] })), citation: [emdria, nice, emdrUk, intensivePerspective, veteranComparison, psytrec, veteranCohort, phaseModel, intensiveModel, intensivePractice, flash, flashResearch] },
     programmeResource, worksheetResource,
     { '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: origin + '/' },
@@ -99,7 +106,7 @@ export function buildPractitionerGuide(shell, buildInterior) {
         <h1>${name}</h1>
         <p class="pgLead">This five-day EMDR intensive example starts with a veteran who wants to enjoy breakfast with their daughter again. If you’re trained in EMDR, you can adapt the timetable and planning questions to your own practice.</p>
         <div class="pfDownloadRow">${download}<small>3 pages · Timetable and example fees · No sign-up</small></div>
-        <p><a href="#planning-prompts">Get the worksheet and planning questions</a> &nbsp;·&nbsp; <a href="/emdr-intensives/#timetable">Read the timetable online</a> &nbsp;·&nbsp; <a href="#block-review">Review the weekend break</a></p>
+        <p><a href="#planning-prompts">Get the worksheet and planning questions</a> &nbsp;·&nbsp; <a href="/emdr-intensives/#timetable">Read the timetable online</a> &nbsp;·&nbsp; <a href="#hybrid">Flash and stabilisation</a> &nbsp;·&nbsp; <a href="#block-review">Review the weekend break</a></p>
       </div>
       <aside class="pgWeek" aria-labelledby="pg-week">
         <h2 id="pg-week">Five treatment days in two blocks</h2>
@@ -124,6 +131,20 @@ export function buildPractitionerGuide(shell, buildInterior) {
         <li><h3>Monday to Wednesday</h3><p>Review sleep, current safety, distress and the ability to stay present before deciding what to resume. A change of pace, more preparation or a pause are all options. If the veteran feels ready, invite them to imagine the tray falling at their next breakfast. What would help them turn back to the conversation?</p></li>
       </ol>
     </div></section>
+    <section id="hybrid" aria-labelledby="hybrid-title"><div class="pgWrap pgGrid">
+      <div><p class="pgLabel">Pathfinder’s hybrid approach</p><h2 id="hybrid-title">How we plan the intensive and the hours around it</h2>
+        <p>From <a href="${phaseModel}">Ricky Greenwald’s phase model</a> and <a href="${intensivePractice}">one-to-one intensive work</a>, we draw on preparation, a shared goal and a sequence of memories agreed with the client. We return to the breakfast goal when rehearsing a future situation and again at follow-up.</p>
+        <p>The <a href="${intensiveModel}">Trauma Institute &amp; Child Trauma Institute (TICTI) programme</a> includes Flash among the methods available during intensive therapy. TICTI typically works over five consecutive days of up to six hours. Pathfinder’s example splits five weekdays into two blocks with a weekend for rest.</p>
+        <p>Ad de Jongh and the <a href="${psytrec}">PSYTREC team</a> inform our use of concentrated days and education about trauma. On Thursday, explore why a falling tray might set off a sense of danger. If the veteran wishes, include movement adapted to their mobility within clinical time. Keep breaks and lunch free.</p>
+        <p>PSYTREC combines EMDR with prolonged exposure, physical activity and psychoeducation across a team of therapists. <a href="${veteranCohort}">Reij and colleagues studied that combination</a>. Their findings cannot establish the effects of Pathfinder’s individual five-day plan. No endorsement is implied.</p>
+      </div>
+      <ol class="pgSteps">
+        <li><h3>Friday · Flash within the intensive</h3><p>The <a href="${flash}">Flash Technique</a> is part of the intensive and included in the day fee. Friday is one example. Review the choice of method with the client throughout both blocks. A trained practitioner can discuss it for the agreed target, explain possible distress and alternatives, and seek informed consent. Check the client’s response and allow for closure. The client can decline or stop.</p>
+        <p>Flash is memory work. A stabilisation hour can focus entirely on staying present. <a href="${flashResearch}">Early research on Flash with workshop participants</a> leaves its added benefit in this veteran programme uncertain.</p></li>
+        <li><h3>Monday · Change the plan if needed</h3><p>If the veteran reports poor sleep and feeling disconnected, review safety and support first. They may prefer to postpone the block, use a separate 60-minute weekday appointment for stabilisation and reassess before setting new dates.</p></li>
+        <li><h3>Before, between or after blocks</h3><p>Agree what each extra hour is for and when to review it. Options include returning to intensive work, weekly therapy or a pause. These hours sit outside the example preparation and follow-up appointments. Confirm any extra fee in advance.</p></li>
+      </ol>
+    </div></section>
     <section class="pgWrap" id="planning-prompts" aria-labelledby="pg-plan">
       <p class="pgLabel">Reusable planning questions</p><h2 id="pg-plan">What would you change for your client?</h2>
       <p>Use the worksheet to map the client’s goals, linked targets and feeder memories. Sketch each morning and afternoon across five weekdays, then agree weekend support, the Monday review and follow-up.</p>
@@ -132,7 +153,7 @@ export function buildPractitionerGuide(shell, buildInterior) {
       <ol class="pgList">
         <li><strong>1. Suitability and consent</strong>Why consider an intensive now? What would make weekly sessions, further preparation or a different approach more appropriate?</li>
         <li><strong>2. Goals and targets</strong>Which everyday activity matters to the client? Which past events and present triggers might be linked? How would the client like to respond next time? Agree which target comes first and what can wait.</li>
-        <li><strong>3. Time and fees</strong>How much clinical time is realistic each day? Have you allowed for check-ins, breaks, closure, separate appointments and an agreed total fee?</li>
+        <li><strong>3. Time and fees</strong>How much clinical time is realistic each day? Where will you protect breaks and closure? Is Flash appropriate and agreed? Would separate stabilisation hours help? Confirm the total fee.</li>
         <li><strong>4. Changing course</strong>What signals mean slow down or stop? If another memory emerges, how will you decide together whether to follow it, stay with the current target or defer it?</li>
         <li><strong>5. Between blocks</strong>What remains unfinished? What support is available over the weekend? What would lead you to postpone the second block on Monday?</li>
         <li><strong>6. Follow-up</strong>How did the next breakfast compare with the starting point? If the veteran hasn’t tried it yet, how does it feel to imagine it? Agree next steps and ask permission before involving others in ongoing care.</li>

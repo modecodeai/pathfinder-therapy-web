@@ -61,7 +61,7 @@ export const veteranTimetable = [
   {
     weekday: 'Thursday', title: 'Agree where to start',
     activities: [
-      'Check how the veteran is feeling. Talk through the café incident and what staying for breakfast would mean.',
+      'Check how the veteran is feeling. Explore why a falling tray can signal danger and why breakfast matters.',
       'Map the convoy crash, the alarm on base and the sound of the tray. Practise a signal to pause and ways to settle.',
       'If the veteran feels ready, begin EMDR with the convoy memory in short stages. Check in between them.',
       'Review what came up, return attention to the room and agree what would help this evening.'
@@ -72,7 +72,7 @@ export const veteranTimetable = [
     activities: [
       'Check sleep and how the crash feels today. An earlier memory of listening for trouble at home comes to mind.',
       'Explore how this possible feeder memory connects to feeling on guard. Choose together what to work on next.',
-      'Continue with the agreed memory if manageable. Check how the veteran feels now and what can wait.',
+      'If the veteran agrees, the therapist can use the Flash Technique with the chosen memory. Check how it feels now.',
       'Draw together the first two days. Settle, note where to resume and write down who to contact during the break.'
     ]
   },
@@ -187,7 +187,7 @@ const styles = `<style id="pf-intensive-style">
 .pfDay details p{margin:0 0 20px}
 .pfDay .dayEnd{max-width:740px;text-align:center}
 .pfDay .dayEnd .dayActions{justify-content:center}
-.pfDay :is(#weekly,#trauma,#online,#five-day,#fees,#five-price,#time-away,#complex-trauma,#day-fit){scroll-margin-top:110px}
+.pfDay :is(#weekly,#trauma,#online,#hybrid,#five-day,#fees,#five-price,#time-away,#complex-trauma,#day-fit){scroll-margin-top:110px}
 .pfDay .fiveLead{max-width:54em;margin-top:16px}
 .pfDay .fiveWeek{display:grid;grid-template-columns:2fr 2fr 3fr;gap:8px;margin:25px 0 35px}
 .pfDay .fiveWeek div{border-top:3px solid var(--studio-accent);padding:12px 13px;background:var(--studio-panel)}
@@ -281,6 +281,7 @@ export function buildIntensivePage(shell, buildInterior) {
     hasPart: [
       ['weekly', 'Weekly EMDR or an intensive?'], ['trauma', 'PTSD and complex trauma'],
       ['fees', 'Day rates and worked examples'], ['time-away', 'Time to set aside for treatment and follow-up'],
+      ['hybrid', 'Flash during intensive days and extra support between blocks'],
       ['five-day', 'A five-day veteran example'], ['online', 'Online EMDR intensives in the UK and Portugal']
     ].map(([anchor, name]) => ({ '@type': 'WebPageElement', name, url: intensiveUrl + '#' + anchor }))
   };
@@ -304,7 +305,7 @@ export function buildIntensivePage(shell, buildInterior) {
       <p><a href="/about/#brent-kelly">Brent Kelly</a> is a psychotherapist and veteran. He will talk with you about what you want to change, what helps you feel steady and who can support you afterwards.</p>
       <nav class="daySections" aria-label="Planning an intensive">
         <a href="#trauma">PTSD and complex trauma</a><a href="#online">Joining online</a>
-        <a href="#time-away">Time to set aside</a><a href="#timetable">Daily timetable</a>
+        <a href="#hybrid">Flash and extra support</a><a href="#time-away">Time to set aside</a><a href="#timetable">Daily timetable</a>
       </nav></div>
       <div class="dayAgenda">
         <h3>Weekly appointments</h3><p>Our <a href="/therapy/emdr/">standard EMDR sessions</a> last 50 minutes in Portugal or 60 minutes online in the UK. A week between sessions gives you time to notice changes in everyday life and talk them through next time.</p>
@@ -351,6 +352,20 @@ export function buildIntensivePage(shell, buildInterior) {
         <h3>Longer programmes</h3><p>If more time is appropriate, we can discuss five or six treatment days split into blocks of two or three. See how this could work in a <a href="#five-day">five-day EMDR intensive for a veteran</a>. We allow time to rest and review before deciding whether to continue. A shorter, single day may be enough for a narrower piece of work.</p>
       </div>
     </div></section>
+    <section id="hybrid" class="dayTint" aria-labelledby="hybrid-title"><div class="dayWrap dayPair">
+      <div><p class="dayLabel">Pathfinder’s hybrid approach</p><h2 id="hybrid-title">How does Flash fit into an intensive?</h2>
+        <p>The <strong>Flash Technique is part of the intensive</strong>. Your day fee covers Flash within booked hours. You and your therapist can decide together whether and when to use it on any treatment day. You can decline or stop at any time.</p>
+        <p>For example, the sound of the crash may still feel overwhelming on Friday. A therapist trained in Flash can explain how it works and ask for your informed consent. The aim is to ease the distress linked to that memory while you focus on something engaging. We check together how you feel afterwards.</p>
+        <p>Flash involves memory work and can bring up difficult feelings. We can also spend time helping you feel steady without going into the memory.</p>
+      </div>
+      <div class="dayAgenda">
+        <h3>What if I need more support?</h3>
+        <p>We can combine intensive days with one or more <strong>60-minute stabilisation sessions</strong> on weekdays before, between or after blocks. You might use that hour to practise feeling present, identify early signs of distress or plan support at home.</p>
+        <h3>What if I’m not ready on Monday?</h3>
+        <p>If you’ve barely slept or feel disconnected, we can postpone the next block and agree an hour of support. We’ll review whether to set new dates, move to weekly sessions or pause. Weekends stay free.</p>
+        <p>These extra hours are separate from preparation and follow-up. We agree any additional fee in advance. <a href="#fees">See what the examples include</a>.</p>
+      </div>
+    </div></section>
     <section id="five-day" aria-labelledby="five-day-title"><div class="dayWrap">
       <p class="dayLabel">Fictional example · Lisbon and online · Launching soon</p>
       <h2 id="five-day-title">What could a five-day EMDR intensive for a veteran look like?</h2>
@@ -387,7 +402,7 @@ export function buildIntensivePage(shell, buildInterior) {
     <section class="dayTint" id="fees" aria-labelledby="day-cost"><div class="dayWrap dayPair">
       <div><p class="dayLabel">Planned fees · Launching soon</p><h2 id="day-cost">What does an EMDR intensive cost?</h2>
       <p>We reserve full treatment days. Each example includes the number of days shown, one separate preparation appointment and one follow-up. Breaks, an hour for lunch each day and rest days carry no charge.</p>
-      <p>For a longer programme, see the <a href="#five-price">five-day fee breakdown</a>.</p>
+      <p>The day fee includes the Flash Technique when agreed. <a href="#hybrid">Extra stabilisation appointments</a> sit outside the totals. We agree any extra fee in advance. See the <a href="#five-price">five-day fee breakdown</a>.</p>
       <p class="dayExample"><strong>Two days online in the UK.</strong> Two days at £320 cost £640. A preparation appointment and a review at £80 each bring the total to <strong>${intensiveDays[2].examples[1]}</strong>.</p>
       <p class="dayExample"><strong>Two days in Portugal.</strong> In Lisbon, €570 × 2 comes to €1,140. Adding €95 for preparation and €95 for follow-up brings the total to <strong>${intensiveDays[0].examples[1]}</strong>. Online, €456 × 2 plus the same appointments comes to <strong>${intensiveDays[1].examples[1]}</strong>.</p>
       <p>We’ll confirm the total in writing before booking, including any separately agreed assessment, payment and cancellation terms, and what happens if you finish early.</p></div>
